@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Carryo keuzehulp v2</title>
+<meta name="robots" content="noindex, nofollow">
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Just+Another+Hand&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #004260; background: #F4F7F8; overflow-x: clip">
+<sc-if value="{{chrome}}" hint-placeholder-val="{{true}}">
+<dc-import name="Header" mobile="{{narrow}}" hint-size="100%,124px"></dc-import>
+</sc-if>
+<main id="keuzehulp-top">
+<sc-if value="{{wideChrome}}" hint-placeholder-val="{{true}}">
+<section aria-labelledby="kh-title" style="position: relative; overflow: hidden; background: #FFFFFF">
+<img src="./assets/f74d29554d9b4bb489c0e5e7e6936aa6.svg" alt="" aria-hidden="true" style="position: absolute; right: -90px; top: 50%; width: 360px; transform: translateY(-50%); display: block">
+<div style="position: relative; max-width: {{v.maxW}}; margin: 0 auto; padding: 56px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C21F35">Keuzehulp</p>
+<div style="display: flex; align-items: center; gap: 8px 28px; flex-wrap: wrap">
+<h1 id="kh-title" style="margin: 0; font-size: 64px; line-height: 1; letter-spacing: -0.035em; font-weight: 700; color: #004260">Hoeveel heb jij nodig?</h1>
+<div style="position: relative; width: 136px; aspect-ratio: 104 / 90.6; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" viewBox="-2 -2 104 90.6" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M23.0,3.5 Q25.0,0.0 29.0,0.0L71.0,0.0 Q75.0,0.0 77.0,3.5L98.0,39.8 Q100.0,43.3 98.0,46.8L77.0,83.1 Q75.0,86.6 71.0,86.6L29.0,86.6 Q25.0,86.6 23.0,83.1L2.0,46.8 Q0.0,43.3 2.0,39.8Z" fill="#FFFFFF" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
+<p style="position: relative; margin: 0; font-family: 'Just Another Hand', cursive; font-size: 30px; line-height: 0.85; text-align: center; color: #004260; transform: rotate(-8deg)">Duurt echt<br>een minuut</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 300; max-width: 640px">Twee korte vragen. Daarna zie je je complete verhuispakket met prijs. Elk aantal pas je daarna nog aan.</p>
+</div>
+</section>
+</sc-if>
+<div style="position: sticky; top: {{barTop}}; z-index: 20; background: #F4F7F8; box-shadow: 0 1px 0 #E3EAEC">
+<div style="max-width: {{v.maxW}}; margin: 0 auto; padding: {{v.barPad}}; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px 24px">
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
+<ol aria-label="Stappen" style="margin: 0; padding: 0; list-style: none; display: flex; align-items: center; gap: 6px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 6px">
+<button type="button" onClick="{{s.go}}" aria-current="{{s.cur}}" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 4px; border-radius: 999px; border: none; background: {{s.bg}}; color: {{s.fg}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap"><span style="width: 28px; height: 28px; border-radius: 50%; background: {{s.dotBg}}; color: {{s.dotFg}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">{{s.n}}</span>{{s.label}}</button>
+<sc-if value="{{s.notLast}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="width: 18px; height: 2px; border-radius: 1px; background: #C9D6DB"></span></sc-if>
+</li>
+</sc-for>
+</ol>
+</sc-if>
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #004260; white-space: nowrap">Stap {{step}} van 3</p>
+</sc-if>
+<div style="display: flex; align-items: center; gap: {{v.rowGap}}; min-width: 0">
+<sc-if value="{{hasDisc}}" hint-placeholder-val="{{false}}"><span style="flex: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: 13px; font-weight: 600; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7a1.5 1.5 0 0 1 1 .4l7.4 7.4a1.5 1.5 0 0 1 0 2.1l-7.7 7.7a1.5 1.5 0 0 1-2.1 0l-7.4-7.4a1.5 1.5 0 0 1-.4-1z"></path></svg>{{discPill}}</span></sc-if>
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}">
+<p aria-live="polite" style="margin: 0; font-size: {{v.liveF}}; line-height: 1.35; color: #265E78; text-align: right; white-space: nowrap"><strong style="font-weight: 700; color: #004260">{{calc.boxes}} dozen</strong> · <strong style="font-weight: 700; color: #004260">{{calc.protect}} items</strong>{{v.protectTail}}</p>
+</sc-if>
+<sc-if value="{{wideAsking}}" hint-placeholder-val="{{true}}">
+<span aria-hidden="true" style="flex: none; width: 1px; height: 20px; background: #C9D6DB"></span>
+<button type="button" onClick="{{skip}}" style="flex: none; padding: 0; border: none; background: none; color: #004260; font-family: inherit; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap">Ik weet mijn aantal al</button>
+</sc-if>
+<sc-if value="{{result}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{toQuestions}}" style="flex: none; padding: 0; border: none; background: none; color: #004260; font-family: inherit; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap">Vragen aanpassen</button>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><span style="height: 4px; border-radius: 2px; background: {{s.seg}}"></span></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+<div id="keuzehulp-stap" style="max-width: {{v.maxW}}; margin: 0 auto; padding: {{v.contentPad}}; display: flex; flex-direction: column; gap: {{v.gapL}}">
+<sc-if value="{{s1}}" hint-placeholder-val="{{true}}">
+<section aria-labelledby="kh-s1" style="background: #FFFFFF; border-radius: 20px; padding: {{v.cardPad}}; display: flex; flex-direction: column; gap: {{v.gapM}}">
+<div><h2 id="kh-s1" style="margin: 0; font-size: {{v.stepH}}; line-height: 1.2; letter-spacing: -0.01em; font-weight: 600; color: #004260">Je spullen</h2><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #336880">Hiermee rekenen we uit hoeveel dozen je nodig hebt.</p></div>
+<div style="display: grid; grid-template-columns: {{v.cols2}}; gap: 0 40px">
+<sc-for list="{{house}}" as="s" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #EEF2F3">
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0">
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><span style="position: relative; isolation: isolate; flex: none; width: 48px; height: 42px; display: flex; align-items: center; justify-content: center"><svg viewBox="-3 -3 106 94" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="none" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg></span></sc-if>
+<div style="min-width: 0"><p style="margin: 0; font-size: 17px; font-weight: 600; color: #004260">{{s.label}}</p><p style="margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: #336880">{{s.hint}}</p></div>
+</div>
+<div style="flex: none; display: flex; align-items: center; border-radius: 999px; height: 46px; background: #EEF3F4"><button type="button" onClick="{{s.dec}}" aria-label="{{s.decLabel}}" style="width: 44px; height: 46px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><output aria-live="polite" style="min-width: 30px; text-align: center; font-size: 17px; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums">{{s.val}}</output><button type="button" onClick="{{s.inc}}" aria-label="{{s.incLabel}}" style="width: 44px; height: 46px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #004260">Hoe vol staat je huis?</p>
+<div role="group" aria-label="Hoe vol staat je huis" style="display: grid; grid-template-columns: {{v.cols3}}; gap: 10px">
+<sc-for list="{{fills}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.sel}}" style="display: flex; flex-direction: {{v.tileDir}}; align-items: {{v.tileAlign}}; gap: {{v.tileGap}}; padding: 14px 16px; min-height: {{v.tileMinH}}; border-radius: 12px; border: none; background: {{f.bg}}; color: {{f.fg}}; font-family: inherit; text-align: left; cursor: pointer">
+<span style="flex: none; display: flex; gap: 3px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{f.d1}}"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: {{f.d2}}"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: {{f.d3}}"></span></span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 600">{{f.title}}</span><span style="font-size: 13px; line-height: 1.35; color: {{f.sub}}">{{f.desc}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #004260">Heb je ook...</p>
+<div role="group" aria-label="Heb je ook" style="display: grid; grid-template-columns: {{v.cols3}}; gap: 10px">
+<sc-for list="{{extras}}" as="x" hint-placeholder-count="3">
+<button type="button" role="checkbox" onClick="{{x.toggle}}" aria-checked="{{x.sel}}" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid {{x.bd}}; background: {{x.bg}}; color: #004260; font-family: inherit; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid {{x.ringBd}}; background: {{x.ringBg}}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{x.check}}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 600">{{x.label}}</span><span style="font-size: 13px; line-height: 1.35; color: #336880">{{x.adds}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<div><h2 style="margin: 0; font-size: {{v.stepH}}; line-height: 1.2; letter-spacing: -0.01em; font-weight: 600; color: #004260">Wat wil je beschermen en inpakken?</h2><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #336880">We hebben een schatting ingevuld op basis van je huis. Pas aan wat niet klopt.</p></div>
+<section aria-labelledby="g-hoes" style="background: #FFFFFF; border-radius: 20px; padding: {{v.cardPad}}; display: flex; flex-direction: column; gap: 14px">
+<div><h3 id="g-hoes" style="margin: 0; font-size: 19px; font-weight: 600; color: #004260">Hoezen en folie</h3><p style="margin: 4px 0 0; font-size: 14px; color: #336880">Verhuizers zeggen het altijd: een hoes is goedkoper dan een vlek.</p></div>
+<div style="display: grid; grid-template-columns: {{v.cols3}}; gap: 12px">
+<sc-for list="{{covers}}" as="c" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; border: 1.5px solid {{c.bd}}; background: {{c.bg}}">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="position: relative; isolation: isolate; flex: none; width: 44px; height: 39px; display: flex; align-items: center; justify-content: center"><svg viewBox="-3 -3 106 94" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="none" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg></span>
+<div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 600; color: #004260">{{c.label}}</p><p style="margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: #336880">{{c.hint}}</p></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-size: 13px; line-height: 1.35; color: {{c.inFg}}; font-weight: {{c.inW}}">{{c.inPack}}</p>
+<div style="flex: none; display: flex; align-items: center; border-radius: 999px; height: 42px; background: #FFFFFF"><button type="button" onClick="{{c.dec}}" aria-label="{{c.decLabel}}" style="width: 44px; height: 42px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><output aria-live="polite" style="min-width: 26px; text-align: center; font-size: 17px; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums">{{c.val}}</output><button type="button" onClick="{{c.inc}}" aria-label="{{c.incLabel}}" style="width: 44px; height: 42px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+<div style="display: grid; grid-template-columns: {{v.packCols}}; gap: {{v.gapM}}">
+<section aria-labelledby="g-inp" style="background: #FFFFFF; border-radius: 20px; padding: {{v.cardPad}}; display: flex; flex-direction: column; gap: 14px">
+<h3 id="g-inp" style="margin: 0; font-size: 19px; font-weight: 600; color: #004260">Inpakken</h3>
+<div style="display: grid; grid-template-columns: {{v.cols2}}; gap: 12px">
+<sc-for list="{{tapeCards}}" as="c" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; border: 1.5px solid {{c.bd}}; background: {{c.bg}}">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="position: relative; isolation: isolate; flex: none; width: 44px; height: 39px; display: flex; align-items: center; justify-content: center"><svg viewBox="-3 -3 106 94" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="none" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg></span>
+<div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 600; color: #004260">{{c.label}}</p><p style="margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: #336880">{{c.hint}}</p></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-size: 13px; line-height: 1.35; color: {{c.inFg}}; font-weight: {{c.inW}}">{{c.inPack}}</p>
+<div style="flex: none; display: flex; align-items: center; border-radius: 999px; height: 42px; background: #FFFFFF"><button type="button" onClick="{{c.dec}}" aria-label="{{c.decLabel}}" style="width: 44px; height: 42px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><output aria-live="polite" style="min-width: 26px; text-align: center; font-size: 17px; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums">{{c.val}}</output><button type="button" onClick="{{c.inc}}" aria-label="{{c.incLabel}}" style="width: 44px; height: 42px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+</div>
+</div>
+</sc-for>
+<sc-for list="{{dispCards}}" as="c" hint-placeholder-count="1">
+<button type="button" role="checkbox" onClick="{{c.toggle}}" aria-checked="{{c.sel}}" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; border: 1.5px solid {{c.bd}}; background: {{c.bg}}; color: #004260; font-family: inherit; text-align: left; cursor: pointer">
+<span style="display: flex; align-items: center; gap: 12px; width: 100%">
+<span style="position: relative; isolation: isolate; flex: none; width: 44px; height: 39px; display: flex; align-items: center; justify-content: center"><svg viewBox="-3 -3 106 94" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="none" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">{{c.label}}</span><span style="font-size: 13px; line-height: 1.35; color: #336880">{{c.hint}}</span></span>
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid {{c.ringBd}}; background: {{c.ringBg}}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{c.check}}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+</span>
+<span style="font-size: 13px; line-height: 1.35; color: {{c.inFg}}; font-weight: {{c.inW}}">{{c.inPack}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+<section aria-labelledby="g-meu" style="background: #FFFFFF; border-radius: 20px; padding: {{v.cardPad}}; display: flex; flex-direction: column; gap: 14px">
+<h3 id="g-meu" style="margin: 0; font-size: 19px; font-weight: 600; color: #004260">Meubels</h3>
+<sc-for list="{{furnCards}}" as="c" hint-placeholder-count="1">
+<button type="button" role="checkbox" onClick="{{c.toggle}}" aria-checked="{{c.sel}}" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; border: 1.5px solid {{c.bd}}; background: {{c.bg}}; color: #004260; font-family: inherit; text-align: left; cursor: pointer">
+<span style="display: flex; align-items: center; gap: 12px; width: 100%">
+<span style="position: relative; isolation: isolate; flex: none; width: 44px; height: 39px; display: flex; align-items: center; justify-content: center"><svg viewBox="-3 -3 106 94" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="none" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">{{c.label}}</span><span style="font-size: 13px; line-height: 1.35; color: #336880">{{c.hint}}</span></span>
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid {{c.ringBd}}; background: {{c.ringBg}}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{c.check}}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+</span>
+<span style="font-size: 13px; line-height: 1.35; color: {{c.inFg}}; font-weight: {{c.inW}}">{{c.inPack}}</span>
+</button>
+</sc-for>
+</section>
+</div>
+</sc-if>
+<sc-if value="{{wideAsking}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div>
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{back}}" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #004260; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Terug</button></sc-if>
+</div>
+<button type="button" onClick="{{next}}" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border: none; border-radius: 999px; background: #004260; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{nextLabel}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{narrowAsking}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; text-align: center; font-size: 14px; color: #336880">Weet je al hoeveel dozen je wilt? <button type="button" onClick="{{skip}}" style="padding: 0; border: none; background: none; color: #004260; font-family: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Stel zelf samen</button></p>
+</sc-if>
+<sc-if value="{{result}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: {{v.resCols}}; gap: {{v.gapM}}; align-items: start">
+<div style="display: flex; flex-direction: column; gap: {{v.gapM}}; min-width: 0">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: {{v.resH}}; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; color: #004260">Jouw verhuispakket</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #336880">{{resLead}}</p>
+</div>
+<button type="button" onClick="{{toggleEdit}}" aria-pressed="{{editingStr}}" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #004260; background: {{editBtnBg}}; color: {{editBtnFg}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg>{{editLabel}}</button>
+</div>
+<sc-if value="{{edited}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: 12px; background: #FFFFFF">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #265E78"><span style="padding: 3px 10px; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: 13px; font-weight: 600">Zelf aangepast</span>Dit blijft staan als je de vragen wijzigt.</p>
+<button type="button" onClick="{{resetOv}}" style="padding: 0; border: none; background: none; color: #004260; font-family: inherit; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Terug naar ons advies</button>
+</div>
+</sc-if>
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 16px 16px 18px; border-radius: 12px; background: #F4F7F8">
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 8px"><p aria-live="polite" style="margin: 0; font-size: {{v.bigF}}; line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: #004260">{{calc.boxes}}</p><p style="margin: 0; font-size: 19px; font-weight: 300; color: #004260">dozen</p></div>
+<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: #265E78">{{calc.rangeLabel}}</p>
+</div>
+<img src="./assets/4cab2192e24120667c9bfa29fa930381.png" alt="Carryo verhuisdoos" style="flex: none; width: {{v.boxImgW}}; height: auto; display: block">
+</div>
+<sc-if value="{{hasDisc}}" hint-placeholder-val="{{false}}"><div style="display: flex"><span style="flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: 13px; font-weight: 600; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7a1.5 1.5 0 0 1 1 .4l7.4 7.4a1.5 1.5 0 0 1 0 2.1l-7.7 7.7a1.5 1.5 0 0 1-2.1 0l-7.4-7.4a1.5 1.5 0 0 1-.4-1z"></path><path d="M8 8h.01"></path></svg>{{disc.pct}}% korting van {{disc.name}} actief</span></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #265E78"><span>Pakket</span><span style="font-variant-numeric: tabular-nums">{{calc.packSum}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #265E78"><span>Extra's</span><span style="font-variant-numeric: tabular-nums">{{calc.extraSum}}</span></div>
+<sc-if value="{{hasDisc}}" hint-placeholder-val="{{false}}"><div style="display: flex; justify-content: space-between; gap: 12px; font-weight: 500; color: #1F6F66"><span>Korting {{disc.name}} ({{disc.pct}}%)</span><span style="font-variant-numeric: tabular-nums">− {{calc.discAmt}}</span></div></sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; border-top: 2px solid #004260">
+<span style="font-size: 16px; font-weight: 600; color: #004260">Totaal incl. btw</span>
+<span aria-live="polite" style="font-size: 30px; font-weight: 600; color: #004260; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{calc.total}}</span>
+</div>
+<p style="margin: -6px 0 0; font-size: 13px; color: #336880">Bezorgkosten zie je in je winkelmand.</p>
+</div>
+</sc-if>
+<section aria-labelledby="g-pk" style="background: #FFFFFF; border-radius: 20px; padding: {{v.groupPad}}">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px">
+<div><h3 id="g-pk" style="margin: 0; font-size: 19px; font-weight: 600; color: #004260">Het pakket</h3><p style="margin: 2px 0 0; font-size: 14px; color: #336880">Dozen, papier en alles om te labelen</p></div>
+<p style="flex: none; margin: 0; font-size: 17px; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums; white-space: nowrap">{{calc.packSum}}</p>
+</div>
+<sc-for list="{{packRows}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid #EEF2F3">
+<span style="position: relative; isolation: isolate; flex: none; width: 44px; height: 39px; display: flex; align-items: center; justify-content: center"><svg viewBox="-3 -3 106 94" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="none" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span>
+<div style="flex: 1; min-width: 0">
+<p style="margin: 0; font-size: 16px; font-weight: 600; color: #004260">{{r.name}}</p>
+<p style="margin: 2px 0 0; font-size: 13px; color: #336880">{{r.unit}}<sc-if value="{{r.own}}" hint-placeholder-val="{{false}}"><span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: 12px; font-weight: 600">Zelf aangepast</span></sc-if></p>
+</div>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><div style="flex: none; display: flex; align-items: center; border-radius: 999px; height: 42px; background: {{r.stBg}}"><button type="button" onClick="{{r.dec}}" aria-label="{{r.decLabel}}" style="width: 44px; height: 42px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><output aria-live="polite" style="min-width: 34px; text-align: center; font-size: 17px; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums">{{r.val}}</output><button type="button" onClick="{{r.inc}}" aria-label="{{r.incLabel}}" style="width: 44px; height: 42px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></sc-if>
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{true}}"><p style="flex: none; margin: 0; font-size: 15px; font-weight: 600; color: #004260; white-space: nowrap">{{r.qtyLabel}}</p></sc-if>
+<p style="flex: none; width: {{v.sumW}}; margin: 0; text-align: right; font-size: 15px; color: #004260; font-variant-numeric: tabular-nums; white-space: nowrap">{{r.sum}}</p>
+</div>
+</sc-for>
+</section>
+<section aria-labelledby="g-ex" style="background: #FFFFFF; border-radius: 20px; padding: {{v.groupPad}}">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px">
+<div><h3 id="g-ex" style="margin: 0; font-size: 19px; font-weight: 600; color: #004260">Extra's</h3><p style="margin: 2px 0 0; font-size: 14px; color: #336880">Tape, folie en hoezen uit stap 2</p></div>
+<p style="flex: none; margin: 0; font-size: 17px; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums; white-space: nowrap">{{calc.extraSum}}</p>
+</div>
+<sc-for list="{{extraRows}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid #EEF2F3">
+<span style="position: relative; isolation: isolate; flex: none; width: 44px; height: 39px; display: flex; align-items: center; justify-content: center"><svg viewBox="-3 -3 106 94" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="none" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span>
+<div style="flex: 1; min-width: 0">
+<p style="margin: 0; font-size: 16px; font-weight: 600; color: #004260">{{r.name}}</p>
+<p style="margin: 2px 0 0; font-size: 13px; color: #336880">{{r.unit}}<sc-if value="{{r.own}}" hint-placeholder-val="{{false}}"><span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: 12px; font-weight: 600">Zelf aangepast</span></sc-if></p>
+</div>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><div style="flex: none; display: flex; align-items: center; border-radius: 999px; height: 42px; background: {{r.stBg}}"><button type="button" onClick="{{r.dec}}" aria-label="{{r.decLabel}}" style="width: 44px; height: 42px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><output aria-live="polite" style="min-width: 34px; text-align: center; font-size: 17px; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums">{{r.val}}</output><button type="button" onClick="{{r.inc}}" aria-label="{{r.incLabel}}" style="width: 44px; height: 42px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></sc-if>
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{true}}"><p style="flex: none; margin: 0; font-size: 15px; font-weight: 600; color: #004260; white-space: nowrap">{{r.qtyLabel}}</p></sc-if>
+<p style="flex: none; width: {{v.sumW}}; margin: 0; text-align: right; font-size: 15px; color: #004260; font-variant-numeric: tabular-nums; white-space: nowrap">{{r.sum}}</p>
+</div>
+</sc-for>
+</section>
+<sc-if value="{{hasHidden}}" hint-placeholder-val="{{false}}">
+<p style="margin: -8px 0 0; font-size: 14px; color: #336880">Nog iets toevoegen, zoals een tapedispenser of stretchfolie? Kies <button type="button" onClick="{{toggleEdit}}" style="padding: 0; border: none; background: none; color: #004260; font-family: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Pakket aanpassen</button>.</p>
+</sc-if>
+<section style="background: #FFFFFF; border-radius: 20px; padding: 0 {{v.groupPadX}}">
+<button type="button" onClick="{{toggleHow}}" aria-expanded="{{howStr}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0; border: none; background: none; color: #004260; font-family: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer">Hoe komen we aan dit advies?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{howRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{howOpen}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 0 22px; display: flex; flex-direction: column; gap: 12px">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: #265E78">
+<sc-for list="{{how}}" as="h" hint-placeholder-count="5"><li style="display: flex; justify-content: space-between; gap: 16px"><span>{{h.t}}</span><span style="flex: none; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums">{{h.n}}</span></li></sc-for>
+</ul>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #336880">Daarvan wordt {{calc.bookPct}}% boekendoos, voor zware spullen. Dozen gaan per bundel van 10, dus we ronden naar boven af. Tape: 1 rol per 10 dozen. Inpakpapier: 1 kg per 25 dozen. De getallen komen van onze verhuizers. Klopt iets niet voor jouw huis? Pas het gewoon aan.</p>
+</div>
+</sc-if>
+</section>
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
+<div><button type="button" onClick="{{back}}" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #004260; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Terug naar de vragen</button></div>
+</sc-if>
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{calc.hasKit}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #265E78">Liever een vast pakket? <a href="{{links.pk}}" style="color: #004260; font-weight: 600">{{calc.kit}}</a> heeft {{calc.kitBoxes}} dozen voor {{calc.kitPrice}}.</p>
+</sc-if>
+</sc-if>
+</div>
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
+<aside aria-label="Overzicht" style="position: sticky; top: {{asideTop}}; background: #FFFFFF; border-radius: 20px; padding: 14px 14px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 16px 16px 18px; border-radius: 12px; background: #F4F7F8">
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 8px"><p aria-live="polite" style="margin: 0; font-size: {{v.bigF}}; line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: #004260">{{calc.boxes}}</p><p style="margin: 0; font-size: 19px; font-weight: 300; color: #004260">dozen</p></div>
+<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: #265E78">{{calc.rangeLabel}}</p>
+</div>
+<img src="./assets/4cab2192e24120667c9bfa29fa930381.png" alt="Carryo verhuisdoos" style="flex: none; width: {{v.boxImgW}}; height: auto; display: block">
+</div>
+<sc-if value="{{hasDisc}}" hint-placeholder-val="{{false}}"><div style="display: flex"><span style="flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: 13px; font-weight: 600; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7a1.5 1.5 0 0 1 1 .4l7.4 7.4a1.5 1.5 0 0 1 0 2.1l-7.7 7.7a1.5 1.5 0 0 1-2.1 0l-7.4-7.4a1.5 1.5 0 0 1-.4-1z"></path><path d="M8 8h.01"></path></svg>{{disc.pct}}% korting van {{disc.name}} actief</span></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #265E78"><span>Pakket</span><span style="font-variant-numeric: tabular-nums">{{calc.packSum}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #265E78"><span>Extra's</span><span style="font-variant-numeric: tabular-nums">{{calc.extraSum}}</span></div>
+<sc-if value="{{hasDisc}}" hint-placeholder-val="{{false}}"><div style="display: flex; justify-content: space-between; gap: 12px; font-weight: 500; color: #1F6F66"><span>Korting {{disc.name}} ({{disc.pct}}%)</span><span style="font-variant-numeric: tabular-nums">− {{calc.discAmt}}</span></div></sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; border-top: 2px solid #004260">
+<span style="font-size: 16px; font-weight: 600; color: #004260">Totaal incl. btw</span>
+<span aria-live="polite" style="font-size: 30px; font-weight: 600; color: #004260; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{calc.total}}</span>
+</div>
+<p style="margin: -6px 0 0; font-size: 13px; color: #336880">Bezorgkosten zie je in je winkelmand.</p>
+<sc-if value="{{notAdded}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{add}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; border: none; border-radius: 999px; background: #C21F35; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Bestel mijn verhuispakket<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</sc-if>
+<sc-if value="{{added}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #1F6F66"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Staat in je winkelmand als "Jouw verhuispakket"</p>
+<a href="#" style="display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 999px; background: #004260; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 600">Naar afrekenen</a>
+</div>
+</sc-if>
+<sc-if value="{{calc.hasKit}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #265E78">Liever een vast pakket? <a href="{{links.pk}}" style="color: #004260; font-weight: 600">{{calc.kit}}</a> heeft {{calc.kitBoxes}} dozen voor {{calc.kitPrice}}.</p>
+</sc-if>
+</aside>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
+<div style="position: sticky; bottom: 0; z-index: 20; background: #FFFFFF; border-top: 1px solid #DCE4E7; padding: 12px 20px 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: {{btnCols}}; gap: 10px">
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{back}}" style="height: 52px; border-radius: 999px; border: 1.5px solid #004260; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Terug</button></sc-if>
+<button type="button" onClick="{{next}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border: none; border-radius: 999px; background: #004260; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{nextLabelM}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{result}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{notAdded}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{add}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border: none; border-radius: 999px; background: #C21F35; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Bestel mijn verhuispakket · {{calc.total}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</sc-if>
+<sc-if value="{{added}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #1F6F66"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Staat in je winkelmand als "Jouw verhuispakket"</p>
+<a href="#" style="display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 999px; background: #004260; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600">Naar afrekenen</a>
+</div>
+</sc-if>
+</sc-if>
+</div>
+</sc-if>
+</main>
+<sc-if value="{{wideChrome}}" hint-placeholder-val="{{true}}">
+<dc-import name="Footer" mobile="{{false}}" hint-size="100%,480px"></dc-import>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"forceMobile":{"editor":"boolean","default":false},"embedded":{"editor":"boolean","default":false},"partner":{"editor":"enum","options":["","De Wit","easyStorage"],"default":""},"discount":{"editor":"enum","options":["0","10"],"default":"0"},"startStep":{"editor":"enum","options":["1","2","3"],"default":"1"},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._onResize = () => {
+      var n = window.innerWidth < 900;
+      if (!this.state || this.state.narrow !== n) this.setState({ narrow: n });
+    };
+    window.addEventListener('resize', this._onResize);
+    this._onResize();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+  }
+  renderVals() {
+    var st = this.state || {};
+    var narrow = !!this.props.forceMobile || !!st.narrow;
+    var embedded = !!this.props.embedded;
+    var g = (k, d) => (st[k] === undefined ? d : st[k]);
+    var kamers = g('kamers', 3), personen = g('personen', 2), fill = g('fill', 'gem');
+    var boeken = g('boeken', false), servies = g('servies', false), zolder = g('zolder', false);
+    var q2 = st.q2 || {}, ov = st.ov || {};
+    var editing = !!st.editing, added = !!st.added, howOpen = !!st.how;
+    var step = st.step || (Number(this.props.startStep) || 1);
+    var clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+    var set = (o) => this.setState(Object.assign({ added: false }, o));
+    var eur = (n) => '€ ' + n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var IC = {
+      kamer: 'M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M3.5 21h17M14.5 12v.5',
+      personen: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4c1.9.8 3 2.9 3 5.6',
+      doos: 'M3 7.5L12 3l9 4.5v9L12 21l-9-4.5v-9zM3 7.5L12 12l9-4.5M12 12v9',
+      boek: 'M4 4h4v16H4zM8 7.5h4V20H8zM13.4 7.4l3.9-1 3.4 12.6-3.9 1zM2.5 20h19',
+      papier: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5',
+      etiket: 'M4 6h12l4 6-4 6H4zM8 12h5',
+      stift: 'M15.5 4.5l4 4L9 19H5v-4zM13 7l4 4',
+      tape: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM20 12h2.5',
+      disp: 'M3.5 16h17v3.5h-17zM6 16v-4.5a6 6 0 0 1 12 0V16M12 9.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+      nop: 'M4 5h16v14H4zM8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01',
+      stretch: 'M7 4h10v16H7zM4 7h3M4 12h3M4 17h3M17 9l3 1.5M17 14l3 1.5',
+      bed2: 'M3 18v-5.5A1.5 1.5 0 0 1 4.5 11h15a1.5 1.5 0 0 1 1.5 1.5V18M3 15.5h18M3 18v2M21 18v2M5 11V7.5A1.5 1.5 0 0 1 6.5 6h11A1.5 1.5 0 0 1 19 7.5V11M7.5 11V9.5h3.5V11M13 11V9.5h3.5V11',
+      bed1: 'M6 18v-5.5A1.5 1.5 0 0 1 7.5 11h9a1.5 1.5 0 0 1 1.5 1.5V18M6 15.5h12M6 18v2M18 18v2M7.5 11V7.5A1.5 1.5 0 0 1 9 6h6a1.5 1.5 0 0 1 1.5 1.5V11M10 11V9.5h4V11',
+      bank: 'M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2',
+      fauteuil: 'M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M4 12a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v5H4zM6 17v2.5M18 17v2.5'
+    };
+
+    // ---- stap 1: dozen ----
+    var FILLS = [
+      { key: 'weinig', title: 'Opgeruimd', desc: 'Kasten half leeg, weinig losse spullen', dots: 1, f: 0.8 },
+      { key: 'gem', title: 'Gemiddeld', desc: 'Een gewoon bewoond huis', dots: 2, f: 1 },
+      { key: 'vol', title: 'Vol', desc: 'Elke kast en plank zit vol', dots: 3, f: 1.35 }
+    ];
+    var fillObj = FILLS.filter((x) => x.key === fill)[0] || FILLS[1];
+    var factor = fillObj.f;
+    var ceil10 = (n) => Math.max(10, Math.ceil(n / 10 - 1e-9) * 10);
+    var rawTotal = (kamers * 9 + personen * 4 + 8) * factor + (zolder ? 12 : 0);
+    var bookPct = boeken ? 35 : 20;
+    var bookRaw = Math.max(10, rawTotal * bookPct / 100);
+    var autoBook = ceil10(bookRaw);
+    var autoMove = ceil10(rawTotal - bookRaw);
+
+    // ---- stap 2: schattingen ----
+    var est = {
+      m2: 1,
+      m1: Math.max(0, personen - 2),
+      bank: 1,
+      fauteuil: personen <= 1 ? 2 : (personen <= 4 ? 4 : 6),
+      nop: 1,
+      tape: Math.ceil((autoMove + autoBook) / 10),
+      disp: 0,
+      stretch: 0
+    };
+    var dispOn = !!q2.dispOn, stretchOn = !!q2.stretchOn;
+    var a2 = (id) => (q2[id] === undefined ? est[id] : q2[id]);
+    var advice = {
+      move: autoMove, book: autoBook,
+      pap: Math.max(1, Math.round((autoMove + autoBook) / 25)) + (servies ? 1 : 0),
+      label: Math.ceil((autoMove + autoBook) / 60), stift: 1,
+      tape: a2('tape'), disp: dispOn ? 1 : 0,
+      nop: a2('nop'), stretch: stretchOn ? (fill === 'vol' ? 2 : 1) : 0,
+      m2: a2('m2'), m1: a2('m1'), bank: a2('bank'), fauteuil: a2('fauteuil')
+    };
+
+    // ---- assortiment (indicatieve prijzen) ----
+    var P = [
+      { id: 'move', g: 'pk', name: 'Verhuisdoos', unit: 'Bundel van 10 · 53 liter', p: 29.50, per: 10, icon: 'doos', lab: (n) => n + ' dozen' },
+      { id: 'book', g: 'pk', name: 'Boekendoos', unit: 'Bundel van 10 · 35 liter', p: 27.50, per: 10, icon: 'boek', lab: (n) => n + ' dozen' },
+      { id: 'pap', g: 'pk', name: 'Inpakpapier', unit: 'Per kg · vellen 60 × 80 cm', p: 7.95, per: 1, icon: 'papier', lab: (n) => n + ' kg' },
+      { id: 'label', g: 'pk', name: 'Verhuisetiketten', unit: 'Verpakking van 60', p: 6.95, per: 1, icon: 'etiket', lab: (n) => n + '×' },
+      { id: 'stift', g: 'pk', name: 'Zwarte stift', unit: 'Per stuk', p: 1.95, per: 1, icon: 'stift', lab: (n) => n + '×' },
+      { id: 'tape', g: 'ex', name: 'Verhuistape', unit: 'Per rol', p: 3.95, per: 1, icon: 'tape', lab: (n) => n + ' rollen' },
+      { id: 'disp', g: 'ex', name: 'Tapedispenser', unit: 'Per stuk', p: 9.95, per: 1, icon: 'disp', lab: (n) => n + '×' },
+      { id: 'nop', g: 'ex', name: 'Noppenfolie', unit: 'Rol van 10 meter', p: 8.95, per: 1, icon: 'nop', lab: (n) => n + (n === 1 ? ' rol' : ' rollen') },
+      { id: 'stretch', g: 'ex', name: 'Stretchfolie', unit: 'Per rol', p: 12.95, per: 1, icon: 'stretch', lab: (n) => n + (n === 1 ? ' rol' : ' rollen') },
+      { id: 'm2', g: 'ex', name: 'Matrashoes 2-persoons', unit: 'Per stuk', p: 6.95, per: 1, icon: 'bed2', lab: (n) => n + '×' },
+      { id: 'm1', g: 'ex', name: 'Matrashoes 1-persoons', unit: 'Per stuk', p: 4.95, per: 1, icon: 'bed1', lab: (n) => n + '×' },
+      { id: 'bank', g: 'ex', name: 'Bankhoes', unit: 'Per stuk', p: 9.95, per: 1, icon: 'bank', lab: (n) => n + '×' },
+      { id: 'fauteuil', g: 'ex', name: 'Fauteuilhoes', unit: 'Per stuk', p: 5.95, per: 1, icon: 'fauteuil', lab: (n) => n + '×' }
+    ];
+    var qty = (id) => (ov[id] === undefined ? advice[id] : ov[id]);
+    var setOv = (id, n, max) => { var o = Object.assign({}, ov); o[id] = clamp(n, 0, max); this.setState({ ov: o, added: false }); };
+    var price = (r, n) => r.p * n / r.per;
+    var packSum = 0, extraSum = 0;
+    P.forEach((r) => { var s = price(r, qty(r.id)); if (r.g === 'pk') packSum += s; else extraSum += s; });
+    var sum = packSum + extraSum;
+    var pct = Number(this.props.discount) || 0;
+    var discAmt = Math.round(sum * pct) / 100;
+    var boxes = qty('move') + qty('book');
+    var protect = qty('m2') + qty('m1') + qty('bank') + qty('fauteuil') + qty('nop');
+    var edited = Object.keys(ov).length > 0;
+    var row = (r) => {
+      var n = qty(r.id), own = ov[r.id] !== undefined;
+      return {
+        name: r.name, unit: narrow ? r.unit.split(' · ')[0] : r.unit, icon: IC[r.icon], val: n, qtyLabel: r.lab(n), sum: n > 0 ? eur(price(r, n)) : '–', own: own,
+        stBg: own ? '#D3EBE7' : '#EEF3F4',
+        dec: () => setOv(r.id, n - r.per, 500), inc: () => setOv(r.id, n + r.per, 500),
+        decLabel: r.name + (r.per > 1 ? ', 10 minder' : ' minder'), incLabel: r.name + (r.per > 1 ? ', 10 meer' : ' meer')
+      };
+    };
+    var visible = (r) => editing || qty(r.id) > 0;
+    var packRows = P.filter((r) => r.g === 'pk' && visible(r)).map(row);
+    var extraRows = P.filter((r) => r.g === 'ex' && visible(r)).map(row);
+    var hasHidden = !editing && P.some((r) => r.g === 'ex' && qty(r.id) === 0);
+
+    // ---- stap 1 velden ----
+    var stepperF = (key, val, min, max, label, hint, unit, icon) => ({
+      label: label, hint: hint, val: val, icon: IC[icon],
+      dec: () => { var o = {}; o[key] = clamp(val - 1, min, max); set(o); },
+      inc: () => { var o = {}; o[key] = clamp(val + 1, min, max); set(o); },
+      decLabel: unit + ' minder', incLabel: unit + ' meer'
+    });
+    var house = [
+      stepperF('kamers', kamers, 1, 12, 'Kamers om in te pakken', 'Woon-, slaap- en werkkamers. Keuken en badkamer tellen we al mee.', 'Eén kamer', 'kamer'),
+      stepperF('personen', personen, 1, 8, 'Personen in huis', 'Kinderen tellen ook mee.', 'Eén persoon', 'personen')
+    ];
+    var fills = FILLS.map((x) => {
+      var on = x.key === fill;
+      return {
+        title: x.title, desc: x.desc, sel: on ? 'true' : 'false',
+        bg: on ? '#004260' : '#EEF3F4', fg: on ? '#FFFFFF' : '#004260', sub: on ? '#D7E5EA' : '#265E78',
+        d1: on ? '#FFFFFF' : '#004260',
+        d2: x.dots > 1 ? (on ? '#FFFFFF' : '#004260') : (on ? 'rgba(255,255,255,0.3)' : '#C9D6DB'),
+        d3: x.dots > 2 ? (on ? '#FFFFFF' : '#004260') : (on ? 'rgba(255,255,255,0.3)' : '#C9D6DB'),
+        pick: () => set({ fill: x.key })
+      };
+    });
+    var chk = (on) => ({
+      sel: on ? 'true' : 'false', bd: on ? '#63B8AF' : '#E3EAEC', bg: on ? '#F1F8F7' : '#FFFFFF',
+      ringBd: on ? '#004260' : '#9DB6BE', ringBg: on ? '#004260' : '#FFFFFF', check: on ? '#FFFFFF' : 'transparent'
+    });
+    var bookDelta = ceil10(Math.max(10, rawTotal * 0.35)) - ceil10(Math.max(10, rawTotal * 0.2));
+    var extras = [
+      Object.assign(chk(boeken), { label: 'Veel boeken of archief', adds: bookDelta > 0 ? 'Meer boekendozen: 35% in plaats van 20%, zo\'n ' + bookDelta + ' extra' : 'Meer boekendozen: 35% in plaats van 20%', toggle: () => set({ boeken: !boeken }) }),
+      Object.assign(chk(servies), { label: 'Veel servies en glas', adds: '+ 1 kg inpakpapier voor borden en glazen', toggle: () => set({ servies: !servies }) }),
+      Object.assign(chk(zolder), { label: 'Zolder, berging of schuur', adds: '+ 12 dozen voor alles wat daar staat', toggle: () => set({ zolder: !zolder }) })
+    ];
+
+    // ---- stap 2 kaarten ----
+    var setQ2 = (o) => this.setState({ q2: Object.assign({}, q2, o), added: false });
+    var card = (id, label, hint, unitS, unitP, icon, max) => {
+      var n = a2(id), on = n > 0;
+      return {
+        label: label, hint: hint, icon: IC[icon], val: n,
+        bd: on ? '#63B8AF' : '#E3EAEC', bg: on ? '#F1F8F7' : '#FFFFFF',
+        inPack: on ? 'In je pakket: ' + n + ' ' + (n === 1 ? unitS : unitP) : 'Niet in je pakket',
+        inFg: on ? '#1F6F66' : '#7A99A5', inW: on ? '600' : '400',
+        dec: () => { var o = {}; o[id] = clamp(n - 1, 0, max); setQ2(o); },
+        inc: () => { var o = {}; o[id] = clamp(n + 1, 0, max); setQ2(o); },
+        decLabel: label + ' minder', incLabel: label + ' meer'
+      };
+    };
+    var covers = [
+      card('m2', 'Matrashoes 2-persoons', 'Een per huishouden', 'hoes', 'hoezen', 'bed2', 8),
+      card('m1', 'Matrashoes 1-persoons', 'Een per persoon boven de 2', 'hoes', 'hoezen', 'bed1', 8),
+      card('bank', 'Bankhoes', 'Voor een bank tot drie zitplaatsen', 'hoes', 'hoezen', 'bank', 4),
+      card('fauteuil', 'Fauteuilhoezen', 'Voor fauteuils en eetkamerstoelen', 'hoes', 'hoezen', 'fauteuil', 16),
+      card('nop', 'Noppenfolie', 'Rol van 10 meter, voor schilderijen en spiegels', 'rol', 'rollen', 'nop', 6)
+    ];
+    var tapeCards = [card('tape', 'Verhuistape', '1 rol per 10 dozen', 'rol', 'rollen', 'tape', 30)];
+    var chkCard = (key, on, label, hint, inOn, icon) => Object.assign(chk(on), {
+      label: label, hint: hint, icon: IC[icon],
+      inPack: on ? 'In je pakket: ' + inOn : 'Niet in je pakket',
+      inFg: on ? '#1F6F66' : '#7A99A5', inW: on ? '600' : '400',
+      toggle: () => { var o = {}; o[key] = !on; setQ2(o); }
+    });
+    var dispCards = [chkCard('dispOn', dispOn, 'Tapedispenser', 'Tapen met één hand. Scheelt veel tijd.', '1 dispenser', 'disp')];
+    var furnCards = [chkCard('stretchOn', stretchOn, 'Voeg stretchfolie toe', 'Houdt laden en deuren dicht en krassen weg', (fill === 'vol' ? '2 rollen' : '1 rol'), 'stretch')];
+
+    // ---- navigatie ----
+    var go = (n, extra) => {
+      this.setState(Object.assign({ step: n }, extra || {}));
+      try {
+        var el = document.getElementById(embedded ? 'keuzehulp' : 'keuzehulp-top');
+        if (el && embedded) el.scrollIntoView({ block: 'start' });
+        else window.scrollTo(0, 0);
+      } catch (e) {}
+    };
+    var LABELS = ['Je spullen', 'Beschermen en inpakken', 'Jouw pakket'];
+    var steps = LABELS.map((l, i) => {
+      var n = i + 1, cur = n === step, done = n < step;
+      return {
+        n: n, label: l, cur: cur ? 'step' : 'false', notLast: n < 3,
+        bg: cur ? '#004260' : 'transparent', fg: cur ? '#FFFFFF' : (done ? '#004260' : '#7A99A5'),
+        dotBg: cur ? '#FFFFFF' : (done ? '#004260' : '#E3EAEC'), dotFg: cur ? '#004260' : (done ? '#FFFFFF' : '#7A99A5'),
+        seg: n <= step ? '#004260' : '#D5E0E4',
+        go: () => go(n)
+      };
+    });
+    var KITS = [['Move Kit Start', 30, 99.95], ['Move Kit Plus', 50, 164.95], ['Move Kit Compleet', 70, 234.95]];
+    var kit = KITS.reduce((a, k) => (Math.abs(k[1] - boxes) < Math.abs(a[1] - boxes) ? k : a), KITS[0]);
+    var how = [
+      { t: kamers + (kamers === 1 ? ' kamer' : ' kamers') + ' × 9 dozen', n: kamers * 9 },
+      { t: personen + (personen === 1 ? ' persoon' : ' personen') + ' × 4 dozen', n: personen * 4 },
+      { t: 'Keuken en badkamer', n: 8 },
+      { t: 'Hoe vol: ' + fillObj.title.toLowerCase(), n: '× ' + String(factor).replace('.', ',') }
+    ];
+    if (zolder) how.push({ t: 'Zolder, berging of schuur', n: '+ 12' });
+    how.push({ t: 'Samen, afgerond op bundels van 10', n: (autoMove + autoBook) + ' dozen' });
+    var asking = step < 3;
+    var wide = !narrow;
+    var sfx = narrow ? '-mobiel' : '';
+    return {
+      narrow: narrow, wide: wide, chrome: !embedded, wideChrome: wide && !embedded,
+      step: step, stepLabel: LABELS[step - 1], steps: steps,
+      s1: step === 1, s2: step === 2, result: step === 3, asking: asking, wideAsking: wide && asking, narrowAsking: narrow && asking,
+      hasBack: step > 1, back: () => go(step - 1), next: () => go(step + 1),
+      nextLabel: step === 1 ? 'Verder naar beschermen' : 'Bekijk je verhuispakket',
+      nextLabelM: step === 1 ? 'Verder' : 'Bekijk je pakket',
+      btnCols: step > 1 ? 'minmax(0, 1fr) minmax(0, 2fr)' : 'minmax(0, 1fr)',
+      skip: () => go(3, { editing: true }), toQuestions: () => go(1),
+      barTop: embedded ? (narrow ? '64px' : '100px') : '0px',
+      asideTop: embedded ? '196px' : '96px',
+      house: house, fills: fills, extras: extras,
+      covers: covers, tapeCards: tapeCards, dispCards: dispCards, furnCards: furnCards,
+      packRows: packRows, extraRows: extraRows, hasHidden: hasHidden,
+      editing: editing, notEditing: !editing, editingStr: editing ? 'true' : 'false',
+      editLabel: editing ? 'Klaar met aanpassen' : 'Pakket aanpassen',
+      editBtnBg: editing ? '#004260' : '#FFFFFF', editBtnFg: editing ? '#FFFFFF' : '#004260',
+      toggleEdit: () => this.setState({ editing: !editing }),
+      edited: edited, resetOv: () => this.setState({ ov: {}, added: false }),
+      resLead: editing ? 'Pas de aantallen aan. Dozen gaan per bundel van 10.' : 'Ons advies op basis van je antwoorden. Alles staat erin, niets is ongemerkt toegevoegd.',
+      howOpen: howOpen, howStr: howOpen ? 'true' : 'false', howRot: howOpen ? '180deg' : '0deg',
+      toggleHow: () => this.setState({ how: !howOpen }), how: how,
+      hasDisc: pct > 0, discPill: narrow ? '−' + pct + '%' : pct + '% korting actief', disc: { name: this.props.partner || 'partner', pct: pct },
+      calc: {
+        boxes: boxes, protect: protect, bookPct: bookPct,
+        rangeLabel: ov.move !== undefined || ov.book !== undefined ? 'Zelf gekozen aantal' : 'Reken op ' + Math.floor(boxes * 0.85) + ' tot ' + Math.round(boxes * 1.12),
+        packSum: eur(packSum), extraSum: eur(extraSum), discAmt: eur(discAmt), total: eur(sum - discAmt),
+        hasKit: Math.abs(kit[1] - boxes) <= 10, kit: kit[0], kitBoxes: kit[1], kitPrice: eur(kit[2] * (100 - pct) / 100)
+      },
+      added: added, notAdded: !added, add: () => this.setState({ added: true }),
+      links: { pk: embedded ? '#pakketten' : 'Pakket' + sfx + '.dc.html' },
+      v: {
+        maxW: embedded ? '1280px' : '1180px',
+        barPad: narrow ? '12px 20px' : (embedded ? '16px 56px' : '18px 56px'),
+        rowGap: narrow ? '10px' : '18px', stepH: narrow ? '21px' : '24px', resH: narrow ? '28px' : '32px', protectTail: narrow ? '' : (pct > 0 ? ' beschermd' : ' om te beschermen'),
+        livePad: narrow ? '10px 14px' : '8px 10px 8px 16px',
+        liveF: narrow ? '14px' : '15px',
+        contentPad: narrow ? '20px 20px 32px' : '28px 56px 96px',
+        gapL: narrow ? '20px' : '28px', gapM: narrow ? '16px' : '20px',
+        h2: narrow ? '30px' : '40px', lead: narrow ? '16px' : '18px',
+        cardPad: narrow ? '20px 18px 20px' : '28px 30px 30px',
+        cols2: narrow ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
+        cols3: narrow ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))',
+        packCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 2fr) minmax(0, 1fr)',
+        tileDir: narrow ? 'row' : 'column', tileAlign: narrow ? 'center' : 'flex-start',
+        tileGap: narrow ? '14px' : '6px', tileMinH: narrow ? '64px' : '92px',
+        resCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) 380px',
+        groupPad: narrow ? '18px 16px 4px' : '22px 26px 8px', groupPadX: narrow ? '16px' : '26px',
+        sumW: narrow ? '68px' : '84px', bigF: narrow ? '48px' : '56px', boxImgW: narrow ? '96px' : '112px'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

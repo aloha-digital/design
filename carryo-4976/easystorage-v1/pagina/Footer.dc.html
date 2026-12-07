@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Carryo footer</title>
+<meta name="robots" content="noindex, nofollow">
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Just+Another+Hand&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<footer style="position: relative; overflow: hidden; font-family: 'Outfit', system-ui, sans-serif; background: #004260; color: #FFFFFF">
+<img src="./assets/e6a91bf63e700a96a0b2950f78667da3.webp" alt="" aria-hidden="true" style="position: absolute; z-index: 0; right: {{v.hexR}}; top: {{v.hexT}}; width: {{v.hexW}}; display: block; rotate: 90deg">
+<div style="position: relative; z-index: 1; display: flex; align-items: stretch">
+<div style="flex: none; width: calc(max(0px, (100vw - 1280px) / 2 + {{v.labelGap}})); background: #FFFFFF"></div>
+<img src="./assets/377cc4e2627c824569f992fd8590d399.svg" alt="Carryo, made by movers" style="display: block; height: {{v.labelH}}; width: auto">
+</div>
+<div style="position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: {{v.padT}} {{v.pad}} 32px; display: flex; flex-direction: column; gap: {{v.gap}}">
+<div style="display: grid; grid-template-columns: {{v.cols}}; gap: 40px 48px">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="position: relative; width: 150px; aspect-ratio: 104 / 90.6; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" viewBox="-2 -2 104 90.6" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M23.0,3.5 Q25.0,0.0 29.0,0.0L71.0,0.0 Q75.0,0.0 77.0,3.5L98.0,39.8 Q100.0,43.3 98.0,46.8L77.0,83.1 Q75.0,86.6 71.0,86.6L29.0,86.6 Q25.0,86.6 23.0,83.1L2.0,46.8 Q0.0,43.3 2.0,39.8Z" fill="none" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
+<p style="position: relative; margin: 0; font-family: 'Just Another Hand', cursive; font-size: 34px; line-height: 0.85; text-align: center; color: #FFFFFF; transform: rotate(-8deg)">Dat pakt<br>goed uit!</p>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; font-weight: 300; color: #FFFFFF; max-width: 300px">Verhuismateriaal en advies van verhuizers. Voor iedereen die zelf verhuist.</p>
+</div>
+<nav aria-label="Winkelen" style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #FFFFFF">Winkelen</p>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Verhuispakketten</a>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Verhuisdozen</a>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Inpakmateriaal</a>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Hoezen en bescherming</a>
+</nav>
+<nav aria-label="Hulp bij je verhuizing" style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #FFFFFF">Hulp bij je verhuizing</p>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Bereken je pakket</a>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Inpaktips</a>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Bezorging</a>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Veelgestelde vragen</a>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Contact</a>
+</nav>
+<nav aria-label="Carryo" style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #FFFFFF">Carryo</p>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Over Carryo</a>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Zakelijk bestellen</a>
+<a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Word Carryo-partner</a>
+</nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.3); font-size: 14px; color: #FFFFFF">
+<p style="margin: 0">© 2026 Carryo · Made by movers</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px">
+<a href="#" style="color: #FFFFFF; text-decoration: none">Privacy</a>
+<a href="#" style="color: #FFFFFF; text-decoration: none">Voorwaarden</a>
+<a href="#" style="color: #FFFFFF; text-decoration: none">Cookies</a>
+<span aria-hidden="true" style="width: 1px; height: 14px; background: rgba(255, 255, 255, 0.3)"></span>
+<a href="https://alohadigital.nl" style="color: rgba(255, 255, 255, 0.65); text-decoration: none">Shopify-webshop door Aloha Digital</a>
+</div>
+</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var narrow = !!this.props.mobile;
+    return {
+      v: {
+        pad: narrow ? '20px' : '56px',
+        padT: narrow ? '44px' : '56px',
+        gap: narrow ? '44px' : '64px',
+        cols: narrow ? 'minmax(0, 1fr)' : '1.4fr 1fr 1fr 1fr',
+        labelH: narrow ? '84px' : '112px',
+        labelGap: narrow ? '0px' : '20px',
+        hexR: narrow ? '-230px' : '-330px',
+        hexT: narrow ? '40px' : '60px',
+        hexW: narrow ? '340px' : '640px'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Carryo partnerpagina v2</title>
+<meta name="robots" content="noindex, nofollow">
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Just+Another+Hand&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #004260; background: #FFFFFF; overflow-x: clip">
+<header style="position: sticky; top: 0; z-index: 30; background: #FFFFFF">
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
+<div style="position: relative; height: 100px; background: #FFFFFF; box-shadow: 0 1px 0 #E3EAEC">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 32px; background: #004260"></div>
+<div style="position: absolute; z-index: 2; left: {{hd.tbL}}; right: {{hd.padR}}; top: 0; height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #FFFFFF; font-size: 13px; white-space: nowrap">
+<div style="display: flex; gap: 22px; min-width: 0; overflow: hidden"><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#63B8AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Samengesteld door verhuizers</span><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#63B8AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Bezorgd vóór je verhuisdag</span></div>
+<span style="display: inline-flex; align-items: center; gap: 7px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#63B8AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7a1.5 1.5 0 0 1 1 .4l7.4 7.4a1.5 1.5 0 0 1 0 2.1l-7.7 7.7a1.5 1.5 0 0 1-2.1 0l-7.4-7.4a1.5 1.5 0 0 1-.4-1z"></path></svg>{{p.pctLabel}} · automatisch verrekend</span>
+</div>
+<div style="position: absolute; z-index: 2; left: {{hd.navL}}; right: {{hd.padR}}; top: 32px; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px; min-width: 0"><span style="font-size: 13px; font-weight: 500; color: #336880; white-space: nowrap">Aanbevolen door</span><img src="{{p.logo}}" alt="{{p.logoAlt}}" style="display: block; flex: none; align-self: flex-start; height: {{v.barLogoH}}; width: auto"></div>
+<button type="button" aria-label="Winkelwagen, {{cartCount}} artikelen" style="position: relative; flex: none; width: 44px; height: 44px; border: none; background: none; color: #004260; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><sc-if value="{{hasCart}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #C21F35; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{cartCount}}</span></sc-if></button>
+</div>
+<svg aria-hidden="true" width="{{hd.labelW}}" height="100" style="position: absolute; z-index: 3; left: 0; top: 0; overflow: visible; filter: drop-shadow(0 6px 10px rgba(0, 38, 56, 0.14))"><path d="{{hd.labelD}}" fill="#FFFFFF"></path></svg>
+<a href="#" aria-label="Carryo" style="position: absolute; z-index: 4; left: {{hd.logoL}}; top: 27px; display: block"><svg role="img" aria-label="Carryo, made by movers" viewBox="0 0 840.584 257.868" style="display: block; flex: none; align-self: flex-start; height: 46px; width: calc(46px * 3.26); color: #C21F35"><path fill="currentColor" d="M520.295,47.185C499.658,48.668 487.78,56.306 478.912,70.099L478.912,55.736C478.912,51.78 475.705,48.573 471.75,48.573L453.233,48.573C449.277,48.573 446.071,51.78 446.071,55.736L446.071,188.785C446.071,192.741 449.277,195.947 453.233,195.947L473.406,195.947C477.362,195.947 480.568,192.741 480.568,188.785L480.568,124.468C480.568,94.392 495.44,78.937 521.65,78.931C521.529,78.932 521.102,78.933 520.86,78.935C524.79,78.946 527.985,75.728 527.985,71.78L527.985,54.334C527.985,50.172 524.446,46.887 520.295,47.185 M760.622,170.973C735.784,170.973 716.393,150.41 716.393,122.26C716.393,94.11 735.325,73.789 760.164,73.789C785.278,73.789 806.633,93.548 806.633,121.698C806.633,149.848 785.737,170.973 760.622,170.973M760.164,44.535C718.29,44.535 686.65,73.61 682.171,112.571L682.171,55.736C682.171,51.78 678.965,48.573 675.009,48.573L654.836,48.573C650.881,48.573 647.674,51.78 647.674,55.736L647.674,114.809C647.674,144.339 631.391,158.966 607.38,158.966C585.578,158.966 572.883,146.271 572.883,119.776L572.883,55.736C572.883,51.78 569.676,48.573 565.72,48.573L545.547,48.573C541.592,48.573 538.385,51.78 538.385,55.736L538.385,124.192C538.385,168.901 564.051,189.324 601.861,189.324C620.075,189.324 636.634,182.701 647.674,170.557L647.674,183.905C647.674,213.711 634.151,228.338 603.792,228.338C586.88,228.338 570.569,223.541 558.429,215.476C555.042,213.226 550.454,214.318 548.373,217.811L540.28,231.396C538.35,234.634 539.245,238.836 542.36,240.96C558.707,252.1 582.216,257.868 605.724,257.868C655.401,257.868 682.171,233.582 682.171,180.042L682.171,131.954C686.65,170.95 718.749,200.503 760.622,200.503C806.435,200.503 840.584,166.059 840.584,121.901C840.584,77.744 805.976,44.535 760.164,44.535 M253.349,168.349C228.51,168.349 209.744,150.41 209.744,122.26C209.744,94.11 228.51,76.171 253.349,76.171C278.464,76.171 297.23,94.11 297.23,122.26C297.23,150.41 278.464,168.349 253.349,168.349M324.014,48.573L303.841,48.573C299.885,48.573 296.679,51.78 296.679,55.736L296.679,66.511C284.811,53.264 268.252,46.917 249.486,46.917C211.855,46.917 183.08,69.478 176.429,105.753C176.428,105.755 176.427,105.758 176.426,105.76C173.739,121.234 166.263,134.555 154.593,146.618C140.914,160.523 124.276,167.245 105.149,167.245C65.132,167.245 36.154,139.095 36.154,99.354C36.154,59.612 65.132,31.462 105.149,31.462C123.137,31.462 138.925,37.402 152.12,49.479C154.861,51.988 159.099,51.891 161.805,49.346L174.745,37.177C177.72,34.378 177.743,29.676 174.829,26.814C157.051,9.353 132.097,0 103.493,0C44.157,0 0,41.673 0,99.354C0,157.034 44.157,198.707 103.217,198.707C133.403,198.707 159.338,188.465 177.237,169.419C177.28,169.373 177.323,169.332 177.366,169.286C177.439,169.207 178.274,168.301 178.614,167.922C180.576,165.767 182.463,163.59 184.267,161.391C196.655,184.301 220.43,197.879 249.486,197.879C269.632,197.879 286.743,190.98 298.335,176.905L298.335,188.785C298.335,192.741 301.541,195.947 305.497,195.947L324.014,195.947C327.969,195.947 331.176,192.741 331.176,188.785L331.176,55.736C331.176,51.78 327.969,48.573 324.014,48.573 M428.533,47.082C407.079,48.277 394.638,55.95 385.542,70.099L385.542,55.735C385.542,51.78 382.335,48.573 378.38,48.573L359.863,48.573C355.907,48.573 352.701,51.78 352.701,55.735L352.701,188.785C352.701,192.74 355.907,195.947 359.863,195.947L380.036,195.947C383.992,195.947 387.198,192.74 387.198,188.785L387.198,124.468C387.198,94.386 400.394,78.931 426.612,78.931L428.369,78.931C432.729,78.936 434.615,75.372 434.615,71.011L434.615,52.861C434.615,49.551 431.837,46.898 428.533,47.082 M47.003,240.949L38.147,226.365L31.882,226.365L31.882,257.25L37.97,257.25L37.97,237.295L46.64,251.573L47.35,251.548L56.06,237.219L56.06,257.25L62.105,257.25L62.105,226.365L55.814,226.365Z M245.634,239.224L238.942,226.365L232.059,226.365L242.604,245.206L242.604,257.249L248.649,257.249L248.649,245.204L259.238,226.365L252.355,226.365Z M304.228,240.949L295.372,226.365L289.107,226.365L289.107,257.25L295.196,257.25L295.196,237.295L303.866,251.573L304.575,251.548L313.285,237.219L313.285,257.25L319.33,257.25L319.33,226.365L313.04,226.365Z M157.666,244.498L169.358,244.498L169.358,238.763L157.666,238.763L157.666,232.188L170.461,232.188L170.461,226.365L151.578,226.365L151.578,257.249L170.682,257.249L170.682,251.426L157.666,251.426Z M131.11,248.756C129.433,250.536 127.256,251.426 124.579,251.426L118.403,251.426L118.403,232.188L124.579,232.188C127.256,232.188 129.433,233.079 131.11,234.858C132.786,236.638 133.624,238.955 133.624,241.808C133.624,244.66 132.786,246.977 131.11,248.756M135.191,230.821C132.352,227.85 128.815,226.365 124.579,226.365L112.314,226.365L112.314,257.249L124.579,257.249C128.815,257.249 132.352,255.765 135.191,252.794C138.029,249.824 139.448,246.161 139.448,241.808C139.448,237.454 138.029,233.793 135.191,230.821 M82.996,245.999L87.231,233.381L91.688,245.999ZM90.94,226.365L83.395,226.365L72.585,257.249L79.159,257.249L81.013,251.691L93.699,251.691L95.663,257.249L101.835,257.249Z M217.539,250.522C216.862,251.214 216.01,251.559 214.98,251.559L207.965,251.559L207.965,244.279L214.98,244.279C216.01,244.279 216.862,244.625 217.539,245.316C218.215,246.007 218.554,246.868 218.554,247.896C218.554,248.956 218.215,249.831 217.539,250.522M207.965,232.057L214.053,232.057C215.024,232.057 215.819,232.382 216.436,233.028C217.053,233.675 217.362,234.484 217.362,235.455C217.362,236.425 217.046,237.235 216.414,237.882C215.781,238.528 214.994,238.852 214.053,238.852L207.965,238.852ZM220.539,241.234C222.481,239.676 223.451,237.617 223.451,235.057C223.451,232.527 222.547,230.447 220.738,228.814C218.929,227.181 216.7,226.365 214.053,226.365L201.876,226.365L201.876,257.25L214.98,257.25C217.686,257.25 219.966,256.412 221.819,254.735C223.672,253.059 224.598,250.912 224.598,248.293C224.598,245.147 223.245,242.793 220.539,241.234 M497.168,244.19C496.859,243.66 496.41,243.146 495.822,242.646C495.233,242.145 494.712,241.749 494.256,241.454C493.8,241.161 493.153,240.844 492.315,240.506C491.476,240.168 490.815,239.918 490.329,239.756C489.844,239.594 489.13,239.365 488.189,239.072C485.895,238.366 484.343,237.712 483.535,237.108C482.725,236.506 482.322,235.719 482.322,234.748C482.322,233.837 482.681,233.093 483.402,232.52C484.122,231.946 485.116,231.659 486.38,231.659C489.086,231.659 491.057,232.983 492.293,235.631L497.41,232.675C496.352,230.498 494.874,228.799 492.977,227.578C491.08,226.358 488.88,225.748 486.38,225.748C483.585,225.748 481.197,226.579 479.21,228.24C477.225,229.902 476.232,232.131 476.232,234.925C476.232,236.336 476.482,237.571 476.983,238.63C477.483,239.69 478.211,240.564 479.166,241.256C480.122,241.947 481.078,242.498 482.034,242.911C482.99,243.323 484.159,243.734 485.542,244.146C488.041,244.851 489.778,245.506 490.748,246.11C491.719,246.712 492.205,247.558 492.205,248.646C492.205,249.587 491.807,250.368 491.013,250.984C490.219,251.602 488.968,251.911 487.263,251.911C483.733,251.911 481.365,250.338 480.159,247.189L474.953,250.234C475.805,252.588 477.276,254.448 479.365,255.816C481.453,257.183 484.027,257.867 487.087,257.867C490.41,257.867 493.108,257.03 495.183,255.352C497.256,253.676 498.293,251.411 498.293,248.558C498.293,247.676 498.183,246.859 497.961,246.11C497.742,245.359 497.477,244.72 497.168,244.19 M457.304,239.844C456.481,240.741 455.495,241.19 454.348,241.19L448.082,241.19L448.082,232.057L454.348,232.057C455.495,232.057 456.481,232.498 457.304,233.381C458.127,234.263 458.539,235.337 458.539,236.601C458.539,237.867 458.127,238.947 457.304,239.844M458.673,245.601C460.466,244.777 461.909,243.55 462.995,241.918C464.084,240.285 464.629,238.514 464.629,236.601C464.629,233.777 463.629,231.366 461.629,229.365C459.627,227.366 457.202,226.365 454.348,226.365L441.995,226.365L441.995,257.25L448.082,257.25L448.082,246.529L452.693,246.529L458.938,257.25L465.51,257.25Z M354.675,248.997C352.781,250.912 350.423,251.884 347.599,251.911C344.776,251.939 342.399,251.013 340.468,249.135C338.538,247.255 337.559,244.845 337.531,241.904C337.502,238.964 338.434,236.528 340.327,234.597C342.221,232.666 344.579,231.688 347.403,231.66C350.226,231.633 352.603,232.565 354.534,234.459C356.464,236.353 357.444,238.77 357.472,241.711C357.501,244.652 356.568,247.08 354.675,248.997M358.774,230.292C355.625,227.22 351.817,225.705 347.345,225.749C342.875,225.792 339.102,227.38 336.03,230.513C332.957,233.647 331.443,237.462 331.486,241.963C331.53,246.463 333.118,250.25 336.251,253.323C339.384,256.396 343.186,257.91 347.657,257.867C352.128,257.823 355.907,256.236 358.995,253.102C362.082,249.969 363.605,246.152 363.561,241.652C363.517,237.151 361.921,233.366 358.774,230.292 M385.589,250.11L378.037,226.365L371.419,226.365L381.786,257.249L389.332,257.249L399.745,226.365L393.082,226.365Z M416.312,244.498L428.004,244.498L428.004,238.763L416.312,238.763L416.312,232.188L429.106,232.188L429.106,226.365L410.223,226.365L410.223,257.249L429.327,257.249L429.327,251.426L416.312,251.426Z"></path></svg></a>
+</div>
+</sc-if>
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
+<div style="height: 64px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 1px 0 #E3EAEC">
+<div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+<a href="#" aria-label="Carryo" style="display: flex; flex: none"><svg role="img" aria-label="Carryo, made by movers" viewBox="0 0 840.584 257.868" style="display: block; flex: none; align-self: flex-start; height: 30px; width: calc(30px * 3.26); color: #C21F35"><path fill="currentColor" d="M520.295,47.185C499.658,48.668 487.78,56.306 478.912,70.099L478.912,55.736C478.912,51.78 475.705,48.573 471.75,48.573L453.233,48.573C449.277,48.573 446.071,51.78 446.071,55.736L446.071,188.785C446.071,192.741 449.277,195.947 453.233,195.947L473.406,195.947C477.362,195.947 480.568,192.741 480.568,188.785L480.568,124.468C480.568,94.392 495.44,78.937 521.65,78.931C521.529,78.932 521.102,78.933 520.86,78.935C524.79,78.946 527.985,75.728 527.985,71.78L527.985,54.334C527.985,50.172 524.446,46.887 520.295,47.185 M760.622,170.973C735.784,170.973 716.393,150.41 716.393,122.26C716.393,94.11 735.325,73.789 760.164,73.789C785.278,73.789 806.633,93.548 806.633,121.698C806.633,149.848 785.737,170.973 760.622,170.973M760.164,44.535C718.29,44.535 686.65,73.61 682.171,112.571L682.171,55.736C682.171,51.78 678.965,48.573 675.009,48.573L654.836,48.573C650.881,48.573 647.674,51.78 647.674,55.736L647.674,114.809C647.674,144.339 631.391,158.966 607.38,158.966C585.578,158.966 572.883,146.271 572.883,119.776L572.883,55.736C572.883,51.78 569.676,48.573 565.72,48.573L545.547,48.573C541.592,48.573 538.385,51.78 538.385,55.736L538.385,124.192C538.385,168.901 564.051,189.324 601.861,189.324C620.075,189.324 636.634,182.701 647.674,170.557L647.674,183.905C647.674,213.711 634.151,228.338 603.792,228.338C586.88,228.338 570.569,223.541 558.429,215.476C555.042,213.226 550.454,214.318 548.373,217.811L540.28,231.396C538.35,234.634 539.245,238.836 542.36,240.96C558.707,252.1 582.216,257.868 605.724,257.868C655.401,257.868 682.171,233.582 682.171,180.042L682.171,131.954C686.65,170.95 718.749,200.503 760.622,200.503C806.435,200.503 840.584,166.059 840.584,121.901C840.584,77.744 805.976,44.535 760.164,44.535 M253.349,168.349C228.51,168.349 209.744,150.41 209.744,122.26C209.744,94.11 228.51,76.171 253.349,76.171C278.464,76.171 297.23,94.11 297.23,122.26C297.23,150.41 278.464,168.349 253.349,168.349M324.014,48.573L303.841,48.573C299.885,48.573 296.679,51.78 296.679,55.736L296.679,66.511C284.811,53.264 268.252,46.917 249.486,46.917C211.855,46.917 183.08,69.478 176.429,105.753C176.428,105.755 176.427,105.758 176.426,105.76C173.739,121.234 166.263,134.555 154.593,146.618C140.914,160.523 124.276,167.245 105.149,167.245C65.132,167.245 36.154,139.095 36.154,99.354C36.154,59.612 65.132,31.462 105.149,31.462C123.137,31.462 138.925,37.402 152.12,49.479C154.861,51.988 159.099,51.891 161.805,49.346L174.745,37.177C177.72,34.378 177.743,29.676 174.829,26.814C157.051,9.353 132.097,0 103.493,0C44.157,0 0,41.673 0,99.354C0,157.034 44.157,198.707 103.217,198.707C133.403,198.707 159.338,188.465 177.237,169.419C177.28,169.373 177.323,169.332 177.366,169.286C177.439,169.207 178.274,168.301 178.614,167.922C180.576,165.767 182.463,163.59 184.267,161.391C196.655,184.301 220.43,197.879 249.486,197.879C269.632,197.879 286.743,190.98 298.335,176.905L298.335,188.785C298.335,192.741 301.541,195.947 305.497,195.947L324.014,195.947C327.969,195.947 331.176,192.741 331.176,188.785L331.176,55.736C331.176,51.78 327.969,48.573 324.014,48.573 M428.533,47.082C407.079,48.277 394.638,55.95 385.542,70.099L385.542,55.735C385.542,51.78 382.335,48.573 378.38,48.573L359.863,48.573C355.907,48.573 352.701,51.78 352.701,55.735L352.701,188.785C352.701,192.74 355.907,195.947 359.863,195.947L380.036,195.947C383.992,195.947 387.198,192.74 387.198,188.785L387.198,124.468C387.198,94.386 400.394,78.931 426.612,78.931L428.369,78.931C432.729,78.936 434.615,75.372 434.615,71.011L434.615,52.861C434.615,49.551 431.837,46.898 428.533,47.082 M47.003,240.949L38.147,226.365L31.882,226.365L31.882,257.25L37.97,257.25L37.97,237.295L46.64,251.573L47.35,251.548L56.06,237.219L56.06,257.25L62.105,257.25L62.105,226.365L55.814,226.365Z M245.634,239.224L238.942,226.365L232.059,226.365L242.604,245.206L242.604,257.249L248.649,257.249L248.649,245.204L259.238,226.365L252.355,226.365Z M304.228,240.949L295.372,226.365L289.107,226.365L289.107,257.25L295.196,257.25L295.196,237.295L303.866,251.573L304.575,251.548L313.285,237.219L313.285,257.25L319.33,257.25L319.33,226.365L313.04,226.365Z M157.666,244.498L169.358,244.498L169.358,238.763L157.666,238.763L157.666,232.188L170.461,232.188L170.461,226.365L151.578,226.365L151.578,257.249L170.682,257.249L170.682,251.426L157.666,251.426Z M131.11,248.756C129.433,250.536 127.256,251.426 124.579,251.426L118.403,251.426L118.403,232.188L124.579,232.188C127.256,232.188 129.433,233.079 131.11,234.858C132.786,236.638 133.624,238.955 133.624,241.808C133.624,244.66 132.786,246.977 131.11,248.756M135.191,230.821C132.352,227.85 128.815,226.365 124.579,226.365L112.314,226.365L112.314,257.249L124.579,257.249C128.815,257.249 132.352,255.765 135.191,252.794C138.029,249.824 139.448,246.161 139.448,241.808C139.448,237.454 138.029,233.793 135.191,230.821 M82.996,245.999L87.231,233.381L91.688,245.999ZM90.94,226.365L83.395,226.365L72.585,257.249L79.159,257.249L81.013,251.691L93.699,251.691L95.663,257.249L101.835,257.249Z M217.539,250.522C216.862,251.214 216.01,251.559 214.98,251.559L207.965,251.559L207.965,244.279L214.98,244.279C216.01,244.279 216.862,244.625 217.539,245.316C218.215,246.007 218.554,246.868 218.554,247.896C218.554,248.956 218.215,249.831 217.539,250.522M207.965,232.057L214.053,232.057C215.024,232.057 215.819,232.382 216.436,233.028C217.053,233.675 217.362,234.484 217.362,235.455C217.362,236.425 217.046,237.235 216.414,237.882C215.781,238.528 214.994,238.852 214.053,238.852L207.965,238.852ZM220.539,241.234C222.481,239.676 223.451,237.617 223.451,235.057C223.451,232.527 222.547,230.447 220.738,228.814C218.929,227.181 216.7,226.365 214.053,226.365L201.876,226.365L201.876,257.25L214.98,257.25C217.686,257.25 219.966,256.412 221.819,254.735C223.672,253.059 224.598,250.912 224.598,248.293C224.598,245.147 223.245,242.793 220.539,241.234 M497.168,244.19C496.859,243.66 496.41,243.146 495.822,242.646C495.233,242.145 494.712,241.749 494.256,241.454C493.8,241.161 493.153,240.844 492.315,240.506C491.476,240.168 490.815,239.918 490.329,239.756C489.844,239.594 489.13,239.365 488.189,239.072C485.895,238.366 484.343,237.712 483.535,237.108C482.725,236.506 482.322,235.719 482.322,234.748C482.322,233.837 482.681,233.093 483.402,232.52C484.122,231.946 485.116,231.659 486.38,231.659C489.086,231.659 491.057,232.983 492.293,235.631L497.41,232.675C496.352,230.498 494.874,228.799 492.977,227.578C491.08,226.358 488.88,225.748 486.38,225.748C483.585,225.748 481.197,226.579 479.21,228.24C477.225,229.902 476.232,232.131 476.232,234.925C476.232,236.336 476.482,237.571 476.983,238.63C477.483,239.69 478.211,240.564 479.166,241.256C480.122,241.947 481.078,242.498 482.034,242.911C482.99,243.323 484.159,243.734 485.542,244.146C488.041,244.851 489.778,245.506 490.748,246.11C491.719,246.712 492.205,247.558 492.205,248.646C492.205,249.587 491.807,250.368 491.013,250.984C490.219,251.602 488.968,251.911 487.263,251.911C483.733,251.911 481.365,250.338 480.159,247.189L474.953,250.234C475.805,252.588 477.276,254.448 479.365,255.816C481.453,257.183 484.027,257.867 487.087,257.867C490.41,257.867 493.108,257.03 495.183,255.352C497.256,253.676 498.293,251.411 498.293,248.558C498.293,247.676 498.183,246.859 497.961,246.11C497.742,245.359 497.477,244.72 497.168,244.19 M457.304,239.844C456.481,240.741 455.495,241.19 454.348,241.19L448.082,241.19L448.082,232.057L454.348,232.057C455.495,232.057 456.481,232.498 457.304,233.381C458.127,234.263 458.539,235.337 458.539,236.601C458.539,237.867 458.127,238.947 457.304,239.844M458.673,245.601C460.466,244.777 461.909,243.55 462.995,241.918C464.084,240.285 464.629,238.514 464.629,236.601C464.629,233.777 463.629,231.366 461.629,229.365C459.627,227.366 457.202,226.365 454.348,226.365L441.995,226.365L441.995,257.25L448.082,257.25L448.082,246.529L452.693,246.529L458.938,257.25L465.51,257.25Z M354.675,248.997C352.781,250.912 350.423,251.884 347.599,251.911C344.776,251.939 342.399,251.013 340.468,249.135C338.538,247.255 337.559,244.845 337.531,241.904C337.502,238.964 338.434,236.528 340.327,234.597C342.221,232.666 344.579,231.688 347.403,231.66C350.226,231.633 352.603,232.565 354.534,234.459C356.464,236.353 357.444,238.77 357.472,241.711C357.501,244.652 356.568,247.08 354.675,248.997M358.774,230.292C355.625,227.22 351.817,225.705 347.345,225.749C342.875,225.792 339.102,227.38 336.03,230.513C332.957,233.647 331.443,237.462 331.486,241.963C331.53,246.463 333.118,250.25 336.251,253.323C339.384,256.396 343.186,257.91 347.657,257.867C352.128,257.823 355.907,256.236 358.995,253.102C362.082,249.969 363.605,246.152 363.561,241.652C363.517,237.151 361.921,233.366 358.774,230.292 M385.589,250.11L378.037,226.365L371.419,226.365L381.786,257.249L389.332,257.249L399.745,226.365L393.082,226.365Z M416.312,244.498L428.004,244.498L428.004,238.763L416.312,238.763L416.312,232.188L429.106,232.188L429.106,226.365L410.223,226.365L410.223,257.249L429.327,257.249L429.327,251.426L416.312,251.426Z"></path></svg></a>
+<span aria-hidden="true" style="flex: none; width: 1px; height: 30px; background: #C9D6DB"></span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 11px; font-weight: 500; color: #336880; white-space: nowrap">Aanbevolen door</span><img src="{{p.logo}}" alt="{{p.logoAlt}}" style="display: block; flex: none; align-self: flex-start; height: {{v.barLogoH}}; width: auto"></div>
+</div>
+<button type="button" aria-label="Winkelwagen, {{cartCount}} artikelen" style="position: relative; flex: none; width: 44px; height: 44px; border: none; background: none; color: #004260; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><sc-if value="{{hasCart}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #C21F35; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{cartCount}}</span></sc-if></button>
+</div>
+</sc-if>
+</header>
+<main>
+<section aria-label="Welkom" style="position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: {{v.heroH}}; padding: {{v.heroPad}}">
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
+<div style="position: relative; height: 260px; margin-bottom: 28px">
+<img src="{{p.photo}}" alt="{{p.photoAlt}}" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: {{p.photoPosM}}">
+<div style="position: absolute; right: 16px; bottom: -34px"><div style="position: relative; flex: none; width: 96px; aspect-ratio: 104 / 90.6; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1"><svg aria-hidden="true" viewBox="-2 -2 104 90.6" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M23.0,3.5 Q25.0,0.0 29.0,0.0L71.0,0.0 Q75.0,0.0 77.0,3.5L98.0,39.8 Q100.0,43.3 98.0,46.8L77.0,83.1 Q75.0,86.6 71.0,86.6L29.0,86.6 Q25.0,86.6 23.0,83.1L2.0,46.8 Q0.0,43.3 2.0,39.8Z" fill="#FFFFFF" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><p style="position: relative; margin: 0; font-family: 'Just Another Hand', cursive; font-size: 27px; line-height: 0.85; text-align: center; color: #004260; transform: rotate(-8deg)">{{p.pct}}%<br>korting!</p></div></div>
+</div>
+</sc-if>
+<div style="position: relative; z-index: 2; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 {{v.pad}}; display: grid; grid-template-columns: {{v.cols2}}; gap: 72px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px; max-width: 560px">
+<span style="flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: {{v.badgeH}}; padding: 0 16px 0 12px; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: {{v.badgeF}}; font-weight: 600; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7a1.5 1.5 0 0 1 1 .4l7.4 7.4a1.5 1.5 0 0 1 0 2.1l-7.7 7.7a1.5 1.5 0 0 1-2.1 0l-7.4-7.4a1.5 1.5 0 0 1-.4-1z"></path><path d="M8 8h.01"></path></svg>{{p.badge}}</span>
+<h1 style="margin: 0; font-size: {{v.h1}}; line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; color: #004260; text-wrap: balance">{{p.h1}}</h1>
+<p style="margin: 0; font-size: {{v.lead}}; line-height: 1.5; font-weight: 300; color: #004260">{{p.lead}}</p>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<a href="#keuzehulp" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 30px; border-radius: 999px; background: #C21F35; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 600; width: {{v.ctaW}}">Bereken wat je nodig hebt<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<p style="margin: 0; font-size: 15px; color: #265E78">Je korting wordt automatisch verrekend. Geen code nodig.</p>
+</div>
+</div>
+</div>
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; z-index: 1; left: 50%; right: 0; top: 0; bottom: 0; overflow: hidden">
+<div style="position: absolute; inset: 0; clip-path: polygon(193.2px 0px, 100% 0px, 100% 100%, 193.2px 100%, 30.4px 338px, 27.5px 332px, 25.8px 326px, 25.2px 320px, 25.8px 314px, 27.5px 308px, 30.4px 302px)"><img src="{{p.photo}}" alt="{{p.photoAlt}}" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: {{p.photoPos}}"></div>
+<div style="position: absolute; z-index: 3; right: 48px; top: 48px"><div style="position: relative; flex: none; width: 170px; aspect-ratio: 104 / 90.6; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1"><svg aria-hidden="true" viewBox="-2 -2 104 90.6" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M23.0,3.5 Q25.0,0.0 29.0,0.0L71.0,0.0 Q75.0,0.0 77.0,3.5L98.0,39.8 Q100.0,43.3 98.0,46.8L77.0,83.1 Q75.0,86.6 71.0,86.6L29.0,86.6 Q25.0,86.6 23.0,83.1L2.0,46.8 Q0.0,43.3 2.0,39.8Z" fill="#FFFFFF" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><p style="position: relative; margin: 0; font-family: 'Just Another Hand', cursive; font-size: 40px; line-height: 0.85; text-align: center; color: #004260; transform: rotate(-8deg)">{{p.pct}}%<br>korting!</p></div></div>
+</div>
+</sc-if>
+</section>
+<section id="keuzehulp" aria-label="Keuzehulp" style="background: #F4F7F8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 {{v.pad}}; padding-top: {{v.khTop}}; padding-bottom: {{v.khBot}}; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C21F35">Keuzehulp</p>
+<h2 style="margin: 0; font-size: {{v.h2}}; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; color: #004260; text-wrap: balance">Hoeveel heb jij nodig?</h2>
+<p style="margin: 0; font-size: {{v.lead}}; line-height: 1.5; font-weight: 300; color: #004260; max-width: 680px">{{p.khLead}}</p>
+</div>
+<dc-import name="KeuzehulpV2" force-mobile="{{narrow}}" embedded="{{true}}" partner="{{p.name}}" discount="{{p.pctStr}}" hint-size="100%,1400px"></dc-import>
+</section>
+<section id="pakketten" aria-labelledby="pk-title" style="padding: {{v.sec}} 0 {{v.secHalf}}">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 {{v.pad}}; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C21F35">Verhuispakketten</p>
+<h2 id="pk-title" style="margin: 0; font-size: {{v.h2}}; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; color: #004260; text-wrap: balance">Liever een vast pakket?</h2>
+<p style="margin: 0; font-size: {{v.lead}}; line-height: 1.5; font-weight: 300; color: #004260">Drie vaste sets, samengesteld per woninggrootte. De prijzen zijn inclusief je korting.</p>
+</div>
+<div style="display: grid; grid-template-columns: {{v.cols3}}; gap: 24px; align-items: stretch">
+<sc-for list="{{kits}}" as="k" hint-placeholder-count="3">
+<article style="position: relative; display: flex; flex-direction: column; background: #F4F7F8; border-radius: 20px; overflow: hidden">
+<div style="position: relative; height: {{v.kitImgH}}; display: flex; align-items: center; justify-content: center">
+<img src="./assets/4cab2192e24120667c9bfa29fa930381.png" alt="" style="position: relative; width: 62%; max-width: 250px">
+<div style="position: absolute; top: 18px; left: 18px; width: 72px; height: 63px">
+<svg viewBox="0 0 100 88" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="#004260"></path></svg>
+<div style="position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; line-height: 1"><span style="font-size: 22px; font-weight: 700">{{k.boxes}}</span><span style="font-size: 11px; font-weight: 500">dozen</span></div>
+</div>
+<sc-if value="{{k.pop}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 18px; right: 18px; padding: 7px 12px; border-radius: 999px; background: #FFFFFF; color: #004260; font-size: 13px; font-weight: 600">Vaak de juiste maat</span></sc-if>
+</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1">
+<div><h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #004260; letter-spacing: -0.01em">{{k.name}}</h3><p style="margin: 4px 0 0; font-size: 15px; color: #336880">{{k.sub}}</p></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<sc-for list="{{k.items}}" as="it" hint-placeholder-count="3"><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E8A80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{it.t}}</li></sc-for>
+</ul>
+<div style="margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 8px">
+<div style="min-width: 0"><p style="margin: 0; font-size: 28px; font-weight: 700; color: #004260; letter-spacing: -0.02em">{{k.disc}}</p><p style="margin: 2px 0 0; font-size: 13px; color: #336880">Normaal<s>&nbsp;{{k.price}}</s> · incl. btw</p></div>
+<sc-if value="{{k.notAdded}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{k.add}}" style="display: inline-flex; align-items: center; gap: 8px; flex: none; white-space: nowrap; height: 48px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #004260; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>In winkelmand</button></sc-if>
+<sc-if value="{{k.added}}" hint-placeholder-val="{{false}}"><span role="status" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: 16px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F6F66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Toegevoegd</span></sc-if>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+<section aria-labelledby="ex-title" style="padding: {{v.secHalf}} 0 {{v.sec}}">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 {{v.pad}}; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<h2 id="ex-title" style="margin: 0; font-size: {{v.h3}}; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; color: #004260">{{p.exTitle}}</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px"><span style="flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: 13px; font-weight: 600; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7a1.5 1.5 0 0 1 1 .4l7.4 7.4a1.5 1.5 0 0 1 0 2.1l-7.7 7.7a1.5 1.5 0 0 1-2.1 0l-7.4-7.4a1.5 1.5 0 0 1-.4-1z"></path><path d="M8 8h.01"></path></svg>{{p.pctLabel}}</span><span style="font-size: 17px; font-weight: 300; color: #004260">Ook op losse verhuismaterialen.</span></div>
+</div>
+<div style="display: grid; grid-template-columns: {{v.cols3}}; gap: 16px">
+<sc-for list="{{extras}}" as="x" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 20px; background: #F4F7F8">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="position: relative; isolation: isolate; flex: none; width: 52px; height: 46px; display: flex; align-items: center; justify-content: center"><svg viewBox="-3 -3 106 94" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="none" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.icon}}"></path></svg></span>
+<div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 17px; font-weight: 600; color: #004260">{{x.name}}</p><p style="margin: 2px 0 0; font-size: 14px; color: #336880">{{x.price}} · {{x.unit}}</p></div>
+<sc-if value="{{x.none}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{x.inc}}" aria-label="{{x.name}} toevoegen" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #004260; background: #FFFFFF; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></sc-if>
+<sc-if value="{{x.some}}" hint-placeholder-val="{{false}}"><div style="flex: none; display: flex; align-items: center; border-radius: 999px; height: 44px; background: #D3EBE7"><button type="button" onClick="{{x.dec}}" aria-label="{{x.name}} minder" style="width: 40px; height: 44px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><output aria-live="polite" style="min-width: 22px; text-align: center; font-size: 16px; font-weight: 600; color: #004260">{{x.qty}}</output><button type="button" onClick="{{x.inc}}" aria-label="{{x.name}} meer" style="width: 40px; height: 44px; border: none; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></sc-if>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #265E78">{{x.info}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section aria-label="Aanbeveling" style="padding: 0 0 {{v.sec}}">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 {{v.pad}}">
+<figure style="margin: 0 auto; max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+<img src="{{p.logo}}" alt="{{p.logoAlt}}" style="display: block; flex: none; align-self: center; height: {{v.qLogoH}}; width: auto">
+<sc-if value="{{p.hasQuote}}" hint-placeholder-val="{{false}}">
+<blockquote style="margin: 0; font-size: {{v.qF}}; line-height: 1.3; letter-spacing: -0.015em; font-weight: 300; color: #004260; text-wrap: balance">“{{p.quote}}”</blockquote>
+<figcaption style="font-size: 15px; color: #336880">{{p.quoteBy}}</figcaption>
+</sc-if>
+<sc-if value="{{p.noQuote}}" hint-placeholder-val="{{true}}">
+<blockquote style="margin: 0; font-size: {{v.qF}}; line-height: 1.3; letter-spacing: -0.015em; font-weight: 300; color: #9DB6BE">“Hier komt jullie aanbeveling.”</blockquote>
+<figcaption style="font-size: 14px; color: #336880">Plek voor een korte quote met naam en functie, aangeleverd door {{p.name}}. Zonder quote valt dit blok weg.</figcaption>
+</sc-if>
+</figure>
+</div>
+</section>
+<section aria-labelledby="tl-title" style="position: relative; overflow: hidden; background: #F4F7F8; padding: {{v.sec}} 0">
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 {{v.pad}}; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 680px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #004260">{{p.tlEyebrow}}</p>
+<h2 id="tl-title" style="margin: 0; font-size: {{v.h2}}; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; color: #004260; text-wrap: balance">{{p.tlTitle}}</h2>
+<p style="margin: 0; font-size: {{v.lead}}; line-height: 1.5; font-weight: 300">{{p.tlLead}}</p>
+</div>
+<div style="position: relative">
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><div aria-hidden="true" style="position: absolute; top: 22px; left: 26px; right: 26px; height: 3px; border-radius: 2px; background: #63B8AF"></div></sc-if>
+<ol style="position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: {{v.stepGrid}}; gap: {{v.stepGap}}">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<li style="display: grid; grid-template-columns: {{v.stepCols}}; gap: 16px; align-content: start">
+<sc-if value="{{s.bag}}" hint-placeholder-val="{{false}}"><span style="position: relative; flex: none; width: 52px; height: 46px"><svg viewBox="0 0 100 88" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="#004260"></path></svg><span style="position: relative; display: flex; height: 100%; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></span></span></sc-if>
+<sc-if value="{{s.num}}" hint-placeholder-val="{{true}}"><span style="position: relative; flex: none; width: 52px; height: 46px"><svg viewBox="0 0 100 88" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="#FFFFFF" stroke="#004260" stroke-width="5"></path></svg><span style="position: relative; display: flex; height: 100%; align-items: center; justify-content: center"><span style="font-size: 16px; font-weight: 700; color: #004260">{{s.n}}</span></span></span></sc-if>
+<sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><span style="position: relative; flex: none; width: 52px; height: 46px"><svg viewBox="0 0 100 88" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="#004260"></path></svg><span style="position: relative; display: flex; height: 100%; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></span></sc-if>
+<div><p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #265E78">{{s.when}}</p><p style="margin: 6px 0 0; font-size: 19px; font-weight: 600; color: #004260">{{s.title}}</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #265E78">{{s.text}}</p>
+<sc-if value="{{s.bag}}" hint-placeholder-val="{{false}}"><a href="#keuzehulp" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; margin-top: 14px; padding: 0 18px; border-radius: 999px; background: #004260; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Bereken je dozen<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
+</div>
+</li>
+</sc-for>
+</ol>
+</div>
+</div>
+</section>
+<section aria-label="Waarom Carryo" style="border-bottom: 1px solid #E3EAEC">
+<div style="max-width: 1280px; margin: 0 auto; padding: {{v.uspPad}}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px 32px">
+<sc-for list="{{usps}}" as="u" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="position: relative; isolation: isolate; flex: none; width: 52px; height: 46px; display: flex; align-items: center; justify-content: center"><svg viewBox="-3 -3 106 94" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%"><path d="M20.6,7.8 Q25,0 34,0L66,0 Q75,0 79.4,7.8L95.6,36.2 Q100,44 95.6,51.8L79.4,80.2 Q75,88 66,88L34,88 Q25,88 20.6,80.2L4.4,51.8 Q0,44 4.4,36.2Z" fill="none" stroke="#004260" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{u.icon}}"></path></svg></span>
+<div><p style="margin: 0; font-size: 16px; font-weight: 600; color: #004260">{{u.t}}</p><p style="margin: 2px 0 0; font-size: 14px; color: #336880">{{u.s}}</p></div>
+</div>
+</sc-for>
+</div>
+</section>
+<section aria-labelledby="fq-title" style="padding: {{v.sec}} 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 {{v.pad}}; display: grid; grid-template-columns: {{v.faqCols}}; gap: 32px 72px; align-items: start">
+<h2 id="fq-title" style="margin: 0; font-size: {{v.h2}}; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; color: #004260; text-wrap: balance">Goed om te weten</h2>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #DCE4E7">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid #DCE4E7">
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.openStr}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; border: none; background: none; color: #004260; font-family: inherit; font-size: 18px; font-weight: 600; text-align: left; cursor: pointer">{{f.q}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{f.rot}})"><path d="M12 5v14M5 12h14"></path></svg></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 0 0 22px; max-width: 640px; font-size: 16px; line-height: 1.6; color: #265E78">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+</main>
+<footer style="background: #004260; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 {{v.pad}}; padding-top: 56px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: {{v.fCols}}; gap: 32px 48px">
+<div style="display: flex; flex-direction: column; gap: 16px"><svg role="img" aria-label="Carryo, made by movers" viewBox="0 0 840.584 257.868" style="display: block; flex: none; align-self: flex-start; height: 40px; width: calc(40px * 3.26); color: #FFFFFF"><path fill="currentColor" d="M520.295,47.185C499.658,48.668 487.78,56.306 478.912,70.099L478.912,55.736C478.912,51.78 475.705,48.573 471.75,48.573L453.233,48.573C449.277,48.573 446.071,51.78 446.071,55.736L446.071,188.785C446.071,192.741 449.277,195.947 453.233,195.947L473.406,195.947C477.362,195.947 480.568,192.741 480.568,188.785L480.568,124.468C480.568,94.392 495.44,78.937 521.65,78.931C521.529,78.932 521.102,78.933 520.86,78.935C524.79,78.946 527.985,75.728 527.985,71.78L527.985,54.334C527.985,50.172 524.446,46.887 520.295,47.185 M760.622,170.973C735.784,170.973 716.393,150.41 716.393,122.26C716.393,94.11 735.325,73.789 760.164,73.789C785.278,73.789 806.633,93.548 806.633,121.698C806.633,149.848 785.737,170.973 760.622,170.973M760.164,44.535C718.29,44.535 686.65,73.61 682.171,112.571L682.171,55.736C682.171,51.78 678.965,48.573 675.009,48.573L654.836,48.573C650.881,48.573 647.674,51.78 647.674,55.736L647.674,114.809C647.674,144.339 631.391,158.966 607.38,158.966C585.578,158.966 572.883,146.271 572.883,119.776L572.883,55.736C572.883,51.78 569.676,48.573 565.72,48.573L545.547,48.573C541.592,48.573 538.385,51.78 538.385,55.736L538.385,124.192C538.385,168.901 564.051,189.324 601.861,189.324C620.075,189.324 636.634,182.701 647.674,170.557L647.674,183.905C647.674,213.711 634.151,228.338 603.792,228.338C586.88,228.338 570.569,223.541 558.429,215.476C555.042,213.226 550.454,214.318 548.373,217.811L540.28,231.396C538.35,234.634 539.245,238.836 542.36,240.96C558.707,252.1 582.216,257.868 605.724,257.868C655.401,257.868 682.171,233.582 682.171,180.042L682.171,131.954C686.65,170.95 718.749,200.503 760.622,200.503C806.435,200.503 840.584,166.059 840.584,121.901C840.584,77.744 805.976,44.535 760.164,44.535 M253.349,168.349C228.51,168.349 209.744,150.41 209.744,122.26C209.744,94.11 228.51,76.171 253.349,76.171C278.464,76.171 297.23,94.11 297.23,122.26C297.23,150.41 278.464,168.349 253.349,168.349M324.014,48.573L303.841,48.573C299.885,48.573 296.679,51.78 296.679,55.736L296.679,66.511C284.811,53.264 268.252,46.917 249.486,46.917C211.855,46.917 183.08,69.478 176.429,105.753C176.428,105.755 176.427,105.758 176.426,105.76C173.739,121.234 166.263,134.555 154.593,146.618C140.914,160.523 124.276,167.245 105.149,167.245C65.132,167.245 36.154,139.095 36.154,99.354C36.154,59.612 65.132,31.462 105.149,31.462C123.137,31.462 138.925,37.402 152.12,49.479C154.861,51.988 159.099,51.891 161.805,49.346L174.745,37.177C177.72,34.378 177.743,29.676 174.829,26.814C157.051,9.353 132.097,0 103.493,0C44.157,0 0,41.673 0,99.354C0,157.034 44.157,198.707 103.217,198.707C133.403,198.707 159.338,188.465 177.237,169.419C177.28,169.373 177.323,169.332 177.366,169.286C177.439,169.207 178.274,168.301 178.614,167.922C180.576,165.767 182.463,163.59 184.267,161.391C196.655,184.301 220.43,197.879 249.486,197.879C269.632,197.879 286.743,190.98 298.335,176.905L298.335,188.785C298.335,192.741 301.541,195.947 305.497,195.947L324.014,195.947C327.969,195.947 331.176,192.741 331.176,188.785L331.176,55.736C331.176,51.78 327.969,48.573 324.014,48.573 M428.533,47.082C407.079,48.277 394.638,55.95 385.542,70.099L385.542,55.735C385.542,51.78 382.335,48.573 378.38,48.573L359.863,48.573C355.907,48.573 352.701,51.78 352.701,55.735L352.701,188.785C352.701,192.74 355.907,195.947 359.863,195.947L380.036,195.947C383.992,195.947 387.198,192.74 387.198,188.785L387.198,124.468C387.198,94.386 400.394,78.931 426.612,78.931L428.369,78.931C432.729,78.936 434.615,75.372 434.615,71.011L434.615,52.861C434.615,49.551 431.837,46.898 428.533,47.082 M47.003,240.949L38.147,226.365L31.882,226.365L31.882,257.25L37.97,257.25L37.97,237.295L46.64,251.573L47.35,251.548L56.06,237.219L56.06,257.25L62.105,257.25L62.105,226.365L55.814,226.365Z M245.634,239.224L238.942,226.365L232.059,226.365L242.604,245.206L242.604,257.249L248.649,257.249L248.649,245.204L259.238,226.365L252.355,226.365Z M304.228,240.949L295.372,226.365L289.107,226.365L289.107,257.25L295.196,257.25L295.196,237.295L303.866,251.573L304.575,251.548L313.285,237.219L313.285,257.25L319.33,257.25L319.33,226.365L313.04,226.365Z M157.666,244.498L169.358,244.498L169.358,238.763L157.666,238.763L157.666,232.188L170.461,232.188L170.461,226.365L151.578,226.365L151.578,257.249L170.682,257.249L170.682,251.426L157.666,251.426Z M131.11,248.756C129.433,250.536 127.256,251.426 124.579,251.426L118.403,251.426L118.403,232.188L124.579,232.188C127.256,232.188 129.433,233.079 131.11,234.858C132.786,236.638 133.624,238.955 133.624,241.808C133.624,244.66 132.786,246.977 131.11,248.756M135.191,230.821C132.352,227.85 128.815,226.365 124.579,226.365L112.314,226.365L112.314,257.249L124.579,257.249C128.815,257.249 132.352,255.765 135.191,252.794C138.029,249.824 139.448,246.161 139.448,241.808C139.448,237.454 138.029,233.793 135.191,230.821 M82.996,245.999L87.231,233.381L91.688,245.999ZM90.94,226.365L83.395,226.365L72.585,257.249L79.159,257.249L81.013,251.691L93.699,251.691L95.663,257.249L101.835,257.249Z M217.539,250.522C216.862,251.214 216.01,251.559 214.98,251.559L207.965,251.559L207.965,244.279L214.98,244.279C216.01,244.279 216.862,244.625 217.539,245.316C218.215,246.007 218.554,246.868 218.554,247.896C218.554,248.956 218.215,249.831 217.539,250.522M207.965,232.057L214.053,232.057C215.024,232.057 215.819,232.382 216.436,233.028C217.053,233.675 217.362,234.484 217.362,235.455C217.362,236.425 217.046,237.235 216.414,237.882C215.781,238.528 214.994,238.852 214.053,238.852L207.965,238.852ZM220.539,241.234C222.481,239.676 223.451,237.617 223.451,235.057C223.451,232.527 222.547,230.447 220.738,228.814C218.929,227.181 216.7,226.365 214.053,226.365L201.876,226.365L201.876,257.25L214.98,257.25C217.686,257.25 219.966,256.412 221.819,254.735C223.672,253.059 224.598,250.912 224.598,248.293C224.598,245.147 223.245,242.793 220.539,241.234 M497.168,244.19C496.859,243.66 496.41,243.146 495.822,242.646C495.233,242.145 494.712,241.749 494.256,241.454C493.8,241.161 493.153,240.844 492.315,240.506C491.476,240.168 490.815,239.918 490.329,239.756C489.844,239.594 489.13,239.365 488.189,239.072C485.895,238.366 484.343,237.712 483.535,237.108C482.725,236.506 482.322,235.719 482.322,234.748C482.322,233.837 482.681,233.093 483.402,232.52C484.122,231.946 485.116,231.659 486.38,231.659C489.086,231.659 491.057,232.983 492.293,235.631L497.41,232.675C496.352,230.498 494.874,228.799 492.977,227.578C491.08,226.358 488.88,225.748 486.38,225.748C483.585,225.748 481.197,226.579 479.21,228.24C477.225,229.902 476.232,232.131 476.232,234.925C476.232,236.336 476.482,237.571 476.983,238.63C477.483,239.69 478.211,240.564 479.166,241.256C480.122,241.947 481.078,242.498 482.034,242.911C482.99,243.323 484.159,243.734 485.542,244.146C488.041,244.851 489.778,245.506 490.748,246.11C491.719,246.712 492.205,247.558 492.205,248.646C492.205,249.587 491.807,250.368 491.013,250.984C490.219,251.602 488.968,251.911 487.263,251.911C483.733,251.911 481.365,250.338 480.159,247.189L474.953,250.234C475.805,252.588 477.276,254.448 479.365,255.816C481.453,257.183 484.027,257.867 487.087,257.867C490.41,257.867 493.108,257.03 495.183,255.352C497.256,253.676 498.293,251.411 498.293,248.558C498.293,247.676 498.183,246.859 497.961,246.11C497.742,245.359 497.477,244.72 497.168,244.19 M457.304,239.844C456.481,240.741 455.495,241.19 454.348,241.19L448.082,241.19L448.082,232.057L454.348,232.057C455.495,232.057 456.481,232.498 457.304,233.381C458.127,234.263 458.539,235.337 458.539,236.601C458.539,237.867 458.127,238.947 457.304,239.844M458.673,245.601C460.466,244.777 461.909,243.55 462.995,241.918C464.084,240.285 464.629,238.514 464.629,236.601C464.629,233.777 463.629,231.366 461.629,229.365C459.627,227.366 457.202,226.365 454.348,226.365L441.995,226.365L441.995,257.25L448.082,257.25L448.082,246.529L452.693,246.529L458.938,257.25L465.51,257.25Z M354.675,248.997C352.781,250.912 350.423,251.884 347.599,251.911C344.776,251.939 342.399,251.013 340.468,249.135C338.538,247.255 337.559,244.845 337.531,241.904C337.502,238.964 338.434,236.528 340.327,234.597C342.221,232.666 344.579,231.688 347.403,231.66C350.226,231.633 352.603,232.565 354.534,234.459C356.464,236.353 357.444,238.77 357.472,241.711C357.501,244.652 356.568,247.08 354.675,248.997M358.774,230.292C355.625,227.22 351.817,225.705 347.345,225.749C342.875,225.792 339.102,227.38 336.03,230.513C332.957,233.647 331.443,237.462 331.486,241.963C331.53,246.463 333.118,250.25 336.251,253.323C339.384,256.396 343.186,257.91 347.657,257.867C352.128,257.823 355.907,256.236 358.995,253.102C362.082,249.969 363.605,246.152 363.561,241.652C363.517,237.151 361.921,233.366 358.774,230.292 M385.589,250.11L378.037,226.365L371.419,226.365L381.786,257.249L389.332,257.249L399.745,226.365L393.082,226.365Z M416.312,244.498L428.004,244.498L428.004,238.763L416.312,238.763L416.312,232.188L429.106,232.188L429.106,226.365L410.223,226.365L410.223,257.249L429.327,257.249L429.327,251.426L416.312,251.426Z"></path></svg><p style="margin: 0; font-size: 15px; line-height: 1.6; font-weight: 300; max-width: 320px">Verhuismateriaal en advies van verhuizers. Aanbevolen door {{p.name}}.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0 0 4px; font-size: 15px; font-weight: 700">Vragen over je bestelling?</p><a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF">Neem contact op met Carryo</a><p style="margin: 0; font-size: 15px; font-weight: 300">Ma t/m vr, 9:00 tot 17:00</p></div>
+<nav aria-label="Juridisch" style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0 0 4px; font-size: 15px; font-weight: 700">Goed geregeld</p><a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Voorwaarden</a><a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Privacy</a><a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Retourneren</a><a href="#" style="font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">Cookies</a></nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.3)">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); font-size: 13px">iDEAL</span><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); font-size: 13px">Visa</span><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); font-size: 13px">Mastercard</span><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); font-size: 13px">Klarna</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 14px"><p style="margin: 0">© 2026 Carryo · Made by movers</p><a href="https://alohadigital.nl" style="color: rgba(255, 255, 255, 0.65); text-decoration: none">Shopify-webshop door Aloha Digital</a></div>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"forceMobile":{"editor":"boolean","default":false},"partner":{"editor":"enum","options":["dewit","easystorage"],"default":"dewit"},"$preview":{"width":1440,"height":6200}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._onResize = () => {
+      var n = window.innerWidth < 820, w = window.innerWidth;
+      if (!this.state || this.state.narrow !== n || this.state.w !== w) this.setState({ narrow: n, w: w });
+    };
+    window.addEventListener('resize', this._onResize);
+    this._onResize();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+  }
+  renderVals() {
+    var st = this.state || {};
+    var narrow = !!this.props.forceMobile || !!st.narrow;
+    // Een partner is een formulier in de Shopify-admin: naam, korting, logo, aanbeveling, merkkleur.
+    // De teksten hieronder zijn per partner in te vullen; zonder eigen tekst valt het sjabloon terug op de standaard.
+    var PARTNERS = {
+      dewit: {
+        name: 'De Wit', pct: 10, logo: './assets/a7fb56767891039b394e43df085aae31.svg', logoAlt: 'Verhuisbedrijf De Wit', logoScale: 1,
+        photo: './assets/e55c8184287028ee30d319f7cabbb623.jpg', photoAlt: 'Twee mensen dragen verhuisdozen de trap af', photoPos: '55% 45%', photoPosM: '55% 40%',
+        h1: 'Precies genoeg dozen voor je verhuizing.',
+        lead: 'De Wit raadt Carryo aan voor je dozen. Stevige verhuisdozen, papier en hoezen, samengesteld door verhuizers. Zo kom je niets tekort en hou je niets over.',
+        trust: 'Je vertrouwt je spullen toe aan De Wit. Voor de dozen kiezen zij Carryo.',
+        quote: '', quoteBy: '',
+        khLead: 'Twee korte vragen. Daarna zie je je complete verhuispakket, met je korting van De Wit erbij.',
+        exTitle: 'Alleen nog wat losse spullen nodig?',
+        extras: ['m2', 'bank', 'fauteuil', 'tape', 'disp', 'nop'],
+        tlEyebrow: 'Zo pak je het aan', tlTitle: 'Van eerste doos tot verhuisdag.',
+        tlLead: 'Verhuizers beginnen niet een dag van tevoren. Dit is hun planning, stap voor stap.',
+        steps: [
+          ['bag', 'Vandaag', 'Bestellen', 'Pakket kiezen of laten berekenen. Je korting van De Wit staat er al in.'],
+          ['num', '14 dagen ervoor', 'Dozen in huis', 'Begin met zolder, berging en boeken. Wat je niet mist, pak je eerst.', '14'],
+          ['num', '10 dagen ervoor', 'Kamer voor kamer', 'Eén kamer per keer. Schrijf op elke doos waar hij heen moet.', '10'],
+          ['num', '3 dagen ervoor', 'Laatste ronde', 'Lampen eraf, wasmachine vast, matras de avond ervoor in de hoes.', '3'],
+          ['done', 'Verhuisdag', 'De Wit komt', 'Alles staat klaar. De rest is tillen.']
+        ],
+        faqExtra: null
+      },
+      easystorage: {
+        name: 'easyStorage', pct: 10, logo: './assets/0a5692df90181f9b09e918876a5815ab.svg', logoAlt: 'easyStorage', logoScale: 1.35,
+        photo: './assets/108e3b0233ca145298f41f255de6fff7.jpg', photoAlt: 'Twee mensen dragen Carryo-dozen bij een easyStorage-locatie', photoPos: '50% 62%', photoPosM: '50% 58%',
+        h1: 'Je opslag is geregeld. Nu de dozen nog.',
+        lead: 'easyStorage raadt Carryo aan voor je dozen. Stevige verhuisdozen die recht op elkaar stapelen, inpakpapier en hoezen tegen stof, bij je thuis bezorgd.',
+        trust: 'Je opslag regel je bij easyStorage. Voor de dozen raden zij Carryo aan.',
+        quote: '', quoteBy: '',
+        khLead: 'Twee korte vragen. Reken alles mee wat de unit in gaat. Je korting van easyStorage staat er al in.',
+        exTitle: 'Alleen nog wat extra bescherming?',
+        extras: ['m2', 'bank', 'stretch', 'nop', 'tape', 'disp'],
+        tlEyebrow: 'Tips van onze verhuizers', tlTitle: 'Zo gaat alles goed de opslag in.',
+        tlLead: 'Wat in een unit staat, staat er vaak een tijdje. Met deze planning pak je het meteen goed in.',
+        steps: [
+          ['bag', 'Vandaag', 'Bestellen', 'Bereken wat je nodig hebt. Je korting van easyStorage staat er al in.'],
+          ['num', '2 weken ervoor', 'Begin met wat je mist', 'Pak eerst in wat je niet dagelijks gebruikt. Dat gaat als eerste de unit in.', '14'],
+          ['num', '1 week ervoor', 'Label op de zijkant', 'In een unit stapel je. Schrijf inhoud en kamer op de zijkant, dan vind je alles zonder te tillen.', '7'],
+          ['num', 'De avond ervoor', 'Hoezen om matras en bank', 'Zo blijven ze schoon, ook als ze maanden in de opslag staan.', '1'],
+          ['done', 'Opslagdag', 'Zwaar onder, licht boven', 'Boekendozen onderop. Alle dozen hebben hetzelfde grondvlak, dus de stapel staat recht.']
+        ],
+        faqExtra: ['Passen de dozen goed in mijn unit?', 'Onze verhuisdozen en boekendozen hebben hetzelfde grondvlak van 49 bij 33 cm. Daardoor stapel je ze recht op elkaar en gebruik je de ruimte goed. Welke unitmaat bij je past, bespreek je met easyStorage.']
+      }
+    };
+    var key = PARTNERS[this.props.partner] ? this.props.partner : 'dewit';
+    var P = PARTNERS[key];
+    var p = Object.assign({}, P, { pctStr: String(P.pct), pctLabel: P.pct + '% korting actief', badge: P.pct + '% korting op alles, via ' + P.name, hasQuote: !!P.quote, noQuote: !P.quote });
+    var eur = (n) => '€ ' + n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var kitsAdded = st.kitsAdded || {}, qty = st.qty || {};
+    var openFaq = st.openFaq === undefined ? 0 : st.openFaq;
+    // Indicatieve prijzen, nog niet door Carryo aangeleverd
+    var KITS = [
+      { id: 'start', name: 'Move Kit Start', sub: 'Tot 2 kamers, 1 persoon', boxes: 30, price: 99.95, items: ['20 verhuisdozen en 10 boekendozen', '1 kg inpakpapier', 'Verhuisetiketten en een zwarte stift'] },
+      { id: 'plus', name: 'Move Kit Plus', sub: '3 kamers, 2 personen', boxes: 50, price: 164.95, pop: true, items: ['40 verhuisdozen en 10 boekendozen', '2 kg inpakpapier', 'Verhuisetiketten en een zwarte stift'] },
+      { id: 'compleet', name: 'Move Kit Compleet', sub: '5 kamers, 4 personen', boxes: 70, price: 234.95, items: ['50 verhuisdozen en 20 boekendozen', '3 kg inpakpapier', '2× verhuisetiketten en een zwarte stift'] }
+    ];
+    var kits = KITS.map((k) => {
+      var on = !!kitsAdded[k.id];
+      return {
+        name: k.name, sub: k.sub, boxes: k.boxes, pop: !!k.pop, items: k.items.map((t) => ({ t: t })),
+        price: eur(k.price), disc: eur(Math.round(k.price * (100 - p.pct)) / 100), added: on, notAdded: !on,
+        add: () => { var o = Object.assign({}, kitsAdded); o[k.id] = true; this.setState({ kitsAdded: o }); }
+      };
+    });
+    var IC = {
+      bed2: 'M3 18v-5.5A1.5 1.5 0 0 1 4.5 11h15a1.5 1.5 0 0 1 1.5 1.5V18M3 15.5h18M3 18v2M21 18v2M5 11V7.5A1.5 1.5 0 0 1 6.5 6h11A1.5 1.5 0 0 1 19 7.5V11M7.5 11V9.5h3.5V11M13 11V9.5h3.5V11',
+      bank: 'M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2',
+      fauteuil: 'M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M4 12a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v5H4zM6 17v2.5M18 17v2.5',
+      tape: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM20 12h2.5',
+      disp: 'M3.5 16h17v3.5h-17zM6 16v-4.5a6 6 0 0 1 12 0V16M12 9.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+      nop: 'M4 5h16v14H4zM8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01',
+      stretch: 'M7 4h10v16H7zM4 7h3M4 12h3M4 17h3M17 9l3 1.5M17 14l3 1.5',
+      doos: 'M3 7.5L12 3l9 4.5v9L12 21l-9-4.5v-9zM3 7.5L12 12l9-4.5M12 12v9',
+      bus: 'M3 6h11v10H3zM14 9h4l3 3v4h-7M7 17.5a1.8 1.8 0 1 0 0 .01M17.5 17.5a1.8 1.8 0 1 0 0 .01',
+      boek: 'M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5',
+      schuif: 'M4 7h10M18 7h2M4 17h4M12 17h8M16 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM10 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'
+    };
+    var store = key === 'easystorage';
+    var CAT = {
+      m2: { name: 'Matrashoes 2-persoons', price: 6.95, unit: 'per stuk', icon: 'bed2', info: store ? 'Voor matrassen tot 180 × 200 cm. Houdt stof en vocht buiten, ook na maanden in de unit.' : 'Voor matrassen tot 180 × 200 cm. Houdt vuil en vocht buiten.' },
+      bank: { name: 'Bankhoes', price: 9.95, unit: 'per stuk', icon: 'bank', info: store ? 'Past over een bank tot drie zitplaatsen. Geen stof in de kussens als je hem weer ophaalt.' : 'Past over een bank tot drie zitplaatsen. Beschermt tegen vuil en krassen.' },
+      fauteuil: { name: 'Fauteuilhoes', price: 5.95, unit: 'per stuk', icon: 'fauteuil', info: 'Voor fauteuils en eetkamerstoelen.' },
+      stretch: { name: 'Stretchfolie', price: 12.95, unit: 'per rol', icon: 'stretch', info: 'Houdt laden en deuren dicht en krassen weg. Ideaal voor kasten die je opslaat.' },
+      nop: { name: 'Noppenfolie', price: 8.95, unit: 'rol van 10 m', icon: 'nop', info: 'Voor schilderijen, spiegels en alles wat kan breken.' },
+      tape: { name: 'Verhuistape', price: 3.95, unit: 'per rol', icon: 'tape', info: 'Sterke tape die blijft plakken. Reken op 1 rol per 10 dozen.' },
+      disp: { name: 'Tapedispenser', price: 9.95, unit: 'per stuk', icon: 'disp', info: 'Tapen met één hand. Scheelt veel tijd op de inpakdag.' }
+    };
+    var setQ = (id, n) => { var o = Object.assign({}, qty); o[id] = Math.max(0, Math.min(99, n)); this.setState({ qty: o }); };
+    var extras = p.extras.map((id) => {
+      var x = CAT[id], n = qty[id] || 0;
+      return { name: x.name, price: eur(x.price), unit: x.unit, icon: IC[x.icon], info: x.info, qty: n, none: n === 0, some: n > 0, inc: () => setQ(id, n + 1), dec: () => setQ(id, n - 1) };
+    });
+    var steps = p.steps.map((s) => ({ bag: s[0] === 'bag', num: s[0] === 'num', done: s[0] === 'done', when: s[1], title: s[2], text: s[3], n: s[4] || '' }));
+    var usps = [
+      { icon: IC.doos, t: 'Samengesteld door verhuizers', s: 'Materiaal dat wij zelf gebruiken' },
+      { icon: IC.bus, t: 'Op tijd in huis', s: 'Bezorgd vóór je verhuisdag' },
+      { icon: IC.boek, t: 'Advies van verhuizers', s: 'Tips voor elke stap' },
+      { icon: IC.schuif, t: 'Zelf aan te passen', s: 'Stem elk pakket af op je huis' }
+    ];
+    var FAQ = [
+      ['Hoe werkt mijn korting?', 'Je komt via ' + p.name + ', dus je korting van ' + p.pct + '% staat al klaar. Hij geldt op alle producten, ook op pakketten, en wordt automatisch verrekend. Je hoeft geen code in te vullen. De korting geldt niet voor de bezorgkosten en is niet te combineren met andere acties.'],
+      ['Waar wordt mijn bestelling bezorgd?', store ? 'Bij je thuis, zodat je rustig kunt inpakken voordat je naar je unit gaat. We bezorgen voorlopig alleen in Nederland.' : 'Bij je thuis, op tijd voor je verhuisdag. We bezorgen voorlopig alleen in Nederland.'],
+      ['Wat als ik dozen overhoud?', 'Ongebruikte producten kun je terugsturen. Hoe dat werkt, lees je in ons retourbeleid.'],
+      ['Kan ik later nog iets bijbestellen?', 'Ja. Kom terug via de link van ' + p.name + ', dan krijg je weer je korting.']
+    ];
+    if (p.faqExtra) FAQ.splice(2, 0, p.faqExtra);
+    var faq = FAQ.map((f, i) => {
+      var open = openFaq === i;
+      return { q: f[0], a: f[1], open: open, openStr: open ? 'true' : 'false', rot: open ? '45deg' : '0deg', toggle: () => this.setState({ openFaq: open ? -1 : i }) };
+    });
+    var cartCount = Object.keys(kitsAdded).length + Object.keys(qty).reduce((a, k) => a + qty[k], 0);
+    var px = (n) => Math.round(n) + 'px';
+    var W = st.w || 1440, K = Math.tan(Math.PI / 6), HH = 100, R = 16;
+    var inner = Math.max(0, (W - 1600) / 2) + 40, LW = 46 * 3.26;
+    var xb = inner + LW + 26, xt = xb + HH * K, nn = Math.sqrt(K * K + 1);
+    var hd = {
+      labelW: Math.ceil(xt + 2), logoL: px(inner), padR: px(inner), tbL: px(xt + 14), navL: px(xb + (HH - 66) * K + 24),
+      labelD: 'M0,0 L' + xt.toFixed(1) + ',0 L' + (xb + K / nn * R).toFixed(1) + ',' + (HH - R / nn).toFixed(1) + ' Q' + xb.toFixed(1) + ',' + HH + ' ' + (xb - R).toFixed(1) + ',' + HH + ' L0,' + HH + ' Z'
+    };
+    return {
+      narrow: narrow, wide: !narrow, p: p, hd: hd, kits: kits, extras: extras, steps: steps, usps: usps, faq: faq,
+      cartCount: cartCount, hasCart: cartCount > 0,
+      v: {
+        pad: narrow ? '20px' : '56px', sec: narrow ? '64px' : '112px', secHalf: narrow ? '32px' : '56px',
+        h1: narrow ? '40px' : '64px', h2: narrow ? '32px' : '48px', h3: narrow ? '24px' : '30px', lead: narrow ? '18px' : '20px',
+        barH: narrow ? '64px' : '80px', barGap: narrow ? '12px' : '20px', divH: narrow ? '30px' : '40px', recF: narrow ? '11px' : '12px',
+        cLogoH: narrow ? '30px' : '42px',
+        barLogoH: px((narrow ? 15 : 20) * p.logoScale), tLogoH: px((narrow ? 18 : 20) * p.logoScale),
+        heroH: narrow ? '0px' : '600px', heroPad: narrow ? '0 0 48px' : '64px 0',
+        cols2: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) minmax(0, 1fr)',
+        cols3: narrow ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))',
+        ctaW: narrow ? '100%' : 'auto', khTop: narrow ? '48px' : '80px', khBot: narrow ? '8px' : '12px',
+        kitImgH: narrow ? '190px' : '220px',
+        stepGrid: narrow ? 'minmax(0, 1fr)' : 'repeat(5, minmax(0, 1fr))', stepGap: narrow ? '28px' : '24px',
+        stepCols: narrow ? '52px minmax(0, 1fr)' : 'minmax(0, 1fr)',
+        uspPad: narrow ? '32px 20px' : '40px 56px',
+        badgeH: narrow ? '36px' : '40px', badgeF: narrow ? '14px' : '16px',
+        qLogoH: px((narrow ? 20 : 24) * p.logoScale), qF: narrow ? '24px' : '32px',
+        faqCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 0.8fr) minmax(0, 1.2fr)',
+        fCols: narrow ? 'minmax(0, 1fr)' : '1.4fr 1fr 1fr'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
