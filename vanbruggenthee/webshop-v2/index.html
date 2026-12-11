@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Van Bruggen Thee · webshop (ontwerp)</title>
+<style>
+  @font-face { font-family: 'Outfit'; src: url('pagina/assets/media/0e35f5e2229d5ebf61568bf6777fe919.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+  :root { --ink: #22201C; --tint: #EFE8DC; --line: rgba(34, 32, 28, 0.12); --soft: rgba(34, 32, 28, 0.06); --muted: #5E5852; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: 'Outfit', system-ui, sans-serif; color: var(--ink); background: #FFFFFF; overflow: hidden; }
+  button { font: inherit; color: inherit; }
+
+  .view { position: fixed; inset: 0; }
+  .view[hidden] { display: none !important; }
+  #desktop iframe { width: 100%; height: 100%; border: 0; display: block; background: #F8F5F0; }
+
+  #mobiel { background: var(--tint); display: flex; align-items: center; justify-content: center; padding-bottom: 84px; }
+  .phone { width: 414px; height: 868px; padding: 12px; border-radius: 52px; background: #22201C; box-shadow: 0 30px 80px rgba(34, 32, 28, 0.26), inset 0 0 0 2px #3A3631; transform-origin: center; flex: none; }
+  .phone iframe { width: 390px; height: 844px; border: 0; border-radius: 40px; display: block; background: #F8F5F0; }
+
+  /* Onderbalk, zelfde opbouw als de Carryo-export */
+  .bar { position: fixed; z-index: 10; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 10px 30px rgba(34, 32, 28, 0.2), 0 0 0 1px var(--line); max-width: calc(100vw - 24px); }
+  .bar .brand { display: inline-flex; align-items: center; height: 42px; padding: 0 14px 0 12px; margin-right: 2px; border-radius: 999px; flex: none; }
+  .bar .brand:hover { background: var(--soft); }
+  .bar .brand img { display: block; height: 20px; width: auto; }
+  .bar .sep { align-self: center; width: 1px; height: 24px; margin: 0 4px 0 2px; background: var(--line); flex: none; }
+  .bar button { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; font-weight: 600; font-size: 15px; line-height: 1; cursor: pointer; white-space: nowrap; }
+  .bar button:hover { background: var(--soft); }
+  .bar button[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; }
+  .bar button.icon { width: 42px; padding: 0; justify-content: center; flex: none; }
+  .bar .page { min-width: 0; max-width: 300px; padding: 0 14px; }
+  .bar .page span { overflow: hidden; text-overflow: ellipsis; }
+  .bar .page[aria-expanded="true"] { background: var(--soft); }
+  .bar kbd { font: 500 11px/1 'Outfit', system-ui, sans-serif; padding: 3px 6px; border-radius: 6px; background: rgba(34, 32, 28, 0.08); }
+  .bar button[aria-pressed="true"] kbd { background: rgba(255, 255, 255, 0.18); }
+  .bar button:focus-visible, .panel a:focus-visible, .chips button:focus-visible { outline: 2px solid #C98A1E; outline-offset: 2px; }
+
+  /* Varianten van de huidige pagina */
+  .chips { position: fixed; z-index: 10; left: 50%; bottom: 86px; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 6px 20px rgba(34, 32, 28, 0.16), 0 0 0 1px var(--line); max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; }
+  .chips[hidden] { display: none; }
+  .chips button { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+  .chips button:hover { background: var(--soft); }
+  .chips button[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; }
+  .chips .only { font-size: 11px; font-weight: 500; opacity: 0.6; }
+
+  /* Paginalijst */
+  .panel { position: fixed; z-index: 11; left: 50%; bottom: 86px; transform: translateX(-50%); width: min(720px, calc(100vw - 24px)); max-height: min(70vh, 620px); overflow: auto; padding: 22px 24px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(34, 32, 28, 0.24), 0 0 0 1px var(--line); display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px 24px; }
+  .panel[hidden] { display: none; }
+  .panel h2 { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .panel ul { list-style: none; margin: 0; padding: 0; }
+  .panel a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 0 10px; margin: 0 -10px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 15px; }
+  .panel a:hover { background: var(--soft); }
+  .panel a[aria-current="page"] { background: var(--ink); color: #FFFFFF; }
+  .panel a small { font-size: 12px; opacity: 0.6; }
+
+  .toast { position: fixed; z-index: 12; left: 50%; top: 20px; transform: translateX(-50%); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font-size: 14px; box-shadow: 0 10px 30px rgba(34, 32, 28, 0.25); }
+  .toast[hidden] { display: none; }
+
+  /* Op een echte telefoon: geen mockup, de mobiele pagina vult het scherm */
+  @media (max-width: 819px) {
+    #mobiel { padding: 0; background: #F8F5F0; }
+    .phone { width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; background: none; transform: none !important; }
+    .phone iframe { width: 100%; height: 100%; border-radius: 0; }
+    .bar { bottom: 12px; }
+    .bar .brand, .bar .sep, .bar .device { display: none; }
+    .bar .page { max-width: 52vw; }
+    .chips { bottom: 72px; }
+    .panel { bottom: 72px; grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .phone { transition: transform .2s ease; } }
+</style>
+</head>
+<body>
+<div id="desktop" class="view"><iframe title="Pagina desktop"></iframe></div>
+<div id="mobiel" class="view" hidden><div class="phone"><iframe title="Pagina mobiel"></iframe></div></div>
+
+<div class="chips" role="group" aria-label="Varianten van deze pagina" hidden></div>
+<div class="panel" id="paginas" role="dialog" aria-label="Alle pagina's" hidden></div>
+<div class="toast" role="status" hidden></div>
+
+<nav class="bar" aria-label="Navigatie door het ontwerp">
+  <a class="brand" href="https://alohadigital.nl" target="_blank" rel="noopener" title="Ontwerp en ontwikkeling: Aloha Digital"><img src="aloha-logo.png" alt="Aloha Digital" width="73" height="20"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" class="icon" data-step="-1" aria-label="Vorige pagina" title="Vorige pagina (←)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+  <button type="button" class="page" aria-expanded="false" aria-controls="paginas" title="Alle pagina's (P)"><span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 15l6-6 6 6"></path></svg></button>
+  <button type="button" class="icon" data-step="1" aria-label="Volgende pagina" title="Volgende pagina (→)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+  <span class="sep device" aria-hidden="true"></span>
+  <button type="button" class="device" data-view="desktop" aria-pressed="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+    Desktop <kbd>D</kbd>
+  </button>
+  <button type="button" class="device" data-view="mobiel" aria-pressed="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>
+    Mobiel <kbd>M</kbd>
+  </button>
+</nav>
+
+<script>
+{
+  // Paginastructuur: groep > pagina > varianten, met per variant een desktop- en/of mobiel-bestand
+  const NAV = [{"groep": "Winkel", "paginas": [{"id": "home", "titel": "Homepagina", "varianten": [{"label": "", "desktop": "home-desktop.html", "mobiel": "home-mobiel.html"}]}, {"id": "collectie", "titel": "Collectie", "varianten": [{"label": "Witte thee", "desktop": "collectie-witte-thee-desktop.html", "mobiel": "collectie-witte-thee-mobiel.html"}, {"label": "Filteren", "mobiel": "collectie-filteren-mobiel.html"}]}, {"id": "moment", "titel": "Moment", "varianten": [{"label": "Samen", "desktop": "moment-samen-desktop.html", "mobiel": "moment-samen-mobiel.html"}, {"label": "Drie producten", "mobiel": "moment-drie-producten-mobiel.html"}]}, {"id": "product", "titel": "Productpagina", "varianten": [{"label": "Basis", "desktop": "product-basis-desktop.html", "mobiel": "product-basis-mobiel.html"}, {"label": "Uitgebreid", "desktop": "product-uitgebreid-desktop.html", "mobiel": "product-uitgebreid-mobiel.html"}]}, {"id": "samenstellen", "titel": "Theeplank samenstellen", "varianten": [{"label": "Samenstellen", "desktop": "samenstellen-samenstellen-desktop.html", "mobiel": "samenstellen-samenstellen-mobiel.html"}, {"label": "Melanges kiezen", "desktop": "samenstellen-melanges-kiezen-desktop.html", "mobiel": "samenstellen-melanges-kiezen-mobiel.html"}, {"label": "Chocoladebommen", "desktop": "samenstellen-chocoladebommen-desktop.html"}]}, {"id": "winkelwagen", "titel": "Winkelwagen", "varianten": [{"label": "Net toegevoegd", "desktop": "winkelwagen-net-toegevoegd-desktop.html", "mobiel": "winkelwagen-net-toegevoegd-mobiel.html"}, {"label": "Boven € 50", "mobiel": "winkelwagen-boven-50-mobiel.html"}, {"label": "Leeg", "mobiel": "winkelwagen-leeg-mobiel.html"}, {"label": "Winkelwagenpagina", "desktop": "winkelwagen-winkelwagenpagina-desktop.html", "mobiel": "winkelwagen-winkelwagenpagina-mobiel.html"}]}, {"id": "zoeken", "titel": "Zoeken", "varianten": [{"label": "Geopend", "desktop": "zoeken-geopend-desktop.html", "mobiel": "zoeken-geopend-mobiel.html"}, {"label": "Tijdens het typen", "desktop": "zoeken-tijdens-het-typen-desktop.html", "mobiel": "zoeken-tijdens-het-typen-mobiel.html"}, {"label": "Geen resultaat", "mobiel": "zoeken-geen-resultaat-mobiel.html"}, {"label": "Zoekresultaten", "desktop": "zoeken-zoekresultaten-desktop.html", "mobiel": "zoeken-zoekresultaten-mobiel.html"}, {"label": "Zonder resultaat", "mobiel": "zoeken-zonder-resultaat-mobiel.html"}]}]}, {"groep": "Verhaal en inspiratie", "paginas": [{"id": "over-ons", "titel": "Over ons", "varianten": [{"label": "", "desktop": "over-ons-desktop.html", "mobiel": "over-ons-mobiel.html"}]}, {"id": "de-theeplank", "titel": "De theeplank", "varianten": [{"label": "", "desktop": "de-theeplank-desktop.html", "mobiel": "de-theeplank-mobiel.html"}]}, {"id": "losse-thee-zetten", "titel": "Zo zet je losse thee", "varianten": [{"label": "", "desktop": "losse-thee-zetten-desktop.html", "mobiel": "losse-thee-zetten-mobiel.html"}]}, {"id": "blog", "titel": "Blog", "varianten": [{"label": "Overzicht", "desktop": "blog-overzicht-desktop.html"}, {"label": "Artikel", "mobiel": "blog-artikel-mobiel.html"}]}]}, {"groep": "Service", "paginas": [{"id": "faq", "titel": "Veelgestelde vragen en contact", "varianten": [{"label": "", "desktop": "faq-desktop.html"}]}, {"id": "verzenden", "titel": "Verzenden en retourneren", "varianten": [{"label": "", "desktop": "verzenden-desktop.html", "mobiel": "verzenden-mobiel.html"}]}, {"id": "tekstpagina", "titel": "Tekstpagina", "varianten": [{"label": "", "desktop": "tekstpagina-desktop.html", "mobiel": "tekstpagina-mobiel.html"}]}, {"id": "cadeaubon", "titel": "Cadeaubon", "varianten": [{"label": "", "desktop": "cadeaubon-desktop.html", "mobiel": "cadeaubon-mobiel.html"}]}, {"id": "relatiegeschenken", "titel": "Relatiegeschenken", "varianten": [{"label": "", "desktop": "relatiegeschenken-desktop.html", "mobiel": "relatiegeschenken-mobiel.html"}]}, {"id": "niet-gevonden", "titel": "Pagina niet gevonden", "varianten": [{"label": "", "mobiel": "niet-gevonden-mobiel.html"}]}]}, {"groep": "Menu", "paginas": [{"id": "menu", "titel": "Menu", "varianten": [{"label": "In rust", "desktop": "menu-in-rust-desktop.html"}, {"label": "Hoofdmenu", "mobiel": "menu-hoofdmenu-mobiel.html"}, {"label": "Thee", "desktop": "menu-thee-desktop.html", "mobiel": "menu-thee-mobiel.html"}, {"label": "Momenten", "desktop": "menu-momenten-desktop.html", "mobiel": "menu-momenten-mobiel.html"}, {"label": "Theeplanken", "desktop": "menu-theeplanken-desktop.html", "mobiel": "menu-theeplanken-mobiel.html"}, {"label": "Cadeaus", "desktop": "menu-cadeaus-desktop.html", "mobiel": "menu-cadeaus-mobiel.html"}, {"label": "Accessoires", "desktop": "menu-accessoires-desktop.html"}, {"label": "Bij scrollen", "desktop": "menu-bij-scrollen-desktop.html"}]}]}];
+
+  const pages = NAV.flatMap((g) => g.paginas);
+  const slug = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const small = () => window.matchMedia('(max-width: 819px)').matches;
+
+  const views = { desktop: document.getElementById('desktop'), mobiel: document.getElementById('mobiel') };
+  const frames = { desktop: views.desktop.querySelector('iframe'), mobiel: views.mobiel.querySelector('iframe') };
+  const phone = document.querySelector('.phone');
+  const pageBtn = document.querySelector('.bar .page');
+  const pageLabel = pageBtn.querySelector('span');
+  const chips = document.querySelector('.chips');
+  const panel = document.getElementById('paginas');
+  const toast = document.querySelector('.toast');
+  const deviceBtns = document.querySelectorAll('.bar button[data-view]');
+
+  const state = { page: 0, variant: 0, device: small() ? 'mobiel' : 'desktop' };
+
+  let toastTimer;
+  const say = (text) => { toast.textContent = text; toast.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 2600); };
+
+  const fit = () => {
+    if (small()) { phone.style.transform = ''; return; }
+    const s = Math.min(1, (window.innerHeight - 124) / 868, (window.innerWidth - 40) / 414);
+    phone.style.transform = 'scale(' + s + ')';
+  };
+
+  // Paginalijst opbouwen
+  panel.innerHTML = NAV.map((g) => '<section><h2>' + g.groep + '</h2><ul>' + g.paginas.map((p) => {
+    const i = pages.indexOf(p);
+    const hasD = p.varianten.some((v) => v.desktop), hasM = p.varianten.some((v) => v.mobiel);
+    const note = hasD && hasM ? '' : '<small>' + (hasD ? 'alleen desktop' : 'alleen mobiel') + '</small>';
+    return '<li><a href="#' + p.id + '" data-i="' + i + '"><span>' + p.titel + '</span>' + note + '</a></li>';
+  }).join('') + '</ul></section>').join('');
+
+  const openPanel = (open) => {
+    panel.hidden = !open;
+    pageBtn.setAttribute('aria-expanded', String(open));
+    chips.style.visibility = open ? 'hidden' : '';
+    if (open) panel.querySelector('[aria-current="page"]')?.focus();
+  };
+
+  const render = () => {
+    const p = pages[state.page];
+    let v = p.varianten[state.variant];
+    // Bestaat deze weergave niet voor dit ontwerp? Pak de eerste variant die hem wel heeft, anders de andere weergave.
+    if (!v[state.device]) {
+      const alt = p.varianten.findIndex((x) => x[state.device]);
+      if (alt >= 0) { state.variant = alt; v = p.varianten[alt]; }
+      else if (!small()) { state.device = state.device === 'desktop' ? 'mobiel' : 'desktop'; say(p.titel + ' is alleen ' + (state.device === 'mobiel' ? 'voor mobiel' : 'voor desktop') + ' uitgewerkt'); }
+    }
+    const file = 'pagina/' + (v[state.device] || v.desktop || v.mobiel);
+    const frame = frames[state.device];
+    if (frame.getAttribute('src') !== file) frame.setAttribute('src', file);
+    for (const key in views) views[key].hidden = key !== state.device;
+    deviceBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.device)));
+
+    pageLabel.textContent = p.titel;
+    document.title = p.titel + (v.label ? ' · ' + v.label : '') + ' · Van Bruggen Thee (ontwerp)';
+    panel.querySelectorAll('a').forEach((a) => { if (+a.dataset.i === state.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+
+    // Varianten alleen tonen als er meer dan een is
+    if (p.varianten.length > 1) {
+      chips.innerHTML = p.varianten.map((x, i) => {
+        const only = x.desktop && x.mobiel ? '' : '<span class="only">' + (x.desktop ? 'desktop' : 'mobiel') + '</span>';
+        return '<button type="button" data-v="' + i + '" aria-pressed="' + (i === state.variant) + '">' + (x.label || p.titel) + only + '</button>';
+      }).join('');
+      chips.hidden = false;
+    } else chips.hidden = true;
+
+    const hash = '#' + p.id + (v.label ? '/' + slug(v.label) : '') + (state.device === 'mobiel' ? '/mobiel' : '');
+    if (location.hash !== hash) history.replaceState(null, '', hash);
+    fit();
+  };
+
+  const go = (page, variant = 0) => { state.page = (page + pages.length) % pages.length; state.variant = variant; openPanel(false); render(); };
+
+  const fromHash = () => {
+    const parts = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
+    const pi = Math.max(0, pages.findIndex((p) => p.id === parts[0]));
+    let vi = 0;
+    if (parts[1] && parts[1] !== 'mobiel') vi = Math.max(0, pages[pi].varianten.findIndex((v) => slug(v.label) === parts[1]));
+    if (parts.includes('mobiel')) state.device = 'mobiel';
+    state.page = pi; state.variant = vi;
+    render();
+  };
+
+  pageBtn.addEventListener('click', () => openPanel(panel.hidden));
+  document.querySelectorAll('.bar [data-step]').forEach((b) => b.addEventListener('click', () => go(state.page + +b.dataset.step)));
+  deviceBtns.forEach((b) => b.addEventListener('click', () => { state.device = b.dataset.view; render(); }));
+  panel.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go(+a.dataset.i); });
+  chips.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.variant = +b.dataset.v;
+    const v = pages[state.page].varianten[state.variant];
+    if (!v[state.device] && !small()) state.device = v.desktop ? 'desktop' : 'mobiel';
+    render();
+  });
+  document.addEventListener('click', (e) => { if (!panel.hidden && !panel.contains(e.target) && !pageBtn.contains(e.target)) openPanel(false); });
+  const typing = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'escape') return openPanel(false);
+    if (k === 'd' && !small()) { state.device = 'desktop'; render(); }
+    if (k === 'm' && !small()) { state.device = 'mobiel'; render(); }
+    if (k === 'p') openPanel(panel.hidden);
+    if (e.key === 'ArrowLeft') go(state.page - 1);
+    if (e.key === 'ArrowRight') go(state.page + 1);
+  });
+  // Toetsen werken ook als de focus in de pagina zelf staat
+  Object.values(frames).forEach((f) => f.addEventListener('load', () => {
+    try { f.contentWindow.addEventListener('keydown', (e) => typing(e.target) || document.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, metaKey: e.metaKey, ctrlKey: e.ctrlKey, altKey: e.altKey }))); } catch (err) {}
+  }));
+  window.addEventListener('resize', () => { if (small()) state.device = 'mobiel'; render(); });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+}
+</script>
+</body>
+</html>
