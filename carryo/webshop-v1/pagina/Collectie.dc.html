@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Carryo collectie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="assets/media/fonts.css">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+img[src*="5a269e22093eb2269169baeb2a4ccf11"],img[src*="ee506e666b8a5a2bb300158ddd8b0fc2"],img[src*="d58985d309f13d4a37d17524666907ca"],img[src*="e91aec2a1aa35ba7f075fa390293e535"],img[src*="bcbaf588e8860ebe51910d7ccaec0c1a"]{mix-blend-mode:multiply}
+.c-btn{transition:background-color .15s ease,filter .15s ease,transform .08s cubic-bezier(.2,.8,.2,1)}.c-btn:active{transform:scale(.97)}@media (hover:hover){.c-btn-o:hover{background-color:rgba(0,66,96,.06)}.c-btn-f:hover{filter:brightness(.92)}}
+.c-acc{display:grid;transition:grid-template-rows .24s cubic-bezier(.2,.8,.2,1),visibility 0s}.c-acc.is-closed{transition:grid-template-rows .24s cubic-bezier(.2,.8,.2,1),visibility 0s linear .24s}.c-acc>div>*{transition:opacity .22s ease .04s,transform .24s cubic-bezier(.2,.8,.2,1)}.c-acc.is-closed>div>*{opacity:0;transform:translateY(-6px);transition:opacity .12s ease,transform .18s cubic-bezier(.4,0,1,1)}.c-seg{transition:transform .22s cubic-bezier(.2,.8,.2,1)}.c-seg-b{transition:color .15s ease}@media (prefers-reduced-motion:reduce){.c-acc,.c-acc.is-closed,.c-acc>div>*,.c-acc.is-closed>div>*,.c-seg,.c-seg-b{transition:none}}
+.hd-c{visibility:hidden;transform:translateY(-100%);transition:transform .2s cubic-bezier(.4,0,1,1),visibility 0s linear .2s}.hd-c.is-on{visibility:visible;transform:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}.hd-move{transition:transform .2s cubic-bezier(.4,0,1,1),top .2s cubic-bezier(.4,0,1,1)}.hd-move.is-on{transition:transform .28s cubic-bezier(.2,.8,.2,1),top .28s cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion:reduce){.hd-c,.hd-c.is-on,.hd-move,.hd-move.is-on{transition:none}}
+.c-card{transition:border-color .15s ease}@media (hover:hover){.c-card:hover{border-color:#C9D6DB}}
+</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #004260; background: #FFFFFF; overflow-x: hidden">
+<dc-import name="Header" mobile="{{narrow}}" hint-size="100%,112px"></dc-import>
+<div class="{{hdCls}}" aria-hidden="{{hdHidden}}" style="position: fixed; z-index: 45; top: 0; left: 0; right: 0">
+<dc-import name="Header" compact="{{true}}" mobile="{{narrow}}" hint-size="100%,60px"></dc-import>
+</div>
+<main>
+<section aria-labelledby="col-title" style="max-width: 1292px; margin: 0 auto; padding: {{v.heroPad}}"><div style="display: grid; grid-template-columns: {{v.heroCols}}; gap: {{v.heroGap}}; align-items: stretch; border-radius: 20px; background: #F4F7F8; overflow: hidden"><div style="display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: {{v.heroTxtPad}}; order: {{v.heroTxtOrder}}"><h1 id="col-title" style="margin: 0; font-size: {{v.h1}}; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; color: #004260">{{col.title}}</h1><div><p id="col-intro" style="margin: 0; max-width: 560px; font-size: {{v.lead}}; line-height: 1.55; color: #336880; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: {{introClamp}}; overflow: hidden">{{col.intro}}</p><button type="button" onClick="{{toggleIntro}}" aria-expanded="{{introStr}}" aria-controls="col-intro" style="margin-top: 4px; padding: 0; min-height: 32px; border: none; background: none; font-family: inherit; font-size: 15px; font-weight: 600; color: #004260; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{introLabel}}</button></div></div><div style="position: relative; min-height: {{v.heroImgH}}; order: {{v.heroImgOrder}}"><div style="position: absolute; inset: 0; clip-path: {{v.heroClip}}"><img src="{{col.img}}" alt="{{col.imgAlt}}" fetchpriority="high" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: {{col.imgPos}}"></div></div></div></section>
+<nav aria-label="Groepen in deze collectie" style="max-width: 1292px; margin: 0 auto; padding: {{v.pillPad}}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><ul style="margin: 0 {{v.pillBleed}}; padding: 0 {{v.pillInset}}; list-style: none; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-padding-left: {{v.pillInset}}"><sc-for list="{{groups}}" as="g" hint-placeholder-count="4"><li style="flex: none"><a href="#{{g.id}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #C9D6DB; background: #FFFFFF; color: #004260; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap">{{g.title}}<span style="font-weight: 400; color: #5C7F8F">{{g.count}}</span></a></li></sc-for></ul><sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><p style="flex: none; margin: 0; font-size: 15px; color: #5C7F8F">{{col.count}}</p></sc-if></div></nav>
+<div style="max-width: 1292px; margin: 0 auto; padding: {{v.listPad}}; display: flex; flex-direction: column; gap: {{v.groupGap}}">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4"><section id="{{g.id}}" aria-labelledby="{{g.id}}-t" style="display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 96px"><div style="display: flex; flex-direction: column; gap: 4px"><h2 id="{{g.id}}-t" style="margin: 0; font-size: {{v.h2}}; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; color: #004260">{{g.title}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #336880">{{g.intro}}</p></div><div role="list" style="display: grid; grid-template-columns: {{v.cols}}; gap: {{v.gap}}"><sc-for list="{{g.items}}" as="p" hint-placeholder-count="3"><div role="listitem" style="display: flex; flex-direction: column"><sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><article class="c-card" style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3EAEC"><a href="{{p.url}}" tabindex="-1" aria-hidden="true" style="position: relative; display: flex; align-items: center; justify-content: center; height: 200px; border-radius: 12px; background: #FFFFFF; overflow: hidden"><img src="{{p.img}}" alt="" loading="lazy" style="width: {{p.imgW}}; height: {{p.imgH}}; object-fit: {{p.fit}}; mix-blend-mode: {{p.blend}}; opacity: {{p.imgOp}}"><sc-if value="{{p.hasBadge}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: {{p.badgeBg}}; color: {{p.badgeFg}}; font-size: 13px; font-weight: 600">{{p.badge}}</span></sc-if></a><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3"><a href="{{p.url}}" style="color: #004260; text-decoration: none">{{p.name}}</a></h3><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #336880">{{p.spec}}</p><sc-if value="{{p.hasRating}}" hint-placeholder-val="{{true}}"><a href="{{p.url}}#reviews" style="display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: #336880; text-decoration: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><strong style="font-weight: 600; color: #004260">{{p.rating}}</strong><span>({{p.reviews}})</span></a></sc-if></div><sc-if value="{{p.hasVar}}" hint-placeholder-val="{{false}}"><div role="group" aria-label="Maat" style="position: relative; display: flex; height: 44px; padding: 3px; border: 1px solid #E3EAEC; border-radius: 999px; background: #FFFFFF"><span aria-hidden="true" class="c-seg" style="position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / {{p.varN}}); border-radius: 999px; background: #EEF4F8; box-shadow: inset 0 0 0 1px #004260; transform: translateX({{p.varX}})"></span><sc-for list="{{p.vars}}" as="vr" hint-placeholder-count="2"><button type="button" onClick="{{vr.pick}}" aria-pressed="{{vr.sel}}" class="c-seg-b" style="position: relative; flex: 1; min-width: 0; border: none; border-radius: 999px; background: none; color: {{vr.fg}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{vr.label}}</button></sc-for></div></sc-if><p style="margin: auto 0 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #004260">{{p.price}} <span style="font-size: 13px; font-weight: 400; color: #336880">{{p.unit}}</span></p><sc-if value="{{p.inStock}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 8px; "><div style="flex: none; display: flex; align-items: center; height: 44px; border-radius: 999px; background: #EEF4F8"><button type="button" onClick="{{p.dec}}" aria-label="{{p.decLabel}}" style="width: {{v.stW}}; height: 100%; border: none; background: none; color: #004260; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><output aria-live="polite" style="min-width: 24px; text-align: center; font-size: 16px; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums">{{p.qty}}</output><button type="button" onClick="{{p.inc}}" aria-label="{{p.incLabel}}" style="width: {{v.stW}}; height: 100%; border: none; background: none; color: #004260; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div><sc-if value="{{p.notAdded}}" hint-placeholder-val="{{true}}"><button class="c-btn c-btn-o" type="button" onClick="{{p.add}}" aria-label="{{p.addLabel}}" style="flex: 1; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 {{v.addPadX}}; border: 1px solid #004260; border-radius: 999px; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span style="display: {{v.addTxt}}">Toevoegen</span></button></sc-if><sc-if value="{{p.added}}" hint-placeholder-val="{{false}}"><span role="status" style="flex: 1; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 {{v.addPadX}}; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: 15px; font-weight: 600; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="display: {{v.addTxt}}">Toegevoegd</span></span></sc-if></div></sc-if><sc-if value="{{p.soldOut}}" hint-placeholder-val="{{false}}"><button class="c-btn c-btn-o" type="button" onClick="{{p.notify}}" style="align-self: stretch; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid #004260; border-radius: 999px; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17z"></path><path d="M4 6.5l8 6.5 8-6.5"></path></svg>{{p.notifyLabel}}</button></sc-if></article></sc-if><sc-if value="{{narrow}}" hint-placeholder-val="{{false}}"><article style="display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3EAEC"><a href="{{p.url}}" tabindex="-1" aria-hidden="true" style="position: relative; display: flex; align-items: center; justify-content: center; height: 88px; border-radius: 12px; background: #FFFFFF; overflow: hidden"><img src="{{p.img}}" alt="" loading="lazy" style="width: {{p.imgW}}; height: {{p.imgH}}; object-fit: {{p.fit}}; mix-blend-mode: {{p.blend}}; opacity: {{p.imgOp}}"><sc-if value="{{p.hasBadge}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 6px; left: 6px; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: {{p.badgeBg}}; color: {{p.badgeFg}}; font-size: 11px; font-weight: 600">{{p.badge}}</span></sc-if></a><div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3"><a href="{{p.url}}" style="color: #004260; text-decoration: none">{{p.name}}</a></h3><p style="margin: 0; font-size: 15px; line-height: 1.4; color: #336880">{{p.spec}}</p><sc-if value="{{p.hasRating}}" hint-placeholder-val="{{true}}"><a href="{{p.url}}#reviews" style="display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: #336880; text-decoration: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><strong style="font-weight: 600; color: #004260">{{p.rating}}</strong><span>({{p.reviews}})</span></a></sc-if></div><sc-if value="{{p.hasVar}}" hint-placeholder-val="{{false}}"><div role="group" aria-label="Maat" style="position: relative; display: flex; height: 44px; padding: 3px; border: 1px solid #E3EAEC; border-radius: 999px; background: #FFFFFF"><span aria-hidden="true" class="c-seg" style="position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / {{p.varN}}); border-radius: 999px; background: #EEF4F8; box-shadow: inset 0 0 0 1px #004260; transform: translateX({{p.varX}})"></span><sc-for list="{{p.vars}}" as="vr" hint-placeholder-count="2"><button type="button" onClick="{{vr.pick}}" aria-pressed="{{vr.sel}}" class="c-seg-b" style="position: relative; flex: 1; min-width: 0; border: none; border-radius: 999px; background: none; color: {{vr.fg}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{vr.label}}</button></sc-for></div></sc-if><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap"><p style="margin: 0; font-size: 18px; font-weight: 700; color: #004260; white-space: nowrap">{{p.price}} <span style="font-size: 13px; font-weight: 400; color: #336880">{{p.unitShort}}</span></p><sc-if value="{{p.inStock}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 8px; flex: none;"><div style="flex: none; display: flex; align-items: center; height: 44px; border-radius: 999px; background: #EEF4F8"><button type="button" onClick="{{p.dec}}" aria-label="{{p.decLabel}}" style="width: {{v.stW}}; height: 100%; border: none; background: none; color: #004260; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><output aria-live="polite" style="min-width: 24px; text-align: center; font-size: 16px; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums">{{p.qty}}</output><button type="button" onClick="{{p.inc}}" aria-label="{{p.incLabel}}" style="width: {{v.stW}}; height: 100%; border: none; background: none; color: #004260; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div><sc-if value="{{p.notAdded}}" hint-placeholder-val="{{true}}"><button class="c-btn c-btn-o" type="button" onClick="{{p.add}}" aria-label="{{p.addLabel}}" style="flex: none; width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 {{v.addPadX}}; border: 1px solid #004260; border-radius: 999px; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span style="display: {{v.addTxt}}">Toevoegen</span></button></sc-if><sc-if value="{{p.added}}" hint-placeholder-val="{{false}}"><span role="status" style="flex: none; width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 {{v.addPadX}}; border-radius: 999px; background: #D3EBE7; color: #1F6F66; font-size: 15px; font-weight: 600; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="display: {{v.addTxt}}">Toegevoegd</span></span></sc-if></div></sc-if><sc-if value="{{p.soldOut}}" hint-placeholder-val="{{false}}"><button class="c-btn c-btn-o" type="button" onClick="{{p.notify}}" style=" display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid #004260; border-radius: 999px; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17z"></path><path d="M4 6.5l8 6.5 8-6.5"></path></svg>{{p.notifyLabel}}</button></sc-if></div></div></article></sc-if></div></sc-for><sc-if value="{{g.wideTile}}" hint-placeholder-val="{{false}}"><a href="Keuzehulp{{sfx}}.dc.html" class="c-card" style="display: flex; flex-direction: column; gap: 14px; padding: 14px 14px 20px; border-radius: 20px; border: 1px solid #E3EAEC; background: #FFFFFF; color: #004260; text-decoration: none"><span style="display: block; height: 200px; border-radius: 12px; overflow: hidden"><img src="assets/media/59f3a00868366b3ba3d4bf1371d45707.webp" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></span><span style="display: flex; flex-direction: column; gap: 6px; padding: 0 6px"><span style="font-size: 18px; line-height: 1.3; font-weight: 600">Geen idee hoeveel dozen je nodig hebt?</span><span style="font-size: 14px; line-height: 1.45; color: #336880">De keuzehulp rekent het uit op basis van je huis.</span></span><span class="c-btn c-btn-o" style="align-self: flex-start; margin: auto 6px 0; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #004260; background: #FFFFFF; color: #004260; font-size: 15px; font-weight: 600; white-space: nowrap">Bereken het precies<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></sc-if><sc-if value="{{g.narrowTile}}" hint-placeholder-val="{{false}}"><a class="c-card" href="Keuzehulp{{sfx}}.dc.html" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px 24px; padding: 22px 24px; border-radius: 20px; border: 1px solid #E3EAEC; background: #FFFFFF; color: #004260; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em">Geen idee hoeveel dozen je nodig hebt?</span><span style="font-size: 15px; line-height: 1.5; color: #336880">De keuzehulp rekent het uit op basis van je huis.</span></span><span class="c-btn c-btn-o" style="flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #004260; background: #FFFFFF; color: #004260; font-size: 15px; font-weight: 600; white-space: nowrap">Bereken het precies<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></sc-if></div></section></sc-for>
+</div>
+<section aria-labelledby="seo-title" style="background: #F4F7F8; padding: {{v.sec}} 0"><div style="max-width: 1292px; margin: 0 auto; padding: 0 {{v.pad}}; display: grid; grid-template-columns: {{v.seoCols}}; gap: {{v.seoGap}}"><div style="display: flex; flex-direction: column; gap: 14px"><h2 id="seo-title" style="margin: 0; font-size: {{v.h2}}; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; color: #004260">{{col.seoTitle}}</h2><sc-for list="{{col.seoText}}" as="s" hint-placeholder-count="2"><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #336880">{{s.t}}</p></sc-for><div style="margin-top: 4px"><p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 16px; line-height: 1.5; color: #336880"><span>Geen idee hoeveel dozen je nodig hebt?</span><a href="Keuzehulp{{sfx}}.dc.html" style="display: inline-flex; align-items: center; gap: 6px; color: #004260; font-weight: 600; text-decoration: none; white-space: nowrap">Bereken het precies<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p></div></div><div style="border-top: 1px solid #E3EAEC"><sc-for list="{{faq}}" as="q" hint-placeholder-count="3">
+<div style="border-bottom: 1px solid #E3EAEC">
+<h3 style="margin: 0"><button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.exp}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border: none; background: none; font-family: inherit; font-size: 17px; line-height: 1.35; font-weight: 600; color: #004260; text-align: left; cursor: pointer">{{q.q}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M12 5v14" style="transform-origin: 12px 12px; transform: scaleY({{q.sy}}); opacity: {{q.op}}; transition: transform .15s cubic-bezier(.2, .8, .2, 1), opacity .15s ease"></path></svg></button></h3>
+<div class="{{q.cls}}" style="grid-template-rows: {{q.rows}}; visibility: {{q.vis}}"><div style="overflow: hidden; min-height: 0"><p style="margin: 0; padding: 0 40px 20px 0; font-size: 16px; line-height: 1.6; color: #336880">{{q.a}}</p></div></div>
+</div>
+</sc-for></div></div></section>
+<section aria-labelledby="other-title" style="padding: {{v.sec}} 0"><div style="max-width: 1292px; margin: 0 auto; padding: 0 {{v.pad}}; display: flex; flex-direction: column; gap: 24px"><h2 id="other-title" style="margin: 0; font-size: {{v.h2}}; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; color: #004260">Ook nodig voor je verhuizing</h2><div style="display: grid; grid-template-columns: {{v.otherCols}}; gap: {{v.gap}}"><sc-for list="{{col.other}}" as="o" hint-placeholder-count="2"><a href="{{o.url}}" style="display: grid; grid-template-columns: {{v.otherImgW}} minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 14px 20px 14px 14px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3EAEC; color: #004260; text-decoration: none" class="c-card"><span style="display: flex; align-items: center; justify-content: center; height: {{v.otherImgW}}; border-radius: 12px; background: #FFFFFF"><img src="{{o.img}}" alt="" loading="lazy" style="width: 80%; height: auto; mix-blend-mode: multiply"></span><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 18px; font-weight: 600">{{o.title}}</span><span style="font-size: 15px; line-height: 1.45; color: #336880">{{o.sub}}</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-for></div></div></section>
+</main>
+<dc-import name="Footer" mobile="{{narrow}}" hint-size="100%,520px"></dc-import>
+<sc-if value="{{cartOpen}}" hint-placeholder-val="{{false}}">
+<dc-import name="Winkelwagen" overlay="{{true}}" mobile="{{narrow}}" items="{{cartItems}}" variant="staffel" on-close="{{closeCart}}" hint-size="100%,100%"></dc-import>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"forceMobile":{"editor":"boolean","default":false},"uitverkocht":{"editor":"enum","options":["","nop","bank"],"default":""},"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._onResize = () => {
+      var n = window.innerWidth < 820;
+      if (!this.state || this.state.narrow !== n) this.setState({ narrow: n });
+    };
+    window.addEventListener('resize', this._onResize);
+    this._onResize();
+    // Ingeklapte header: alleen tonen bij omhoog scrollen, voorbij de gewone header (zelfde als home)
+    this._lastY = window.scrollY || 0;
+    this._onScroll = () => {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => {
+        this._raf = 0;
+        var y = window.scrollY || 0, d = y - this._lastY;
+        if (Math.abs(d) < 6) return;
+        var up = d < 0 && y > 160;
+        this._lastY = y;
+        if (!this.state || this.state.hdUp !== up) this.setState({ hdUp: up });
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('scroll', this._onScroll);
+  }
+  renderVals() {
+    var st = this.state || {};
+    var narrow = !!this.props.forceMobile || !!st.narrow;
+    var sfx = narrow ? '-mobiel' : '';
+    var eur = (n) => '€ ' + n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var q = st.q || {}, added = st.added || {}, vsel = st.vsel || {}, cart = st.cart || [], notified = st.notified || {};
+    var setQ = (id, n) => { var o = Object.assign({}, q); o[id] = Math.max(1, Math.min(99, n)); var a = Object.assign({}, added); delete a[id]; this.setState({ q: o, added: a }); };
+    // Snel toevoegen: markeer als toegevoegd en schuif de winkelwagen open (blauwdruk, zelfde als home)
+    var markAdded = (key, cartId, n) => {
+      var a = Object.assign({}, added); a[key] = true;
+      var c = cart.map((x) => Object.assign({}, x)); var ex = c.filter((x) => x.id === cartId)[0];
+      if (ex) ex.qty += n; else c.push({ id: cartId, qty: n });
+      this.setState({ added: a, cart: c, cartOpen: true });
+    };
+    var B = 'assets/media/';
+    // Collectie Verhuismaterialen, per groep (blauwdruk). Indicatieve prijzen, gelijk aan home, keuzehulp en winkelwagen.
+    // De matrashoezen zijn twee producten; de kaart toont ze samen met een keuzeknop (productkoppeling in het thema).
+    var COL = {
+      title: 'Verhuismaterialen',
+      intro: 'Inpakpapier, noppenfolie, tape en hoezen: alles om je spullen heel in je nieuwe huis te krijgen. Onze verhuizers gebruiken dezelfde materialen bij elke verhuizing. Twijfel je hoeveel je nodig hebt? De keuzehulp rekent het voor je uit op basis van je huis, en dozen bestel je per bundel van 10.',
+      img: B + '433e45393ce2be36392760d6dba693bd.jpg', imgAlt: 'Dozen dichttapen met Carryo verhuistape', imgPos: '50% 45%',
+      seoTitle: 'Welke verhuismaterialen heb je nodig?',
+      seoText: [
+        { t: 'Begin met de basis: inpakpapier voor borden, glazen en alles wat kan krassen, en verhuisetiketten zodat elke doos in de goede kamer belandt. Onze dozen hebben een autolockbodem en sluiten zonder tape. Tape gebruik je voor extra stevigheid of om hoezen dicht te maken.' },
+        { t: 'Grote spullen bescherm je met een hoes: een matrashoes houdt je matras schoon en droog, een bankhoes en fauteuilhoes houden stof en krassen weg. Noppenfolie is voor schilderijen, spiegels en breekbare spullen. Stretchfolie houdt laden en deuren dicht tijdens het tillen.' }
+      ],
+      other: [
+        { title: 'Verhuisdozen', sub: 'Move Box en Book Box, per bundel van 10', img: B + 'ee506e666b8a5a2bb300158ddd8b0fc2.webp', url: '#' },
+        { title: 'Verhuispakketten', sub: 'Dozen, papier en etiketten in één pakket', img: B + '5a269e22093eb2269169baeb2a4ccf11.webp', url: '#' }
+      ]
+    };
+    var GROUPS = [
+      { id: 'papier-folie', title: 'Inpakpapier & folie', intro: 'Voor alles wat breekt, krast of open kan vallen.', tile: true, items: [
+        { id: 'pap', img: B + '6ebb5a3d39aca10845ce5771cd100aa7.webp', name: 'Inpakpapier', spec: '100% gerecycled, vellen van 60 × 80 cm', price: 7.95, unit: 'per pak van 1 kg', unitShort: 'per kg', rating: '4,8', reviews: 64, badge: 'In elk pakket' },
+        { id: 'nop', img: B + '1e85d232cda71afe577b815f4708bd89.webp', name: 'Noppenfolie', spec: 'Rol van 40 cm breed en 10 m lang', price: 8.95, unit: 'per rol', unitShort: 'per rol', rating: '4,7', reviews: 31 },
+        { id: 'stretch', img: B + 'bcbaf588e8860ebe51910d7ccaec0c1a.webp', name: 'Stretchfolie', spec: 'Rol van 50 cm breed en 300 m lang', price: 12.95, unit: 'per rol', unitShort: 'per rol' }
+      ] },
+      { id: 'tape', title: 'Tape & dispensers', intro: 'De dozen sluiten zonder tape. Handig voor extra stevigheid en om hoezen dicht te maken.', items: [
+        { id: 'tape', img: B + 'e91aec2a1aa35ba7f075fa390293e535.webp', name: 'Verhuistape', spec: '50 mm × 66 m, low-noise', price: 3.95, unit: 'per rol', unitShort: 'per rol', rating: '4,6', reviews: 88 },
+        { id: 'disp', img: B + 'e91aec2a1aa35ba7f075fa390293e535.webp', name: 'Tapedispenser', spec: 'Voor tape van 50 mm. Tapen met één hand', price: 9.95, unit: 'per stuk', unitShort: 'per stuk' }
+      ] },
+      { id: 'hoezen', title: 'Hoezen', intro: 'Houdt matrassen, banken en stoelen schoon en droog onderweg.', items: [
+        { id: 'matras', imgs: [B + '6585b63e6d3fe9d8dcb5d6d43464d433.webp', B + 'c02041e13c487d6b6b903ce70482c262.webp'], name: 'Matrashoes', spec: 'Transparant, te sluiten met tape', unit: 'per stuk', unitShort: 'per stuk', rating: '4,8', reviews: 42,
+          vars: [['1-persoons', 4.95, 'm1', 'Past om een matras tot [90 × 200 × 25 cm]'], ['2-persoons', 6.95, 'm2', 'Past om een matras tot [180 × 200 × 25 cm]']], def: 1 },
+        { id: 'bank', img: B + 'eca069f4193e029ca83739e0eb042a5c.webp', name: 'Bankhoes', spec: 'Past over een bank tot [maat volgt]', price: 9.95, unit: 'per stuk', unitShort: 'per stuk' },
+        { id: 'fauteuil', img: B + 'f2e2c007d0fbf49523c6fc826727eb70.webp', name: 'Fauteuilhoes', spec: 'Voor een fauteuil of stoel', price: 5.95, unit: 'per stuk', unitShort: 'per stuk' }
+      ] },
+      { id: 'etiketten', title: 'Etiketten & stiften', intro: 'Zodat elke doos meteen in de goede kamer belandt.', items: [
+        { id: 'label', img: B + '18bbc32d7c67f2a0e771c6052849c8e0.jpg', photo: true, name: 'Verhuisetiketten', spec: '60 etiketten met vakjes voor kamer en inhoud', price: 6.95, unit: 'per verpakking van 60', unitShort: 'per 60' },
+        { id: 'stift', img: B + '18bbc32d7c67f2a0e771c6052849c8e0.jpg', photo: true, name: 'Zwarte stift', spec: 'Watervast, schrijft op karton en etiketten', price: 1.95, unit: 'per stuk', unitShort: 'per stuk' }
+      ] }
+    ];
+    var outId = this.props.uitverkocht || '';
+    var card = (m) => {
+      var n = q[m.id] || 1, on = !!added[m.id], out = m.id === outId;
+      var vi = vsel[m.id] === undefined ? (m.def || 0) : vsel[m.id];
+      var price = m.vars ? m.vars[vi][1] : m.price;
+      var cartId = m.vars ? m.vars[vi][2] : m.id;
+      var badge = out ? 'Tijdelijk uitverkocht' : (m.badge || '');
+      return {
+        url: 'Pakket' + sfx + '.dc.html',
+        img: m.imgs ? m.imgs[vi] : m.img,
+        // Etiketten en stift: nog geen productfoto, tijdelijk een sfeerfoto die de tegel vult
+        imgW: m.photo ? '100%' : '82%', imgH: m.photo ? '100%' : '82%', fit: m.photo ? 'cover' : 'contain', blend: m.photo ? 'normal' : 'multiply', imgOp: out ? '0.55' : '1',
+        name: m.name, spec: m.vars ? m.vars[vi][3] : m.spec, price: eur(price), unit: m.unit, unitShort: m.unitShort, qty: n,
+        hasRating: !!m.rating, rating: m.rating || '', reviews: m.reviews || 0,
+        hasBadge: !!badge, badge: badge, badgeBg: out ? '#FFFFFF' : '#004260', badgeFg: out ? '#C21F35' : '#FFFFFF',
+        hasVar: !!m.vars, varN: m.vars ? m.vars.length : 1, varX: (vi * 100) + '%',
+        vars: (m.vars || []).map((x, i) => ({
+          label: x[0], sel: i === vi ? 'true' : 'false', fg: i === vi ? '#004260' : '#5C7F8F',
+          pick: () => { var o = Object.assign({}, vsel); o[m.id] = i; var a = Object.assign({}, added); delete a[m.id]; this.setState({ vsel: o, added: a }); }
+        })),
+        dec: () => setQ(m.id, n - 1), inc: () => setQ(m.id, n + 1),
+        decLabel: m.name + ' minder', incLabel: m.name + ' meer',
+        add: () => markAdded(m.id, cartId, n), addLabel: m.name + ' in winkelwagen',
+        added: on && !out, notAdded: !on && !out, inStock: !out, soldOut: out,
+        notifyLabel: notified[m.id] ? 'We mailen je' : 'Mail mij als het er weer is',
+        notify: () => { var o = Object.assign({}, notified); o[m.id] = true; this.setState({ notified: o }); },
+        _out: out
+      };
+    };
+    var total = 0;
+    var groups = GROUPS.map((g) => {
+      // Uitverkochte producten achteraan in hun groep (blauwdruk)
+      var items = g.items.map(card).sort((a, b) => (a._out ? 1 : 0) - (b._out ? 1 : 0));
+      total += items.length;
+      return { id: g.id, title: g.title, intro: g.intro, count: String(items.length), items: items, wideTile: !!g.tile && !narrow, narrowTile: !!g.tile && narrow };
+    });
+    var FAQ = [
+      { q: 'Heb ik tape nodig als de dozen een autolockbodem hebben?', a: 'Voor de bodem niet: die sluit zonder tape. Tape is handig voor extra stevigheid bij zware dozen en om hoezen dicht te maken. In de keuzehulp staat standaard 1 rol, die je kunt aanpassen.' },
+      { q: 'Hoeveel inpakpapier heb ik nodig?', a: 'Reken op ongeveer 1 kg per 25 dozen. Heb je veel servies en glas, neem dan 1 kg extra. De keuzehulp rekent het voor je uit.' },
+      { q: 'Welke matrashoes past bij mijn matras?', a: 'De 1-persoonshoes past om een matras tot [90 × 200 × 25 cm], de 2-persoonshoes om een matras tot [180 × 200 × 25 cm]. [Definitieve maten volgen.]' }
+    ];
+    var fo = typeof st.faq === 'number' ? st.faq : -1;
+    var faq = FAQ.map((f, i) => ({
+      q: f.q, a: f.a, exp: fo === i ? 'true' : 'false', sy: fo === i ? '0' : '1', op: fo === i ? '0' : '1',
+      cls: fo === i ? 'c-acc' : 'c-acc is-closed', rows: fo === i ? '1fr' : '0fr', vis: fo === i ? 'visible' : 'hidden',
+      toggle: () => this.setState({ faq: fo === i ? -1 : i })
+    }));
+    var introOpen = !!st.intro;
+    return {
+      narrow: narrow, wide: !narrow, sfx: sfx,
+      hdCls: st.hdUp ? 'hd-c is-on' : 'hd-c', hdHidden: st.hdUp ? 'false' : 'true',
+      col: Object.assign({}, COL, { count: total + ' producten' }),
+      groups: groups, faq: faq,
+      introClamp: introOpen ? 'unset' : '2', introStr: introOpen ? 'true' : 'false', introLabel: introOpen ? 'Minder' : 'Lees meer',
+      toggleIntro: () => this.setState({ intro: !introOpen }),
+      cartOpen: !!st.cartOpen, cartItems: cart, closeCart: () => this.setState({ cartOpen: false }),
+      v: {
+        pad: narrow ? '20px' : '56px',
+        sec: narrow ? '64px' : '104px',
+        h1: narrow ? '34px' : '56px', h2: narrow ? '24px' : '30px', lead: narrow ? '16px' : '18px',
+        heroPad: narrow ? '12px 0 0' : '24px 56px 0',
+        heroCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 1.15fr) minmax(0, 1fr)', heroGap: '0',
+        heroTxtPad: narrow ? '20px 20px 22px' : '48px 0 48px 56px', heroTxtOrder: narrow ? '2' : '1',
+        heroImgH: narrow ? '132px' : '300px', heroImgOrder: narrow ? '1' : '2',
+        heroClip: narrow ? 'polygon(0 0, 100% 0, 100% calc(100% - 18px), 50% 100%, 0 calc(100% - 18px))' : 'polygon(64px 0, 100% 0, 100% 100%, 64px 100%, 0 50%)',
+        pillPad: narrow ? '20px 0 0' : '28px 56px 0', pillBleed: narrow ? '0' : '0', pillInset: narrow ? '20px' : '0',
+        listPad: narrow ? '28px 20px 64px' : '40px 56px 104px', groupGap: narrow ? '48px' : '72px',
+        cols: narrow ? 'minmax(0, 1fr)' : 'repeat(4, minmax(0, 1fr))', gap: narrow ? '10px' : '16px',
+        stW: narrow ? '38px' : '40px', addTxt: narrow ? 'none' : 'inline', addPadX: narrow ? '0' : '16px',
+        seoCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) minmax(0, 1fr)', seoGap: narrow ? '28px' : '72px',
+        otherCols: narrow ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))', otherImgW: narrow ? '72px' : '96px'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Carryo footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="assets/media/fonts.css">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.c-btn{transition:background-color .15s ease,filter .15s ease,transform .08s cubic-bezier(.2,.8,.2,1)}.c-btn:active{transform:scale(.97)}@media (hover:hover){.c-btn-o:hover{background-color:rgba(255,255,255,.08)}.c-btn-f:hover{filter:brightness(.92)}.ft-l a:hover{text-decoration:underline;text-underline-offset:3px}}
+.ft-chev{transition:transform .2s cubic-bezier(.2,.8,.2,1)}.c-acc{display:grid;transition:grid-template-rows .24s cubic-bezier(.2,.8,.2,1),visibility 0s}.c-acc.is-closed{transition:grid-template-rows .24s cubic-bezier(.2,.8,.2,1),visibility 0s linear .24s}.c-acc>div>*{transition:opacity .22s ease .04s,transform .24s cubic-bezier(.2,.8,.2,1)}.c-acc.is-closed>div>*{opacity:0;transform:translateY(-6px);transition:opacity .12s ease,transform .18s cubic-bezier(.4,0,1,1)}
+.ft-in::placeholder{color:#A9C3CF}.ft-in:focus{outline:2px solid #FFFFFF;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ft-chev,.c-btn,.c-acc,.c-acc.is-closed,.c-acc>div>*,.c-acc.is-closed>div>*{transition:none}}
+</style>
+</helmet>
+<footer style="position: relative; overflow: hidden; font-family: 'Outfit', system-ui, sans-serif; background: #004260; color: #FFFFFF">
+<sc-if value="{{merkvorm}}" hint-placeholder-val="{{true}}"><img src="assets/media/e6a91bf63e700a96a0b2950f78667da3.webp" alt="" aria-hidden="true" style="position: absolute; z-index: 0; right: {{v.hexR}}; bottom: {{v.hexB}}; width: {{v.hexW}}; display: block; rotate: 90deg"></sc-if>
+<div style="position: relative; z-index: 1; display: flex; align-items: stretch; padding-top: {{v.labelT}}">
+<div style="flex: none; width: calc(max(0px, (100vw - 1292px) / 2 + {{v.labelGap}})); background: #FFFFFF"></div>
+<img src="assets/media/377cc4e2627c824569f992fd8590d399.svg" alt="Carryo, made by movers" style="display: block; height: {{v.labelH}}; width: auto">
+</div>
+<div style="position: relative; z-index: 1; max-width: 1292px; margin: 0 auto; padding: {{v.padT}} {{v.pad}} 32px; display: flex; flex-direction: column; gap: {{v.gap}}">
+
+<div style="display: grid; grid-template-columns: {{v.bandCols}}; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 16px; padding: {{v.cardPad}}; border-radius: 20px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14)">
+<div><p style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">Vragen over je verhuizing?</p><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: #D5E3EA">Onze verhuizers denken met je mee. [Ma t/m za, 8:00 tot 18:00]</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a class="c-btn c-btn-f" href="#" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 999px; background: #FFFFFF; color: #004260; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp ons</a>
+<a class="c-btn c-btn-o" href="#" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.6); color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>[020 123 45 67]</a>
+</div>
+</div>
+<form onSubmit="{{nlSubmit}}" style="display: flex; flex-direction: column; gap: 16px; padding: {{v.cardPad}}; border-radius: 20px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14)">
+<div><p style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">De verhuischecklist van onze verhuizers</p><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: #D5E3EA">Wat je wanneer regelt, van 8 weken vooraf tot de verhuisdag. Gratis in je mail.</p></div>
+<sc-if value="{{nlOpen}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: {{v.nlDir}}; gap: 10px">
+<label for="ft-mail" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">E-mailadres</label>
+<input id="ft-mail" class="ft-in" type="email" required autocomplete="email" placeholder="Je e-mailadres" style="flex: {{v.inFlex}}; min-width: 0; height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font-family: inherit; font-size: 16px">
+<button class="c-btn c-btn-f" type="submit" style="flex: none; height: 48px; padding: 0 22px; border: none; border-radius: 999px; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Stuur mij de checklist</button>
+</div></sc-if>
+<sc-if value="{{nlDone}}" hint-placeholder-val="{{false}}"><p role="status" style="margin: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 16px; font-weight: 600; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#63B8AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Check je mail, de checklist komt eraan.</p></sc-if>
+</form>
+</div>
+
+<div style="display: grid; grid-template-columns: {{v.cols}}; gap: {{v.colGap}}">
+<div style="display: flex; flex-direction: column; gap: 14px; padding-bottom: {{v.brandPb}}">
+<sc-if value="{{payLine}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-family: 'Just Another Hand', cursive; font-size: 40px; line-height: 0.9; color: #FFFFFF; transform: rotate(-4deg); transform-origin: left center">Dat pakt goed uit!</p></sc-if>
+<sc-if value="{{payHex}}" hint-placeholder-val="{{false}}"><div style="position: relative; width: 150px; aspect-ratio: 104 / 90.6; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="-2 -2 104 90.6" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M23.0,3.5 Q25.0,0.0 29.0,0.0L71.0,0.0 Q75.0,0.0 77.0,3.5L98.0,39.8 Q100.0,43.3 98.0,46.8L77.0,83.1 Q75.0,86.6 71.0,86.6L29.0,86.6 Q25.0,86.6 23.0,83.1L2.0,46.8 Q0.0,43.3 2.0,39.8Z" fill="none" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><p style="position: relative; margin: 0; font-family: 'Just Another Hand', cursive; font-size: 32px; line-height: 0.85; text-align: center; color: #FFFFFF; transform: rotate(-8deg)">Dat pakt<br>goed uit!</p></div></sc-if>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: #D5E3EA; max-width: 300px">Verhuismateriaal en advies van verhuizers. Voor iedereen die zelf verhuist.</p>
+<a href="#" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 15px; color: #FFFFFF; text-decoration: none"><span style="display: inline-flex; gap: 1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><span><strong style="font-weight: 600">4,8</strong> uit 1.240 reviews</span></a>
+</div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><nav class="ft-l" aria-label="{{g.t}}" style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0 0 6px; font-size: 16px; font-weight: 600; color: #FFFFFF">{{g.t}}</p>
+<sc-for list="{{g.links}}" as="k" hint-placeholder-count="4"><a href="#" style="display: inline-flex; align-items: center; min-height: 32px; font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">{{k.l}}</a></sc-for>
+</nav></sc-if>
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}"><div style="border-bottom: 1px solid rgba(255, 255, 255, 0.2)"><button type="button" onClick="{{g.toggle}}" aria-expanded="{{g.exp}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0; border: none; background: none; font-family: inherit; font-size: 17px; font-weight: 600; color: #FFFFFF; text-align: left; cursor: pointer">{{g.t}}<svg class="ft-chev" style="transform: rotate({{g.rot}})" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="{{g.cls}}" style="grid-template-rows: {{g.rows}}; visibility: {{g.vis}}"><div style="overflow: hidden; min-height: 0"><nav class="ft-l" aria-label="{{g.t}}" style="display: flex; flex-direction: column; gap: 4px; padding: 0 0 16px"><sc-for list="{{g.links}}" as="k" hint-placeholder-count="4"><a href="#" style="display: inline-flex; align-items: center; min-height: 32px; font-size: 15px; font-weight: 300; color: #FFFFFF; text-decoration: none">{{k.l}}</a></sc-for></nav></div></div></div></sc-if>
+</sc-for>
+</div>
+
+<div role="list" aria-label="Betaalmethoden" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span role="listitem"><img src="assets/media/e15ffba75d69804920f152ce286a26e7.svg" alt="iDEAL | Wero" style="display: block; height: 26px; width: auto"></span><span role="listitem"><img src="assets/media/c945500a8b39dbfd7130719c4ac042f6.svg" alt="Klarna" style="display: block; height: 26px; width: auto"></span><span role="listitem"><img src="assets/media/cd419dc5a55fb0098f6d60adb7018c47.svg" alt="Visa" style="display: block; height: 26px; width: auto"></span><span role="listitem"><img src="assets/media/02c8f15040a5efb7bd1aa93a253803b6.svg" alt="Mastercard" style="display: block; height: 26px; width: auto"></span><span role="listitem"><img src="assets/media/387b3c3e04f0cd6d30a020161c8f3011.svg" alt="Apple Pay" style="display: block; height: 26px; width: auto"></span></div>
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.3); font-size: 14px; color: #FFFFFF">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: {{v.coDir}}; flex-wrap: wrap; gap: 4px 24px; line-height: 1.6; font-weight: 300; color: #D5E3EA">
+<li>[Officiële bedrijfsnaam]</li><li>[Adres]</li><li>KvK [nummer]</li><li>Btw [nummer]</li><li>[e-mail klantenservice]</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px">
+<p style="margin: 0">© 2026 Carryo, made by movers</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px">
+<a href="#" style="display: inline-flex; align-items: center; min-height: 32px; color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Hier de overeenkomst ontbinden</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 32px; color: #FFFFFF; text-decoration: none">Privacy</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 32px; color: #FFFFFF; text-decoration: none">Voorwaarden</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 32px; color: #FFFFFF; text-decoration: none">Retourbeleid</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 32px; color: #FFFFFF; text-decoration: none">Verzendbeleid</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 32px; color: #FFFFFF; text-decoration: none">Cookies</a>
+<a href="https://alohadigital.nl" style="display: inline-flex; align-items: center; min-height: 32px; color: rgba(255, 255, 255, 0.65); text-decoration: none">Shopify-webshop door Aloha Digital</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"merkvorm":{"editor":"boolean","default":true},"payoff":{"editor":"enum","options":["regel","zeshoek","geen"],"default":"regel"},"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var narrow = !!this.props.mobile;
+    var st = this.state || {};
+    var po = this.props.payoff || 'regel';
+    var L = (a) => a.map((l) => ({ l: l }));
+    var GROUPS = [
+        { t: 'Klantenservice', links: L(['Contact', 'Veelgestelde vragen', 'Levering en verzending', 'Retourneren', 'Betaalmethoden', 'Bestelling volgen']) },
+        { t: 'Winkelen', links: L(['Bereken je pakket', 'Verhuispakketten', 'Verhuisdozen', 'Verhuismaterialen']) },
+        { t: 'Carryo', links: L(['Over Carryo', 'Verhuistips', 'Zakelijk', 'Word Carryo-partner', 'Partnerlogin']) }
+    ];
+    return {
+      narrow: narrow, wide: !narrow,
+      merkvorm: this.props.merkvorm !== false,
+      payLine: po === 'regel', payHex: po === 'zeshoek',
+      nlOpen: !st.nlDone, nlDone: !!st.nlDone,
+      nlSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ nlDone: true }); },
+      groups: GROUPS.map((g, i) => ({ t: g.t, links: g.links, exp: st.acc === i ? 'true' : 'false', rot: st.acc === i ? '180deg' : '0deg',
+        cls: st.acc === i ? 'c-acc' : 'c-acc is-closed', rows: st.acc === i ? '1fr' : '0fr', vis: st.acc === i ? 'visible' : 'hidden',
+        toggle: () => this.setState({ acc: st.acc === i ? -1 : i }) })),
+      v: {
+        pad: narrow ? '20px' : '56px',
+        padT: narrow ? '32px' : '48px',
+        gap: narrow ? '36px' : '56px',
+        bandCols: narrow ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
+        cardPad: narrow ? '24px 20px' : '32px',
+        nlDir: narrow ? 'column' : 'row', inFlex: narrow ? 'none' : '1',
+        cols: narrow ? 'minmax(0, 1fr)' : '1.4fr 1fr 1fr 1fr',
+        colGap: narrow ? '0' : '40px 48px',
+        brandPb: narrow ? '20px' : '0',
+        coDir: narrow ? 'column' : 'row',
+        labelH: narrow ? '84px' : '112px',
+        labelGap: narrow ? '0px' : '20px', labelT: narrow ? '24px' : '32px',
+        hexR: narrow ? '-200px' : '-300px',
+        hexB: narrow ? '-140px' : '-220px',
+        hexW: narrow ? '340px' : '640px'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
