@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Carryo sticky balk pakketpagina</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="assets/media/fonts.css">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+img[src*="5a269e22093eb2269169baeb2a4ccf11"],img[src*="ee506e666b8a5a2bb300158ddd8b0fc2"],img[src*="d58985d309f13d4a37d17524666907ca"],img[src*="e91aec2a1aa35ba7f075fa390293e535"],img[src*="bcbaf588e8860ebe51910d7ccaec0c1a"]{mix-blend-mode:multiply}
+.pb-link{transition:color .2s ease,box-shadow .25s ease}
+.pb-link:hover{color:#004260}
+.pb-atc{transition:filter .15s ease}
+.pb-atc:hover{filter:brightness(.92)}
+.pb-bar{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s linear .32s}
+.pb-bar.is-on{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.pb-bar,.pb-bar.is-on,.pb-link{transition:none}}
+.c-btn{transition:background-color .15s ease,filter .15s ease,transform .08s cubic-bezier(.2,.8,.2,1)}.c-btn:active{transform:scale(.97)}@media (hover:hover){.c-btn-o:hover{background-color:rgba(0,66,96,.06)}.c-btn-f:hover{filter:brightness(.92)}}
+</style>
+</helmet>
+<div class="{{barClass}}" aria-hidden="{{hidden}}" style="font-family: 'Outfit', system-ui, sans-serif; background: #FFFFFF; border-bottom: 1px solid #E3EAEC; box-shadow: 0 6px 20px rgba(0, 38, 56, 0.06); transform: translateY({{ty}}); opacity: {{op}}; visibility: {{vis}}; pointer-events: {{pe}}">
+<div style="max-width: 1292px; height: 68px; margin: 0 auto; padding: 0 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px">
+<div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 10px; background: #F4F7F8; display: flex; align-items: center; justify-content: center"><img src="assets/media/5a269e22093eb2269169baeb2a4ccf11.webp" alt="" style="width: 34px; height: auto"></span>
+<div style="min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 600; color: #004260; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Move Kit {{name}}</p><p style="margin: 0; font-size: 14px; color: #336880; font-variant-numeric: tabular-nums">{{price}}</p></div>
+</div>
+<nav aria-label="Op deze pagina" style="display: flex; align-items: stretch; height: 68px; gap: 28px">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="5"><a href="#{{l.id}}" class="pb-link" aria-current="{{l.cur}}" style="display: flex; align-items: center; font-size: 15px; font-weight: {{l.w}}; color: {{l.c}}; text-decoration: none; box-shadow: inset 0 -2px 0 {{l.bar}}; white-space: nowrap">{{l.label}}</a></sc-for>
+</nav>
+<div style="display: flex; justify-content: flex-end">
+<button type="button" class="pb-atc c-btn c-btn-f" onClick="{{add}}" style="height: 44px; padding: 0 24px; border: none; border-radius: 999px; background: #C21F35; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap">In winkelwagen</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kitName":{"editor":"text","default":"Plus"},"price":{"editor":"text","default":"€ 170,30"},"active":{"editor":"enum","options":["","inhoud","reviews","vouwen","vergelijken","vragen"],"default":"reviews"},"shown":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":68}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var p = this.props || {};
+    var L = [['inhoud', 'Inhoud'], ['reviews', 'Reviews'], ['vouwen', 'Zo vouw je'], ['vergelijken', 'Vergelijken'], ['vragen', 'Vragen']];
+    var on = p.shown !== false;
+    return {
+      name: p.kitName || 'Plus', price: p.price || '',
+      barClass: on ? 'pb-bar is-on' : 'pb-bar', hidden: on ? 'false' : 'true', ty: on ? '0' : '-100%', op: on ? '1' : '0', vis: on ? 'visible' : 'hidden', pe: on ? 'auto' : 'none',
+      links: L.map((l) => {
+        var on = p.active === l[0];
+        return { id: l[0], label: l[1], cur: on ? 'true' : 'false', w: on ? '600' : '500', c: on ? '#004260' : '#336880', bar: on ? '#004260' : 'transparent' };
+      }),
+      add: () => { if (typeof p.onAdd === 'function') p.onAdd(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

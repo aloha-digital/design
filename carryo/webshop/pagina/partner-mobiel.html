@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>
+/* Links in the design: pages in this preview open through the bottom bar, links without a destination do nothing. */
+(function () {
+  var IDS = { Main: 'home', KeuzehulpV2: 'keuzehulp', Pakket: 'pakket', Collectie: 'collectie', Partner: 'partner' };
+  var FILES = { home: 'home-', keuzehulp: 'keuzehulp-stap-1-', pakket: 'pakket-', collectie: 'collectie-verhuismaterialen-', partner: 'partner-' };
+  var MODE = 'webshop';
+  if (location.hash.length > 1) {
+    var tries = 0, want = location.hash.slice(1);
+    var t = setInterval(function () {
+      var el = document.getElementById(want);
+      if (el || ++tries > 40) { clearInterval(t); if (el) el.scrollIntoView(); }
+    }, 100);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+    if (h.length > 1 && h.charAt(0) === '#') return;
+    e.preventDefault();
+    var m = h.match(/^([A-Za-z0-9]+?)(-mobiel)?\.dc\.html(?:#(.*))?$/);
+    var id = m && IDS[m[1]];
+    if (!id) return;
+    var frag = m[3] || '';
+    var mob = /-mobiel/.test(location.pathname);
+    try { if (window.parent !== window && window.parent.carryoGo) { window.parent.carryoGo(id, frag); return; } } catch (err) {}
+    if (MODE === 'webshop') location.href = FILES[id] + (mob ? 'mobiel' : 'desktop') + '.html' + (frag ? '#' + frag : '');
+    else if (id === 'keuzehulp') window.top.location.reload();
+    else window.top.location.href = '../../webshop-v1/#' + id + (mob ? '/mobiel' : '');
+  });
+})();
+</script>
+
+<title>Carryo · Partnerpagina · mobiel (ontwerp)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="assets/media/fonts.css">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 100%; font-family: 'Outfit', system-ui, sans-serif; color: #004260; background: #FFFFFF">
+<dc-import name="Partner" force-mobile="{{true}}" hint-size="100%,7400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":7400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
