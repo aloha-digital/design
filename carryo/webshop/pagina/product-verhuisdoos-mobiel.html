@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <script>
-/* Links in the design: pages in this preview open through the bottom bar, links without a destination do nothing. */
 (function () {
-  var IDS = { Main: 'home', KeuzehulpV2: 'keuzehulp', Pakket: 'pakket', Collectie: 'collectie', Partner: 'partner' };
-  var FILES = { home: 'home-', keuzehulp: 'keuzehulp-stap-1-', pakket: 'pakket-', collectie: 'collectie-verhuismaterialen-', partner: 'partner-' };
-  var MODE = 'webshop';
+  var IDS = { 'Main': ['home', 0], 'KeuzehulpV2': ['keuzehulp', 0], 'Pakket': ['pakket', 0], 'Collectie': ['collectie', 0],
+    'Product': ['product', 0], 'Product-matrashoes': ['product', 1], 'Winkelwagenpagina': ['winkelwagenpagina', 0],
+    'Winkelwagenpagina-leeg': ['winkelwagenpagina', 1], 'Partner': ['partner', 0] };
+  var FILES = { 'home/0': 'home-', 'keuzehulp/0': 'keuzehulp-stap-1-', 'pakket/0': 'pakket-', 'collectie/0': 'collectie-verhuismaterialen-',
+    'product/0': 'product-verhuisdoos-', 'product/1': 'product-matrashoes-', 'winkelwagenpagina/0': 'winkelwagenpagina-',
+    'winkelwagenpagina/1': 'winkelwagenpagina-leeg-', 'partner/0': 'partner-' };
   if (location.hash.length > 1) {
     var tries = 0, want = location.hash.slice(1);
     var t = setInterval(function () {
@@ -24,20 +26,18 @@
     if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; return; }
     if (h.length > 1 && h.charAt(0) === '#') return;
     e.preventDefault();
-    var m = h.match(/^([A-Za-z0-9]+?)(-mobiel)?\.dc\.html(?:#(.*))?$/);
-    var id = m && IDS[m[1]];
-    if (!id) return;
+    var m = h.match(/^([A-Za-z0-9-]+?)(-mobiel)?\.dc\.html(?:#(.*))?$/);
+    var hit = m && IDS[m[1]];
+    if (!hit) return;
     var frag = m[3] || '';
     var mob = /-mobiel/.test(location.pathname);
-    try { if (window.parent !== window && window.parent.carryoGo) { window.parent.carryoGo(id, frag); return; } } catch (err) {}
-    if (MODE === 'webshop') location.href = FILES[id] + (mob ? 'mobiel' : 'desktop') + '.html' + (frag ? '#' + frag : '');
-    else if (id === 'keuzehulp') window.top.location.reload();
-    else window.top.location.href = '../../webshop-v1/#' + id + (mob ? '/mobiel' : '');
+    try { if (window.parent !== window && window.parent.carryoGo) { window.parent.carryoGo(hit[0], frag, hit[1]); return; } } catch (err) {}
+    location.href = FILES[hit[0] + '/' + hit[1]] + (mob ? 'mobiel' : 'desktop') + '.html' + (frag ? '#' + frag : '');
   });
 })();
 </script>
 
-<title>Carryo · Winkelwagen · Staffelkorting · mobiel (ontwerp)</title>
+<title>Carryo · Productpagina · Verhuisdoos · mobiel (ontwerp)</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -50,10 +50,10 @@ body{margin:0}
 </style>
 </helmet>
 <div style="width: 100%; font-family: 'Outfit', system-ui, sans-serif; color: #004260; background: #FFFFFF">
-<dc-import name="Winkelwagen" mobile="{{true}}" variant="staffel" hint-size="100%,844px"></dc-import>
+<dc-import name="Product" force-mobile="{{true}}" hint-size="100%,7610px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":6590}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};

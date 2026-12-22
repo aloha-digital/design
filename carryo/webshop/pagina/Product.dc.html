@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Carryo productpagina</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="assets/media/fonts.css">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+img[src*="5a269e22093eb2269169baeb2a4ccf11"],img[src*="ee506e666b8a5a2bb300158ddd8b0fc2"],img[src*="e91aec2a1aa35ba7f075fa390293e535"],img[src*="bcbaf588e8860ebe51910d7ccaec0c1a"]{mix-blend-mode:multiply}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@keyframes prSpin{to{transform:rotate(360deg)}}
+@keyframes prSwap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes prImg{from{opacity:.35}to{opacity:1}}
+@keyframes prFade{from{opacity:0}to{opacity:1}}
+.pr-kh{transition:background-color .15s ease}@media (hover:hover){.pr-kh:hover{background-color:#EAF0F2}}
+.c-btn{transition:background-color .15s ease,filter .15s ease,transform .08s cubic-bezier(.2,.8,.2,1)}.c-btn:active{transform:scale(.97)}@media (hover:hover){.c-btn-o:hover{background-color:rgba(0,66,96,.06)}.c-btn-f:hover{filter:brightness(.92)}}
+.c-card{transition:border-color .15s ease}@media (hover:hover){.c-card:hover{border-color:#C9D6DB}}
+.pr-row{background:none;transition:background-color .15s ease}.pr-row:active{background:rgba(0,66,96,.07)}@media (hover:hover){.pr-row:hover{background:rgba(0,66,96,.04)}}
+.pr-seg{transition:background-color .2s ease,box-shadow .2s ease}
+.pr-link{color:#004260;text-decoration-color:#C9D6DB;text-underline-offset:3px}@media (hover:hover){.pr-link:hover{text-decoration-color:#004260}}
+.pr-faq{display:grid;transition:grid-template-rows .24s cubic-bezier(.2,.8,.2,1)}
+.pr-sticky{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.pr-gal .pr-arrow{opacity:0;transition:opacity .2s ease}.pr-gal:hover .pr-arrow,.pr-gal .pr-arrow:focus-visible{opacity:1}
+#pr-track{scrollbar-width:none}#pr-track::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}}
+</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #004260; background: #FFFFFF; overflow-x: clip">
+<dc-import name="Header" mobile="{{narrow}}" hint-size="100%,112px"></dc-import>
+<main>
+
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
+<div style="max-width: 1292px; margin: 0 auto; padding: 20px 56px 0; font-size: 14px; color: #336880">
+<nav aria-label="Kruimelpad" style="display: flex; gap: 8px; flex-wrap: wrap"><a href="Main.dc.html" style="color: #336880">Carryo</a><span aria-hidden="true">/</span><a href="{{pr.colHref}}" style="color: #336880">{{pr.col}}</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #004260">{{pr.title}}</span></nav>
+</div>
+</sc-if>
+
+<section aria-labelledby="pr-title" style="max-width: 1292px; margin: 0 auto; padding: {{v.topPad}}; display: grid; grid-template-columns: {{v.topCols}}; gap: {{v.topGap}}; align-items: start">
+
+<div style="position: {{v.galPos}}; top: 24px; min-width: 0; margin: {{v.galBleed}}">
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: flex-start; gap: 24px">
+<div role="group" aria-label="Afbeeldingen" style="flex: none; width: 72px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{gal.items}}" as="g" hint-placeholder-count="4"><button type="button" onClick="{{g.pick}}" aria-pressed="{{g.sel}}" aria-label="{{g.label}}" style="position: relative; width: 72px; height: 72px; padding: 0; border-radius: 12px; border: 1px solid {{g.bd}}; box-shadow: inset 0 0 0 {{g.ring}} #004260; background: #F4F7F8; overflow: hidden; cursor: pointer"><img src="{{g.src}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{g.fit}}; padding: {{g.tpad}}; mix-blend-mode: {{g.blend}}"></button></sc-for>
+</div>
+<div class="pr-gal" style="position: relative; flex: 1; min-width: 0; aspect-ratio: 1; border-radius: 20px; background: #F4F7F8; overflow: hidden">
+<button type="button" class="pr-arrow" onClick="{{gal.prev}}" aria-label="Vorige afbeelding" style="position: absolute; z-index: 2; left: 14px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.94); box-shadow: 0 2px 10px rgba(0, 38, 56, 0.14); color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" class="pr-arrow" onClick="{{gal.next}}" aria-label="Volgende afbeelding" style="position: absolute; z-index: 2; right: 14px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.94); box-shadow: 0 2px 10px rgba(0, 38, 56, 0.14); color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button type="button" onClick="{{gal.open}}" aria-label="Vergroot de afbeelding: {{gal.cur.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: none; cursor: zoom-in"><img src="{{gal.cur.src}}" alt="{{gal.cur.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{gal.cur.fit}}; padding: {{gal.cur.pad}}; mix-blend-mode: {{gal.cur.blend}}; animation: {{gal.anim}} 0.2s ease both"></button>
+<sc-if value="{{gal.cur.ph}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 16px; bottom: 16px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); font-size: 13px; color: #336880">{{gal.cur.tag}}</span></sc-if>
+</div>
+</div>
+<div style="margin: 24px 0 0 96px">
+<sc-if value="{{pr.isBox}}" hint-placeholder-val="{{true}}"><a class="c-card" href="{{links.kh}}" style="display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 18px 20px 18px 24px; border-radius: 20px; border: 1px solid #E3EAEC; background: #FFFFFF; color: #004260; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 17px; line-height: 1.3; font-weight: 600">Geen idee hoeveel dozen je nodig hebt?</span><span style="font-size: 15px; line-height: 1.5; color: #336880">De keuzehulp rekent het uit op basis van je huis.</span></span><span class="c-btn c-btn-o" style="flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid #004260; font-size: 15px; font-weight: 600; white-space: nowrap">Bereken het precies<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
+<div style="position: relative">
+<a href="{{pr.colHref}}" style="position: absolute; z-index: 3; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 14px 0 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 1px 6px rgba(0, 38, 56, 0.14); color: #004260; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{pr.back}}</a>
+<div id="pr-track" onScroll="{{gal.onScroll}}" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory">
+<sc-for list="{{gal.items}}" as="g" hint-placeholder-count="4"><button type="button" onClick="{{g.open}}" aria-label="Vergroot afbeelding {{g.label}}" style="position: relative; flex: none; width: 100%; aspect-ratio: 1; scroll-snap-align: start; padding: 0; border: none; background: #F4F7F8; cursor: zoom-in"><img src="{{g.src}}" alt="{{g.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{g.fit}}; padding: {{g.pad}}; mix-blend-mode: {{g.blend}}"><sc-if value="{{g.ph}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 12px; bottom: 16px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); font-size: 12px; color: #336880">{{g.tag}}</span></sc-if></button></sc-for>
+</div>
+</div>
+<div aria-hidden="true" style="position: relative; height: 4px; background: #E3EAEC"><span style="position: absolute; top: 0; bottom: 0; left: 0; width: {{gal.barW}}; transform: translateX({{gal.barX}}); background: #004260; transition: transform .2s ease"></span></div>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 32px; min-width: 0">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="#reviews" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 24px; font-size: 14px; color: #336880; text-decoration: none"><span style="display: inline-flex; gap: 1px"><svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg></span><span style="min-width: 0"><span style="text-decoration: underline; text-underline-offset: 3px">{{rv.lineStrong}}</span> <span style="color: #5C7F8F">{{rv.lineRest}}</span></span></a>
+<h1 id="pr-title" style="margin: 0; font-size: {{v.h1}}; line-height: 1.1; letter-spacing: -0.025em; font-weight: 600">{{pr.title}}</h1>
+<p aria-live="polite" style="margin: 4px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-size: {{v.price}}; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{price.unit}}<span style="font-size: 15px; font-weight: 400; letter-spacing: 0; color: #336880">{{price.sub}}</span></p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 32px; border-bottom: 1px solid #E3EAEC">
+<ul aria-label="Kenmerken" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: {{v.specRow}} 16px; font-size: {{v.specF}}; line-height: 1.35; color: #004260">
+<sc-for list="{{chips}}" as="k" hint-placeholder-count="4"><li style="display: flex; align-items: center; gap: {{v.specGap}}; min-width: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{k.d}}"></path></svg><span style="min-width: 0; font-size: 15px; font-weight: 400">{{k.t}}</span></li></sc-for>
+</ul>
+<sc-if value="{{khLink}}" hint-placeholder-val="{{false}}"><a class="pr-kh" href="{{links.kh}}" aria-label="Geen idee hoeveel dozen je nodig hebt? Bereken het precies met de keuzehulp" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 4px; padding: 14px 14px 14px 18px; border-radius: 16px; background: #F4F7F8; color: #004260; text-decoration: none"><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 1.3; font-weight: 600">Geen idee hoeveel dozen je nodig hebt?</span><span style="font-size: 14px; line-height: 1.4; color: #336880">Bereken het precies</span></span><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #004260; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></sc-if>
+</div>
+
+<sc-if value="{{pr.hasSizes}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p id="pr-maat" style="margin: 0; font-size: 16px; font-weight: 600; color: #004260">Kies je maat</p>
+<div role="radiogroup" aria-labelledby="pr-maat" style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{sizes}}" as="z" hint-placeholder-count="2"><button type="button" role="radio" onClick="{{z.pick}}" aria-checked="{{z.sel}}" style="position: relative; display: flex; flex-direction: column; padding: {{z.pad}}; border-radius: 16px; border: 1px solid {{z.bd}}; box-shadow: inset 0 0 0 {{z.ring}} #004260; background: {{z.bg}}; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; color: #004260; font-family: inherit; text-align: left; cursor: pointer">
+<span style="display: flex; align-items: center; gap: 12px; width: 100%">
+<span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid {{z.ringBd}}; background: {{z.ringBg}}; transition: background-color .12s ease, border-color .12s ease; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" style="stroke-dasharray: 21; stroke-dashoffset: {{z.dash}}; transition: stroke-dashoffset {{z.dashT}}"></path></svg></span>
+<span style="flex: 1; min-width: 0; font-size: 18px; font-weight: 600">{{z.t}}</span>
+<span style="flex: none; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums">{{z.price}}</span>
+</span>
+<span style="margin: 4px 0 0 34px; font-size: 14px; line-height: 1.4; color: #336880">{{z.fit}}</span>
+</button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 28px">
+<sc-if value="{{addon.has}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p id="pr-addon" style="margin: 0; font-size: 15px; font-weight: 600">{{addon.intro}}</p>
+<button type="button" role="checkbox" aria-describedby="pr-addon" onClick="{{addon.toggle}}" aria-checked="{{addon.sel}}" style="width: 100%; background: #FFFFFF; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border: 1px solid {{addon.bd}}; border-radius: 16px; color: #004260; font-family: inherit; text-align: left; cursor: pointer">
+<span style="flex: none; width: 52px; height: 52px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E3EAEC; overflow: hidden; display: flex; align-items: center; justify-content: center"><img src="{{addon.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{addon.name}} <span style="font-weight: 500; color: #336880; white-space: nowrap">+ {{addon.price}}</span></span><span style="font-size: 13px; line-height: 1.4; color: #336880; text-wrap: balance">{{addon.why}}</span></span>
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid {{addon.ringBd}}; background: {{addon.ringBg}}; transition: background-color .12s ease, border-color .12s ease; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" style="stroke-dasharray: 21; stroke-dashoffset: {{addon.dash}}; transition: stroke-dashoffset .15s ease"></path></svg></span>
+</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; color: #336880"><span style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #1F6F66"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2E8A80"></span>Op voorraad</span><span>[Bezorgbelofte]</span></p>
+<div style="display: flex; gap: 10px">
+<div role="group" aria-label="Aantal" style="flex: none; display: inline-flex; align-items: center; height: 56px; border-radius: 999px; background: #EEF4F8">
+<button type="button" onClick="{{qty.dec}}" disabled="{{qty.atMin}}" aria-label="{{qty.decLabel}}" style="width: 44px; height: 56px; border: none; border-radius: 999px 0 0 999px; background: none; color: #004260; opacity: {{qty.decOp}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<span aria-live="polite" style="min-width: {{v.qtyW}}; text-align: center; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{qty.show}}</span>
+<button type="button" onClick="{{qty.inc}}" aria-label="{{qty.incLabel}}" style="width: 44px; height: 56px; border: none; border-radius: 0 999px 999px 0; background: none; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<button type="button" id="pr-atc" class="c-btn c-btn-f" onClick="{{add}}" style="flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; border: none; border-radius: 999px; background: #C21F35; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer; white-space: nowrap">
+<sc-if value="{{atc.idle}}" hint-placeholder-val="{{true}}"><span>{{addLabel}}</span></sc-if>
+<sc-if value="{{atc.busy}}" hint-placeholder-val="{{false}}"><span role="status" aria-label="Bezig met toevoegen" style="width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, 0.35); border-top-color: #FFFFFF; animation: prSpin 0.7s linear infinite"></span></sc-if>
+<sc-if value="{{atc.done}}" hint-placeholder-val="{{false}}"><span role="status" style="display: inline-flex; align-items: center; gap: 8px; animation: prSwap 0.18s cubic-bezier(.2, .8, .2, 1) both"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Toegevoegd</span></sc-if>
+</button>
+</div>
+<sc-if value="{{stf.show}}" hint-placeholder-val="{{false}}"><p role="status" style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.45; color: {{stf.c}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{stf.icon}}"></path></svg><span>{{stf.text}}</span></p></sc-if>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding-top: 32px; border-top: 1px solid #E3EAEC">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6.5L5 10.5l4 4"></path><path d="M5 10.5h9.5a4.5 4.5 0 0 1 0 9H12"></path></svg>[30 dagen gratis retour]</p>
+<div role="list" aria-label="Betaalmethoden" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0"><span role="listitem"><img src="assets/media/e15ffba75d69804920f152ce286a26e7.svg" alt="iDEAL | Wero" style="display: block; height: 20px; width: auto"></span><span role="listitem"><img src="assets/media/c945500a8b39dbfd7130719c4ac042f6.svg" alt="Klarna" style="display: block; height: 20px; width: auto"></span><span role="listitem"><img src="assets/media/cd419dc5a55fb0098f6d60adb7018c47.svg" alt="Visa" style="display: block; height: 20px; width: auto"></span><span role="listitem"><img src="assets/media/02c8f15040a5efb7bd1aa93a253803b6.svg" alt="Mastercard" style="display: block; height: 20px; width: auto"></span><span role="listitem"><img src="assets/media/387b3c3e04f0cd6d30a020161c8f3011.svg" alt="Apple Pay" style="display: block; height: 20px; width: auto"></span></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 32px; border-top: 1px solid #E3EAEC">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<p style="margin: 0; font-size: 16px; font-weight: 600">Vaak erbij besteld</p>
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 8px"><button type="button" class="c-btn c-btn-o" onClick="{{xs.prev}}" aria-label="Vorige producten" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #004260; background: #FFFFFF; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="c-btn c-btn-o" onClick="{{xs.next}}" aria-label="Volgende producten" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #004260; background: #FFFFFF; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div></sc-if>
+</div>
+<div style="position: relative; margin: {{v.xsM}}">
+<div id="pr-xs" role="list" onScroll="{{xs.onScroll}}" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; cursor: grab; padding: {{v.xsP}}; scroll-padding-left: {{v.xsSP}}">
+<sc-for list="{{xs.items}}" as="c" hint-placeholder-count="4">
+<article role="listitem" class="c-card" style="flex: none; width: {{v.xsW}}; scroll-snap-align: start; display: flex; flex-direction: column; border: 1px solid #E3EAEC; border-radius: 16px; background: #FFFFFF; overflow: hidden">
+<a href="#" style="position: relative; display: block; width: 100%; aspect-ratio: 1; background: #FFFFFF"><img src="{{c.img}}" alt="{{c.name}}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 7%; box-sizing: border-box; object-fit: contain; mix-blend-mode: multiply"></a>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 12px 12px 14px">
+<a href="#" style="font-size: 15px; line-height: 1.3; font-weight: 600; color: #004260; text-decoration: none">{{c.name}}</a>
+<span style="font-size: 13px; color: #336880">{{c.unit}}</span>
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px"><span style="font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">{{c.price}}</span><button type="button" class="c-btn c-btn-o" onClick="{{c.add}}" aria-label="{{c.addLabel}}" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #004260; background: #FFFFFF; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></span>
+</div>
+</article>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; z-index: 1; top: 0; bottom: 4px; left: 0; width: {{v.fadeW}}; background: linear-gradient(to left, rgba(255, 255, 255, 0), #FFFFFF); pointer-events: none; opacity: {{xs.fadeL}}; transition: opacity .2s ease"></div>
+<div aria-hidden="true" style="position: absolute; z-index: 1; top: 0; bottom: 4px; right: 0; width: {{v.fadeW}}; background: linear-gradient(to right, rgba(255, 255, 255, 0), #FFFFFF); pointer-events: none; opacity: {{xs.fadeR}}; transition: opacity .2s ease"></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<div style="border-top: 1px solid #E3EAEC; border-bottom: 1px solid #E3EAEC">
+<ul aria-label="Waarom Carryo" style="max-width: 1292px; margin: 0 auto; padding: {{v.proofPad}}; list-style: none; display: flex; align-items: center; justify-content: {{v.proofJust}}; gap: 14px 40px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-size: 15px; color: #336880">
+<li style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg><span><strong style="font-weight: 600; color: #004260">4,8</strong> {{rv.proof}}</span></li>
+<li aria-hidden="true" style="width: 1px; height: 18px; background: #E3EAEC"></li>
+<li style="display: inline-flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#336880" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"></path></svg><span><strong style="font-weight: 600; color: #004260">40.000+</strong> klanten verhuisden met Carryo</span></li>
+<li aria-hidden="true" style="width: 1px; height: 18px; background: #E3EAEC"></li>
+<li style="display: inline-flex; align-items: center; gap: 10px"><img src="assets/media/0a5692df90181f9b09e918876a5815ab.svg" alt="easyStorage" style="display: block; height: 18px; width: auto"><span>beveelt Carryo aan</span></li>
+</ul>
+</div>
+
+<section id="over" aria-labelledby="over-title" style="padding: {{v.sec}} 0">
+<div style="max-width: 1292px; margin: 0 auto; padding: 0 {{v.pad}}; display: grid; grid-template-columns: {{v.cols2}}; gap: {{v.colGap}}; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 id="over-title" style="margin: 0; font-size: {{v.h2}}; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance">{{pr.overTitle}}</h2>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.65; color: #336880">
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #004260">{{pr.lead}}</p>
+<p style="margin: 0">{{pr.desc}}</p>
+<h3 style="margin: 6px 0 0; font-size: 18px; line-height: 1.3; font-weight: 600; color: #004260">Toepassing</h3>
+<p style="margin: 0">{{pr.use}}</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">Specificaties</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: {{v.specCols}}; border-top: 1px solid #E3EAEC">
+<sc-for list="{{specs}}" as="s" hint-placeholder-count="6"><dt style="padding: 14px 16px 14px 0; border-bottom: {{v.dtBorder}}; font-size: 15px; color: #336880">{{s.k}}</dt><dd style="margin: 0; padding: {{v.ddPad}}; border-bottom: 1px solid #E3EAEC; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600; color: #004260">{{s.v}}</span><sc-if value="{{s.hasFx}}" hint-placeholder-val="{{true}}"><span style="font-size: 14px; line-height: 1.45; color: #336880">{{s.fx}}</span></sc-if></dd></sc-for>
+</dl>
+</div>
+</div>
+</section>
+
+<section id="reviews" aria-labelledby="rev-title" style="background: #F4F7F8; padding: {{v.sec}} 0; scroll-margin-top: 24px">
+<div style="max-width: 1292px; margin: 0 auto; padding: 0 {{v.pad}}; display: grid; grid-template-columns: {{v.revCols}}; gap: {{v.colGap}}; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="rev-title" style="margin: 0; font-size: {{v.h2}}; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600">{{rv.title}}</h2>
+<p style="margin: 0; display: flex; align-items: baseline; gap: 10px"><span style="font-size: 48px; line-height: 1; font-weight: 600; letter-spacing: -0.03em">{{rv.score}}</span><span style="font-size: 15px; color: #336880">{{rv.basis}}</span></p>
+<sc-if value="{{rv.store}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #336880">Dit product heeft nog geen eigen reviews. Hier zie je wat klanten over Carryo zeggen.</p></sc-if>
+<ul aria-label="Verdeling van de sterren" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; max-width: 320px">
+<sc-for list="{{rv.bars}}" as="b" hint-placeholder-count="5"><li><a href="#" aria-label="{{b.label}}" style="display: grid; grid-template-columns: 28px minmax(0, 1fr) 36px; align-items: center; gap: 10px; min-height: 28px; font-size: 14px; color: #336880; text-decoration: none"><span style="display: inline-flex; align-items: center; gap: 3px">{{b.n}}<svg width="12" height="12" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg></span><span style="height: 6px; border-radius: 999px; background: #DCE5E8; overflow: hidden"><span style="display: block; height: 100%; width: {{b.w}}; background: #004260"></span></span><span style="text-align: right; font-variant-numeric: tabular-nums">{{b.c}}</span></a></li></sc-for>
+</ul>
+<a class="c-btn c-btn-o" href="#" style="align-self: flex-start; display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid #004260; background: #FFFFFF; color: #004260; text-decoration: none; font-size: 16px; font-weight: 600">{{rv.cta}}</a>
+</div>
+<div style="display: flex; flex-direction: column">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{rv.items}}" as="r" hint-placeholder-count="3">
+<li style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-top: {{r.line}}">
+<span style="display: flex; justify-content: space-between; gap: 12px"><span style="display: inline-flex; gap: 2px" aria-label="5 van 5 sterren"><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#E8A33D" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"></path></svg></span><span style="font-size: 14px; color: #5C7F8F">{{r.date}}</span></span>
+<p style="margin: 0; font-size: 17px; font-weight: 600">{{r.title}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #336880">{{r.text}}</p>
+<p style="margin: 0; font-size: 14px; color: #5C7F8F"><strong style="font-weight: 600; color: #004260">{{r.name}}</strong>, {{r.meta}}</p>
+</li>
+</sc-for>
+</ul>
+<a class="c-btn c-btn-o" href="#" style="align-self: flex-start; display: inline-flex; align-items: center; height: 44px; margin-top: 8px; padding: 0 20px; border-radius: 999px; border: 1px solid #004260; background: #FFFFFF; color: #004260; text-decoration: none; font-size: 15px; font-weight: 600">{{rv.more}}</a>
+</div>
+</div>
+</section>
+
+<sc-if value="{{pr.isBox}}" hint-placeholder-val="{{true}}">
+<section aria-labelledby="vouw-title" style="background: #004260; padding: {{v.sec}} 0">
+<div style="max-width: 1292px; margin: 0 auto; padding: 0 {{v.pad}}; display: flex; flex-direction: column; gap: {{v.gapL}}">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 id="vouw-title" style="margin: 0; font-size: {{v.h2}}; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; color: #FFFFFF; text-wrap: balance">Bodem in 10 seconden vast. Zonder tape.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D5E3EA">Uitvouwen, bodem indrukken en je kunt inpakken. De bovenkant vouw je dicht, ook zonder tape.</p>
+</div>
+<ol style="margin: {{v.stepBleed}}; padding: {{v.stepPad}}; list-style: none; display: {{v.stepDisplay}}; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding-left: {{v.stepSP}}">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li style="flex: none; width: {{v.stepW}}; scroll-snap-align: start; display: flex; flex-direction: column; gap: 14px; padding: 12px 12px 20px; border-radius: 20px; background: #FFFFFF">
+<div style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #F4F7F8"><img src="{{s.img}}" alt="{{s.ph}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%"></div>
+<div style="display: flex; gap: 12px; padding: 0 6px"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #004260; color: #FFFFFF; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{s.n}}</span><div style="min-width: 0"><p style="margin: 4px 0 0; font-size: 18px; font-weight: 600">{{s.title}}</p><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #336880">{{s.text}}</p></div></div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+</sc-if>
+
+
+
+
+
+<section aria-labelledby="faq-title" style="padding: {{v.sec}} 0">
+<div style="max-width: 1292px; margin: 0 auto; padding: 0 {{v.pad}}; display: grid; grid-template-columns: {{v.revCols}}; gap: {{v.colGap}}; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="faq-title" style="margin: 0; font-size: {{v.h2}}; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600">Vragen over dit product</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #336880">Staat je vraag er niet bij? <a class="pr-link" href="Service-contact.dc.html" style="font-weight: 600">Stuur ons een bericht</a>.</p>
+</div>
+<div style="border-top: 1px solid #E3EAEC">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="3">
+<div style="border-bottom: 1px solid #E3EAEC">
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.exp}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border: none; background: none; color: #004260; font-family: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer">{{f.q}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none; transform: rotate({{f.rot}}); transition: transform .2s ease"><path d="M12 5v14M5 12h14"></path></svg></button>
+<div class="pr-faq" style="grid-template-rows: {{f.rows}}"><div style="overflow: hidden; min-height: 0"><p style="margin: 0; padding: 0 0 20px; max-width: 640px; font-size: 16px; line-height: 1.6; color: #336880">{{f.a}}</p></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section aria-labelledby="pr-rel-t" style="background: #F4F7F8; padding: {{v.sec}} 0">
+<div style="max-width: 1292px; margin: 0 auto; padding: 0 {{v.pad}}; display: flex; flex-direction: column; gap: {{v.relHeadGap}}">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 10px"><h2 id="pr-rel-t" style="margin: 0; font-size: {{v.h2}}; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; color: #004260">Meer voor je verhuizing</h2><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #336880">Papier, folie, tape en hoezen. Alles in dezelfde bestelling.</p></div>
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><div style="flex: none; display: flex; gap: 8px"><button type="button" class="c-btn c-btn-o" onClick="{{rel.prev}}" aria-label="Vorige producten" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #004260; background: #FFFFFF; color: #004260; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="c-btn c-btn-o" onClick="{{rel.next}}" aria-label="Volgende producten" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #004260; background: #FFFFFF; color: #004260; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div></sc-if>
+</div>
+<div id="pr-rel" role="list" style="display: {{v.relDisplay}}; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: {{v.relGap}}; overflow-x: {{v.relOv}}; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; cursor: {{v.relCursor}}">
+<sc-for list="{{rel.items}}" as="r" hint-placeholder-count="4">
+<article role="listitem" class="c-card" style="flex: none; width: {{v.relW}}; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; border-radius: {{v.relR}}; background: #FFFFFF; overflow: hidden">
+<a href="{{r.href}}" aria-label="{{r.name}} bekijken" draggable="false" style="position: relative; display: block; aspect-ratio: 1; background: #FFFFFF"><img src="{{r.img}}" alt="{{r.name}}" loading="lazy" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 7%; box-sizing: border-box; object-fit: contain; mix-blend-mode: multiply"></a>
+<div style="flex: 1; display: flex; flex-direction: column; gap: {{v.relGapIn}}; padding: {{v.relPad}}">
+<div><h3 style="margin: 0; font-size: {{v.relName}}; line-height: 1.25; font-weight: 600; color: #004260"><a href="{{r.href}}" draggable="false" style="color: inherit; text-decoration: none">{{r.name}}</a></h3><p style="margin: 4px 0 0; font-size: {{v.relSpec}}; line-height: 1.4; color: #336880">{{r.spec}}</p></div>
+<p style="margin: auto 0 0; padding-top: 4px; font-size: {{v.relPrice}}; font-weight: 700; letter-spacing: -0.01em; color: #004260">{{r.price}} <span style="font-size: 13px; font-weight: 400; color: #336880">{{r.unit}}</span></p>
+<div style="display: flex; gap: 8px"><div style="flex: {{v.relStepFlex}}; display: flex; align-items: center; justify-content: space-between; height: 44px; border-radius: 999px; background: #EEF4F8">
+<button type="button" onClick="{{r.dec}}" aria-label="{{r.decLabel}}" style="width: {{v.relStW}}; height: 100%; border: none; background: none; color: #004260; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<output aria-live="polite" style="min-width: 22px; text-align: center; font-size: 16px; font-weight: 600; color: #004260; font-variant-numeric: tabular-nums">{{r.qty}}</output>
+<button type="button" onClick="{{r.inc}}" aria-label="{{r.incLabel}}" style="width: {{v.relStW}}; height: 100%; border: none; background: none; color: #004260; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div><button class="c-btn c-btn-o" type="button" onClick="{{r.add}}" aria-label="{{r.addLabel}}" style="flex: {{v.relAddFlex}}; width: {{v.relAddW}}; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 {{v.relAddPad}}; border: 1px solid #004260; border-radius: 999px; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2M12 11v6M9 14h6"></path></svg><span style="display: {{v.relAddTxt}}">Toevoegen</span></button></div>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}"><a class="c-btn c-btn-o" href="{{rel.all}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border: 1px solid #004260; border-radius: 999px; color: #004260; text-decoration: none; font-size: 16px; font-weight: 600">Alle verhuismaterialen<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
+</div>
+</section>
+
+</main>
+
+<sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
+<div class="pr-sticky" aria-hidden="{{bar.hidden}}" style="position: sticky; bottom: 0; z-index: 30; transform: translateY({{bar.y}}); display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #FFFFFF; box-shadow: 0 -8px 24px rgba(0, 38, 56, 0.08)">
+<img src="{{gal.first}}" alt="" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid #E3EAEC; object-fit: contain; padding: 4px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pr.title}}</span><span style="font-size: 14px; color: #336880; font-variant-numeric: tabular-nums">{{price.total}}</span></span>
+<button type="button" class="c-btn c-btn-f" onClick="{{add}}" tabIndex="{{bar.tab}}" style="flex: none; height: 44px; padding: 0 18px; border: none; border-radius: 999px; background: #C21F35; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">In winkelwagen</button>
+</div>
+</sc-if>
+
+<dc-import name="Footer" mobile="{{narrow}}" hint-size="100%,640px"></dc-import>
+<sc-if value="{{gal.lb}}" hint-placeholder-val="{{false}}">
+<div id="pr-lb" role="dialog" aria-modal="true" aria-label="Afbeeldingen {{pr.title}}" tabIndex="-1" onKeyDown="{{gal.onKey}}" style="position: fixed; inset: 0; z-index: 150; background: #FFFFFF; display: flex; flex-direction: column; animation: prFade 0.18s ease-out both; outline: none">
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #004260">{{gal.count}}</p>
+<button type="button" onClick="{{gal.close}}" aria-label="Sluiten" style="width: 48px; height: 48px; border-radius: 50%; border: none; background: #F4F7F8; color: #004260; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: {{v.lbPad}}">
+<img src="{{gal.cur.src}}" alt="{{gal.cur.alt}}" style="max-width: 100%; max-height: 100%; object-fit: contain; animation: {{gal.anim}} 0.2s ease both">
+<button type="button" class="pr-lb-arrow" onClick="{{gal.prev}}" aria-label="Vorige afbeelding" style="position: absolute; z-index: 2; left: 14px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: none; background: #FFFFFF; color: #004260; box-shadow: 0 2px 10px rgba(0, 38, 56, 0.12); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" class="pr-lb-arrow" onClick="{{gal.next}}" aria-label="Volgende afbeelding" style="position: absolute; z-index: 2; right: 14px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: none; background: #FFFFFF; color: #004260; box-shadow: 0 2px 10px rgba(0, 38, 56, 0.12); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<div role="group" aria-label="Kies een afbeelding" style="flex: none; display: flex; justify-content: {{v.lbThumbJust}}; gap: 8px; padding: 0 20px 20px; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{gal.items}}" as="g" hint-placeholder-count="4"><button type="button" onClick="{{g.pick}}" aria-pressed="{{g.sel}}" aria-label="{{g.label}}" style="position: relative; width: {{v.lbThumb}}; height: {{v.lbThumb}}; flex: none; padding: 0; border-radius: 12px; border: 1px solid {{g.bd}}; box-shadow: inset 0 0 0 {{g.ring}} #004260; background: #F4F7F8; overflow: hidden; cursor: pointer"><img src="{{g.src}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{g.fit}}; padding: {{g.tpad}}; mix-blend-mode: {{g.blend}}"></button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{cartOpen}}" hint-placeholder-val="{{false}}">
+<dc-import name="Winkelwagen" closing="{{cartClosing}}" fresh="{{cartFresh}}" overlay="{{true}}" mobile="{{narrow}}" items="{{cartItems}}" variant="standaard" on-close="{{closeCart}}" hint-size="100%,100%"></dc-import>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"forceMobile":{"editor":"boolean","default":false},"product":{"editor":"enum","options":["verhuisdoos","matrashoes"],"default":"verhuisdoos"},"staffel":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":4770}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._onResize = () => {
+      var n = window.innerWidth < 820;
+      if (!this.state || this.state.narrow !== n) this.setState({ narrow: n });
+    };
+    window.addEventListener('resize', this._onResize);
+    this._onResize();
+    // Mobiel: vaste koopbalk zolang de echte knop niet in beeld is, ook als hij nog onder de vouw staat
+    this._onScroll = () => {
+      var b = document.getElementById('pr-atc');
+      if (!b) return;
+      var r = b.getBoundingClientRect();
+      var off = r.bottom < 0 || r.top > window.innerHeight;
+      if (!this.state || this.state.barOn !== off) this.setState({ barOn: off });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+    // Carrousel "Vaak erbij besteld": slepen met de muis, touch en trackpad scrollen al vanzelf
+    this._onDragStart = (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      var el = e.target.closest && e.target.closest('#pr-xs, #pr-rel');
+      if (!el || e.target.closest('button')) return;
+      e.preventDefault();
+      var x0 = e.clientX, s0 = el.scrollLeft, moved = false;
+      el.style.scrollSnapType = 'none'; el.style.scrollBehavior = 'auto'; el.style.cursor = 'grabbing';
+      var move = (ev) => { var dx = ev.clientX - x0; if (Math.abs(dx) > 4) moved = true; el.scrollLeft = s0 - dx; };
+      var up = () => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        el.style.cursor = ''; el.style.scrollBehavior = ''; el.style.scrollSnapType = '';
+        var step = el.firstElementChild ? el.firstElementChild.offsetWidth + 12 : 0;
+        if (step) el.scrollTo({ left: Math.round(el.scrollLeft / step) * step, behavior: 'smooth' });
+        if (moved) { var block = (c) => { c.preventDefault(); c.stopPropagation(); }; el.addEventListener('click', block, true); setTimeout(() => el.removeEventListener('click', block, true), 0); }
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+    };
+    document.addEventListener('pointerdown', this._onDragStart);
+  }
+  _relScroll(dir) {
+    var el = document.getElementById('pr-rel');
+    if (!el || !el.firstElementChild) return;
+    el.scrollBy({ left: dir * (el.firstElementChild.offsetWidth + 24) * 2, behavior: 'smooth' });
+  }
+  _xsScroll(dir) {
+    var el = document.getElementById('pr-xs');
+    if (!el || !el.firstElementChild) return;
+    el.scrollBy({ left: dir * (el.firstElementChild.offsetWidth + 12), behavior: 'smooth' });
+  }
+  componentDidUpdate(prevProps, prevState) {
+    // Lightbox krijgt focus, zodat pijltjestoetsen en Escape meteen werken
+    var was = !!(prevState && prevState.lb), now = !!(this.state && this.state.lb);
+    if (now && !was) { try { var el = document.getElementById('pr-lb'); if (el) el.focus(); } catch (e) {} }
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('scroll', this._onScroll);
+    document.removeEventListener('pointerdown', this._onDragStart);
+    clearTimeout(this._t1); clearTimeout(this._t2);
+  }
+  renderVals() {
+    // Losse productpagina. Alles wat hier per product verschilt, komt in Shopify uit de categorievelden
+    // (namespace carryo): korte omschrijving, dozen per bundel, maten, materiaal, past om en andere maat.
+    var st = this.state || {};
+    var narrow = !!this.props.forceMobile || !!st.narrow;
+    var TRUCK = 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z';
+    var TAG = 'M3 12V4h8l10 10-8 8L3 12zM7.5 7.5h.01';
+    var eur = (n) => '\u20ac ' + n.toFixed(2).replace('.', ',');
+    var IMG = {
+      box: 'assets/media/5a269e22093eb2269169baeb2a4ccf11.webp', book: 'assets/media/ee506e666b8a5a2bb300158ddd8b0fc2.webp',
+      sfeer: 'assets/media/59f3a00868366b3ba3d4bf1371d45707.webp', trap: 'assets/media/e55c8184287028ee30d319f7cabbb623.jpg',
+      fold1: 'assets/media/8ba554758fbe4e704ae84fe6c0264e53.jpg', fold2: 'assets/media/f63362d41947102221ac800fdd1b4912.jpg',
+      pap: 'assets/media/6ebb5a3d39aca10845ce5771cd100aa7.webp', m2: 'assets/media/c02041e13c487d6b6b903ce70482c262.webp', m1: 'assets/media/6585b63e6d3fe9d8dcb5d6d43464d433.webp',
+      bank: 'assets/media/eca069f4193e029ca83739e0eb042a5c.webp', fauteuil: 'assets/media/f2e2c007d0fbf49523c6fc826727eb70.webp', stretch: 'assets/media/bcbaf588e8860ebe51910d7ccaec0c1a.webp'
+    };
+    // Matrashoes 1- en 2-persoons zijn twee producten in Shopify, gekoppeld via "Andere maat".
+    // De maatknop wisselt van product zonder de pagina te herladen, zoals de pakketkeuze op de pakketpagina.
+    var size = st.size || '2';
+    var PR = {
+      verhuisdoos: {
+        id: 'move', title: 'Verhuisdozen, bundel van 10', col: 'Verhuisdozen', colHref: '#', back: 'Alle verhuisdozen', isBox: true, bundle: 10, price: 29.50,
+        lead: 'Stevige doos voor kleding, keukenspullen en alles wat groot is. De bodem klikt vast zonder tape.',
+        overTitle: 'Over de verhuisdoos',
+        desc: '[Productomschrijving van Carryo of Adwise. Twee tot drie zinnen over de doos, de stevigheid en hoe vaak je hem kunt gebruiken.]',
+        use: 'Voor kleding, beddengoed, keukenspullen en alles wat groot maar niet te zwaar is. Boeken en zware spullen gaan in de boekendoos.',
+        specs: [['Binnenmaat', '479 \u00d7 318 \u00d7 350 mm', 'Ruim genoeg voor een stapel borden of een paar truien.'], ['Buitenmaat', '493 \u00d7 332 \u00d7 364 mm', ''], ['Inhoud', '53 liter', 'Ongeveer een volle boodschappentas of twee.'], ['Draagvermogen', '10 tot 15 kg', 'Ook een volle doos keukenspullen houdt het.'], ['Kartonsoort', 'Dubbelgolfkarton (B/C-golf)', 'Twee lagen golfkarton: stapelt zonder in te zakken.'], ['Autolockbodem', 'Ja, sluit zonder tape', 'Bodem indrukken en hij zit vast.']],
+        gal: [{ src: IMG.box, alt: 'Verhuisdoos van Carryo', fit: 'contain', pad: '10%' }, { src: IMG.fold1, alt: 'Doos uitvouwen', fit: 'cover' }, { src: IMG.fold2, alt: 'Bodem indrukken', fit: 'cover' }, { src: IMG.trap, alt: 'Verhuisdozen op de trap', fit: 'cover' }],
+        // E\u00e9n logische, goedkope aanvulling als vinkje boven de koopknop, de rest als carrousel
+        chips: [['vol', '53 liter'], ['kg', '10 tot 15 kg'], ['notape', 'Bodem zonder tape'], ['size', '48 \u00d7 32 \u00d7 35 cm']],
+        addonIntro: 'Handig voor erbij',
+        addon: ['label', 'Verhuisetiketten, 60 stuks', 6.95, 'Schrijf de kamer erop, dan weet iedereen waar het heen moet.', 'assets/media/18bbc32d7c67f2a0e771c6052849c8e0.jpg'],
+        xs: [['book', 'Boekendoos', 'Bundel van 10', 27.50, IMG.book], ['pap', 'Inpakpapier', 'Pak van 1 kg', 7.95, IMG.pap], ['tape', 'Verhuistape', 'Per rol', 3.95, 'assets/media/e91aec2a1aa35ba7f075fa390293e535.webp'], ['nop', 'Noppenfolie', 'Rol van 10 m', 8.95, 'assets/media/1e85d232cda71afe577b815f4708bd89.webp']],
+        kitTitle: 'Liever alles in \u00e9\u00e9n keer?', kitText: 'Een verhuispakket heeft verhuisdozen, boekendozen, inpakpapier, etiketten en een stift. Samengesteld door verhuizers.',
+        rv: { store: false, score: '4,8', count: '86 reviews' },
+        faq: [['Heb ik tape nodig?', 'Nee: de bodem klikt vast en de bovenkant vouw je dicht. Verhuistape gebruik je alleen voor hoezen en noppenfolie.'], ['Hoeveel dozen heb ik nodig?', 'Dat hangt af van je huis. De keuzehulp rekent het uit op basis van je kamers, het aantal personen en hoe vol je huis is.'], ['Kan ik ongebruikte dozen terugsturen?', '[Retourvoorwaarden volgen van Carryo.]']]
+      },
+      matrashoes: {
+        id: size === '2' ? 'm2' : 'm1', title: 'Matrashoes ' + (size === '2' ? '2-persoons' : '1-persoons'), col: 'Hoezen', colHref: 'Collectie-mobiel.dc.html', back: 'Verhuismaterialen', isBox: false, bundle: 1,
+        price: size === '2' ? 6.95 : 4.95, hasSizes: true,
+        fits: size === '2' ? 'Past om matrassen tot [160 \u00d7 200 \u00d7 30 cm].' : 'Past om matrassen tot [90 \u00d7 200 \u00d7 30 cm].',
+        lead: 'Houdt je matras schoon en droog tijdens de verhuizing en in de opslag.',
+        overTitle: 'Over de matrashoes',
+        desc: '[Productomschrijving van Carryo of Adwise. Twee zinnen over het materiaal en de sluiting.]',
+        use: 'Schuif de hoes om je matras v\u00f3\u00f3r de verhuizing en laat hem erom zitten tot je matras weer op het bed ligt. Ook handig voor opslag.',
+        specs: [['Verkoopeenheid', 'Per stuk', ''], ['Maat', '[Maat volgt]', ''], ['Materiaal', '[Materiaal volgt]', '[Wat het materiaal doet, bijvoorbeeld: scheurt niet en houdt vocht tegen.]'], ['Past om', size === '2' ? '[Matrassen tot 160 \u00d7 200 \u00d7 30 cm]' : '[Matrassen tot 90 \u00d7 200 \u00d7 30 cm]', '']],
+        gal: [{ src: size === '2' ? IMG.m2 : IMG.m1, alt: 'Matrashoes ' + size + '-persoons', fit: 'contain', pad: '12%' }, { src: IMG.sfeer, alt: '[Sfeerfoto: matras in hoes bij de verhuizing]', fit: 'cover', tag: '[Foto in gebruik volgt]' }],
+        // Geen vinkje: er is geen vanzelfsprekende aanvulling. Is tape nodig om de hoes te sluiten, dan komt die hier.
+        addon: null,
+        chips: [['shield', 'Beschermt tegen vuil en vocht'], ['reuse', 'Herbruikbaar']],
+        xs: [['bank', 'Bankhoes', 'Per stuk', 9.95, IMG.bank], ['fauteuil', 'Fauteuilhoes', 'Per stuk', 5.95, IMG.fauteuil], ['stretch', 'Stretchfolie', 'Per rol', 12.95, IMG.stretch], ['nop', 'Noppenfolie', 'Rol van 10 m', 8.95, 'assets/media/1e85d232cda71afe577b815f4708bd89.webp']],
+        kitTitle: 'Dozen nodig voor je verhuizing?', kitText: 'Een verhuispakket heeft verhuisdozen, boekendozen, inpakpapier, etiketten en een stift. Samengesteld door verhuizers.',
+        rv: { store: true, score: '4,8', count: '1.240 winkelreviews' },
+        faq: [['Past de hoes om mijn matras?', 'De 2-persoonshoes past om matrassen tot [160 \u00d7 200 \u00d7 30 cm], de 1-persoonshoes tot [90 \u00d7 200 \u00d7 30 cm]. [Maten volgen van Carryo.]'], ['Kan ik de hoes opnieuw gebruiken?', '[Volgt van Carryo.]'], ['Heb ik er tape bij nodig?', 'Een stuk tape houdt de opening dicht. Verhuistape kun je bijbestellen.']]
+      }
+    };
+    var key = this.props.product || 'verhuisdoos';
+    var p = PR[key] || PR.verhuisdoos;
+    // Aantal: dozen per bundel van 10, in stappen van 10. In Shopify blijft het aantal het aantal bundels.
+    var q = st.qty || (p.isBox ? 3 : 1);
+    var units = q * p.bundle;
+    var aOn = !!p.addon && !!st.addon;
+    var total = q * p.price + (aOn ? p.addon[2] : 0);
+    var CHIP = {
+      vol: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9',
+      kg: 'M9 7a3 3 0 1 1 6 0M6.5 9h11l1.5 11h-14z',
+      ok: 'M5 12.5l4.5 4.5L19 7.5',
+      shield: 'M12 3l7 3v5c0 4.4-2.9 7.9-7 10-4.1-2.1-7-5.6-7-10V6l7-3z',
+      // Eigen icon: een rol tape met een streep erdoor
+      notape: 'M11 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM11 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 12h3.5M3 3l18 18',
+      size: 'M4 8h16v8H4zM8 8v3M12 8v4M16 8v3',
+      // Eigen icon: twee pijlen in een rondje, voor opnieuw gebruiken
+      reuse: 'M19.5 10.5a7.5 7.5 0 0 0-13.6-3.4M4.5 13.5a7.5 7.5 0 0 0 13.6 3.4M5.2 3.6v3.9h3.9M18.8 20.4v-3.9h-3.9'
+    };
+    var TIERS = [[100, 3], [150, 5], [200, 8]];
+    var cur = TIERS.filter((t) => total >= t[0]).pop(), nxt = TIERS.filter((t) => total < t[0])[0];
+    var rem = nxt ? nxt[0] - total : 0, stp = nxt ? nxt[0] - (cur ? cur[0] : 0) : 0;
+    var gi = Math.min(st.img || 0, p.gal.length - 1);
+    var pos = st.gpos || 0;
+    var cart = st.cart || [];
+    var atcState = st.atc || 'idle';
+    var putIn = (items) => {
+      var c = cart.map((x) => Object.assign({}, x));
+      items.forEach((it) => { var e = c.filter((x) => x.id === it.id)[0]; if (e) e.qty += it.qty; else c.push({ id: it.id, qty: it.qty }); });
+      this.setState({ cart: c, cartOpen: true, cartClosing: false, fresh: items.map((it) => it.id) });
+    };
+    var buy = () => {
+      if (atcState === 'busy') return;
+      var items = [{ id: p.id, qty: q }].concat(aOn ? [{ id: p.addon[0], qty: 1 }] : []);
+      this.setState({ atc: 'busy' });
+      this._t1 = setTimeout(() => {
+        var c = cart.map((x) => Object.assign({}, x));
+        items.forEach((it) => { var e = c.filter((x) => x.id === it.id)[0]; if (e) e.qty += it.qty; else c.push({ id: it.id, qty: it.qty }); });
+        this.setState({ cart: c, cartOpen: true, cartClosing: false, fresh: items.map((it) => it.id), atc: 'done' });
+        this._t2 = setTimeout(() => this.setState({ atc: 'idle' }), 1500);
+      }, 350);
+    };
+    var fo = st.faq === undefined ? 0 : st.faq;
+    var showBar = narrow && !!st.barOn && !st.cartOpen;
+    // Meer voor je verhuizing: losse materialen, het huidige product eruit. Mobiel een grid van 4, desktop een carrousel.
+    var REL = [
+      ['pap', 'Inpakpapier', '100% gerecycled, vellen van 60 × 80 cm', 7.95, 'per pak van 1 kg', 'assets/media/6ebb5a3d39aca10845ce5771cd100aa7.webp'],
+      ['nop', 'Noppenfolie', 'Rol van 40 cm breed en 10 m lang', 8.95, 'per rol', 'assets/media/1e85d232cda71afe577b815f4708bd89.webp'],
+      ['m2', 'Matrashoes 2-persoons', 'Past om een matras tot [180 × 200 × 25 cm]', 6.95, 'per stuk', 'assets/media/c02041e13c487d6b6b903ce70482c262.webp'],
+      ['tape', 'Verhuistape', '50 mm × 66 m, low-noise', 3.95, 'per rol', 'assets/media/e91aec2a1aa35ba7f075fa390293e535.webp'],
+      ['bank', 'Bankhoes', 'Past over een bank tot [maat volgt]', 9.95, 'per stuk', 'assets/media/eca069f4193e029ca83739e0eb042a5c.webp'],
+      ['fauteuil', 'Fauteuilhoes', 'Voor een fauteuil of stoel', 5.95, 'per stuk', 'assets/media/f2e2c007d0fbf49523c6fc826727eb70.webp'],
+      ['stretch', 'Stretchfolie', 'Rol van 50 cm breed en 300 m lang', 12.95, 'per rol', 'assets/media/bcbaf588e8860ebe51910d7ccaec0c1a.webp'],
+      ['disp', 'Tapedispenser', 'Voor tape van 50 mm', 9.95, 'per stuk', 'assets/media/e91aec2a1aa35ba7f075fa390293e535.webp']
+    ];
+    var relQ = st.relQ || {};
+    var relList = REL.filter((x) => x[0] !== p.id).slice(0, narrow ? 4 : 8);
+    var rel = {
+      all: 'Collectie' + (narrow ? '-mobiel' : '') + '.dc.html',
+      prev: () => this._relScroll(-1), next: () => this._relScroll(1),
+      items: relList.map((x) => {
+        var n = relQ[x[0]] || 1;
+        var setN = (m) => { var o = Object.assign({}, relQ); o[x[0]] = Math.max(1, Math.min(99, m)); this.setState({ relQ: o }); };
+        return { name: x[1], spec: x[2], price: eur(x[3]), unit: x[4], img: x[5], qty: n,
+          href: x[0] === 'm2' ? 'Product-matrashoes' + (narrow ? '-mobiel' : '') + '.dc.html' : '#',
+          dec: () => setN(n - 1), inc: () => setN(n + 1), decLabel: x[1] + ' minder', incLabel: x[1] + ' meer',
+          addLabel: n + '× ' + x[1] + ' toevoegen', add: () => putIn([{ id: x[0], qty: n }]) };
+      })
+    };
+    return {
+      rel: rel,
+      narrow: narrow, wide: !narrow,
+      pr: { title: p.title, col: p.col, colHref: p.colHref, back: p.back, lead: p.lead, isBox: !!p.isBox, hasSizes: !!p.hasSizes, fits: p.fits || '',
+        overTitle: p.overTitle, desc: p.desc, use: p.use },
+      links: { kh: 'KeuzehulpV2' + (narrow ? '-mobiel' : '') + '.dc.html' },
+      price: {
+        unit: eur(p.price),
+        sub: p.isBox ? 'incl. btw, ' + eur(p.price / p.bundle) + ' per doos' : 'incl. btw',
+        total: eur(total)
+      },
+      sizes: [['1', '1-persoons', '[tot 90 \u00d7 200 cm]'], ['2', '2-persoons', '[tot 160 \u00d7 200 cm]']].map((z) => {
+        var on = z[0] === size;
+        // Zelfde keuzekaart als de pakketkeuze op de pakketpagina. De twee maten zijn twee producten in Shopify:
+        // de kaart linkt naar de andere productpagina (productkoppeling via een metafield).
+        return { t: z[1], fit: z[2], price: eur(z[0] === '2' ? 6.95 : 4.95), sel: on ? 'true' : 'false', pad: narrow ? '14px 14px' : '16px 18px',
+          bg: on ? '#EEF4F8' : '#FFFFFF', bd: on ? '#004260' : '#C9D6DB', ring: on ? '1px' : '0px',
+          ringBd: on ? '#004260' : '#9DB6BE', ringBg: on ? '#004260' : '#FFFFFF', dash: on ? '0' : '21', dashT: on ? '.15s cubic-bezier(.2, .8, .2, 1) .06s' : '.08s ease-in',
+          pick: () => this.setState({ size: z[0], img: 0 }) };
+      }),
+      qty: {
+        label: p.isBox ? 'Aantal dozen' : 'Aantal',
+        show: p.isBox ? units + ' dozen' : String(q),
+        hasNote: p.isBox, note: q + (q === 1 ? ' bundel' : ' bundels') + ' van ' + p.bundle,
+        atMin: q <= 1, decOp: q <= 1 ? '0.35' : '1',
+        decLabel: p.isBox ? p.bundle + ' dozen minder' : '1 minder', incLabel: p.isBox ? p.bundle + ' dozen meer' : '1 meer',
+        dec: () => this.setState({ qty: Math.max(1, q - 1) }), inc: () => this.setState({ qty: Math.min(99, q + 1) })
+      },
+      addon: p.addon ? { has: true, intro: p.addonIntro || 'Handig voor erbij', name: p.addon[1], price: eur(p.addon[2]), why: p.addon[3], img: p.addon[4], sel: aOn ? 'true' : 'false',
+        bd: aOn ? '#004260' : '#E3EAEC', ringBd: aOn ? '#004260' : '#9DB6BE', ringBg: aOn ? '#004260' : '#FFFFFF', dash: aOn ? '0' : '21',
+        toggle: () => this.setState({ addon: !aOn }) } : { has: false },
+      // Alleen de staffel, en alleen als de volgende trede dichtbij is
+      // Staffel alleen als hij gehaald is, of als je er echt net onder zit. Anders hoort hij in de winkelwagen.
+      // De staffelkorting staat uit bij livegang (prop staffel).
+      stf: this.props.staffel !== true ? { show: false, c: '', icon: '', text: '' } : cur
+        ? { show: true, c: '#1F6F66', icon: 'M5 12.5l4.5 4.5L19 7.5', text: 'Met deze bestelling krijg je ' + cur[1] + '% staffelkorting.' }
+        : { show: !!nxt && rem <= 5, c: '#336880', icon: 'M3 12V4h8l10 10-8 8L3 12zM7.5 7.5h.01', text: nxt ? 'Nog ' + eur(rem) + ' voor ' + nxt[1] + '% staffelkorting op je hele bestelling.' : '' },
+      chips: (p.chips || []).map((c) => ({ d: CHIP[c[0]], t: c[1] })),
+      khLink: narrow && !!p.isBox,
+      xs: {
+        items: p.xs.map((x) => ({ name: x[1], unit: x[2], price: eur(x[3]), img: x[4], addLabel: x[1] + ' toevoegen voor ' + eur(x[3]),
+          add: () => putIn([{ id: x[0], qty: 1 }]) })),
+        prev: () => this._xsScroll(-1), next: () => this._xsScroll(1),
+        // Zachte fade aan de rand, zodat een kaart niet hard wordt afgekapt. Links pas na scrollen, rechts weg aan het eind.
+        fadeL: st.xsStart === false ? '1' : '0', fadeR: st.xsEnd ? '0' : '1',
+        onScroll: (e) => {
+          var el = e && e.currentTarget; if (!el) return;
+          var atStart = el.scrollLeft < 4, atEnd = el.scrollLeft + el.clientWidth > el.scrollWidth - 4;
+          if (st.xsStart !== atStart || !!st.xsEnd !== atEnd) this.setState({ xsStart: atStart, xsEnd: atEnd });
+        }
+      },
+      addLabel: !narrow && total > p.price + 0.001 ? 'In winkelwagen - ' + eur(total) : 'In winkelwagen',
+      atc: { idle: atcState === 'idle', busy: atcState === 'busy', done: atcState === 'done' },
+      add: buy,
+      gal: {
+        items: p.gal.map((g, i) => ({ src: g.src, alt: g.alt, fit: g.fit, pad: g.pad || '0', tpad: g.fit === 'contain' ? '8px' : '0', ph: !!g.tag, tag: g.tag || '', blend: g.fit === 'contain' ? 'multiply' : 'normal',
+          open: () => this.setState({ img: i, lb: true }),
+          sel: i === gi ? 'true' : 'false', bd: i === gi ? '#004260' : '#E3EAEC', ring: i === gi ? '1px' : '0px',
+          label: (i + 1) + ' van ' + p.gal.length + ': ' + g.alt, pick: () => this.setState({ img: i }) })),
+        prev: () => this.setState({ img: (gi - 1 + p.gal.length) % p.gal.length }), next: () => this.setState({ img: (gi + 1) % p.gal.length }),
+        cur: { src: p.gal[gi].src, alt: p.gal[gi].alt, fit: p.gal[gi].fit, pad: p.gal[gi].pad || '0', ph: !!p.gal[gi].tag, tag: p.gal[gi].tag || '', blend: p.gal[gi].fit === 'contain' ? 'multiply' : 'normal' },
+        // Lightbox: groot bekijken, met pijlen, toetsen en thumbnails (zelfde als op de pakketpagina)
+        lb: !!st.lb, open: () => this.setState({ lb: true }), close: () => this.setState({ lb: false }),
+        count: (gi + 1) + ' van ' + p.gal.length,
+        onKey: (e) => {
+          if (e.key === 'ArrowLeft') this.setState({ img: (gi - 1 + p.gal.length) % p.gal.length });
+          else if (e.key === 'ArrowRight') this.setState({ img: (gi + 1) % p.gal.length });
+          else if (e.key === 'Escape') this.setState({ lb: false });
+        },
+        anim: st.img === undefined ? 'none' : (gi % 2 ? 'prImg' : 'prImg'),
+        first: p.gal[0].src,
+        barW: (100 / p.gal.length).toFixed(3) + '%', barX: (pos * 100).toFixed(1) + '%',
+        onScroll: (e) => { var el = e && e.currentTarget; if (!el) return; var v = Math.round(el.scrollLeft / el.clientWidth); if (v !== pos) this.setState({ gpos: v }); }
+      },
+      specs: p.specs.map((s) => ({ k: s[0], v: s[1], fx: s[2] || '', hasFx: !!s[2] })),
+      steps: [
+        { n: 1, title: 'Uitvouwen', text: 'Vouw de doos open tot een koker.', ph: 'Doos uitvouwen', img: IMG.fold1 },
+        { n: 2, title: 'Bodem indrukken', text: 'Druk de flappen naar binnen tot ze vastklikken.', ph: 'Bodem indrukken', img: IMG.fold2 },
+        { n: 3, title: 'Inpakken', text: 'De bodem zit vast. Je kunt meteen vullen.', ph: 'Gevulde doos', img: 'assets/media/aed59809b46dd2a704de97a9fcb06b5e.jpg' }
+      ],
+      rv: {
+        store: p.rv.store,
+        title: p.rv.store ? 'Wat klanten over Carryo zeggen' : 'Reviews',
+        score: p.rv.score, basis: 'uit ' + p.rv.count,
+        lineStrong: p.rv.store ? 'Klanten geven Carryo een 4,8' : '4,8', lineRest: p.rv.store ? 'uit 1.240 winkelreviews' : 'uit 86 reviews',
+        cta: p.rv.store ? 'Schrijf de eerste review' : 'Schrijf een review',
+        more: p.rv.store ? 'Meer winkelreviews' : 'Meer reviews', proof: 'uit ' + p.rv.count,
+        bars: [[5, '84%', 72], [4, '12%', 10], [3, '3%', 3], [2, '1%', 1], [1, '0%', 0]].map((b) => ({ n: b[0], w: b[1], c: b[2], label: b[0] + ' sterren: ' + b[2] + ' reviews. Toon alleen deze' })),
+        items: [0, 1, 2].map((i) => ({
+          title: p.rv.store ? '[Titel van de winkelreview]' : '[Titel van de review]',
+          text: p.rv.store ? '[Reviewtekst over Carryo als winkel uit Judge.me. Twee tot vier regels.]' : '[Reviewtekst uit Judge.me over dit product. Twee tot vier regels, langere teksten worden ingekort.]',
+          name: '[Naam]', meta: p.rv.store ? 'winkelreview' : 'geverifieerde koper', date: ['12 november 2026', '3 november 2026', '28 oktober 2026'][i],
+          line: i === 0 ? 'none' : '1px solid #DCE5E8'
+        }))
+      },
+      faq: p.faq.map((f, i) => ({ q: f[0], a: f[1], exp: fo === i ? 'true' : 'false', rows: fo === i ? '1fr' : '0fr', rot: fo === i ? '45deg' : '0deg',
+        toggle: () => this.setState({ faq: fo === i ? -1 : i }) })),
+      bar: { y: showBar ? '0' : '110%', hidden: showBar ? 'false' : 'true', tab: showBar ? '0' : '-1' },
+      cartOpen: !!st.cartOpen, cartItems: cart, cartClosing: !!st.cartClosing, cartFresh: st.fresh || [],
+      closeCart: () => { this.setState({ cartClosing: true }); this._t1 = setTimeout(() => this.setState({ cartOpen: false, cartClosing: false }), 200); },
+      v: {
+        relDisplay: narrow ? 'grid' : 'flex', relGap: narrow ? '10px' : '24px', relOv: narrow ? 'visible' : 'auto', relCursor: narrow ? 'auto' : 'grab',
+        relW: narrow ? 'auto' : 'calc((100% - 72px) / 4)', relR: narrow ? '16px' : '20px', relPad: narrow ? '4px 12px 12px' : '8px 20px 20px', relGapIn: narrow ? '10px' : '14px',
+        relName: narrow ? '16px' : '18px', relSpec: narrow ? '14px' : '15px', relPrice: narrow ? '18px' : '20px', relHeadGap: narrow ? '24px' : '40px',
+        relStepFlex: narrow ? '1' : 'none', relStW: narrow ? '34px' : '36px', relAddFlex: narrow ? 'none' : '1', relAddW: narrow ? '44px' : 'auto', relAddPad: narrow ? '0' : '14px', relAddTxt: narrow ? 'none' : 'inline',
+        pad: narrow ? '20px' : '56px', sec: narrow ? '64px' : '104px', gapL: narrow ? '28px' : '40px',
+        topPad: narrow ? '0 20px 48px' : '24px 56px 88px', topCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) 480px', topGap: narrow ? '24px' : '88px',
+        galPos: narrow ? 'static' : 'sticky', galBleed: narrow ? '0 -20px' : '0',
+        h1: narrow ? '30px' : '40px', h2: narrow ? '30px' : '40px', lead: narrow ? '16px' : '18px', price: narrow ? '24px' : '28px',
+        cols2: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) minmax(0, 1fr)', colGap: narrow ? '32px' : '88px',
+        specCols: narrow ? 'minmax(0, 1fr)' : '200px minmax(0, 1fr)', dtBorder: narrow ? 'none' : '1px solid #E3EAEC', ddPad: narrow ? '0 0 14px' : '14px 0',
+        stepBleed: narrow ? '0 -20px' : '0', stepPad: narrow ? '0 20px' : '0', stepDisplay: narrow ? 'flex' : 'grid', stepW: narrow ? '78%' : 'auto', stepSP: narrow ? '20px' : '0',
+        revCols: narrow ? 'minmax(0, 1fr)' : '360px minmax(0, 1fr)',
+        proofPad: narrow ? '16px 20px' : '18px 56px', proofJust: narrow ? 'flex-start' : 'center',
+        specRow: narrow ? '14px' : '16px', specGap: narrow ? '10px' : '14px', specF: narrow ? '15px' : '16px',
+        qtyW: p.isBox ? '84px' : '36px',
+        fadeW: narrow ? '32px' : '56px',
+        lbPad: narrow ? '0 12px 16px' : '0 96px 24px', lbThumbJust: narrow ? 'flex-start' : 'center', lbThumb: narrow ? '56px' : '72px',
+        xsW: narrow ? '44%' : '42%', xsM: narrow ? '0 -20px' : '0', xsP: narrow ? '0 20px 4px' : '0 0 4px', xsSP: narrow ? '20px' : '0'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -101,7 +101,7 @@
 <script>
 {
   // Paginastructuur: groep > pagina > varianten, met per variant een desktop- en/of mobiel-bestand
-  const NAV = [{"groep": "Winkel", "paginas": [{"id": "home", "titel": "Homepagina", "varianten": [{"label": "", "desktop": "home-desktop.html", "mobiel": "home-mobiel.html"}]}, {"id": "keuzehulp", "titel": "Keuzehulp", "varianten": [{"label": "Stap 1, je huis", "desktop": "keuzehulp-stap-1-desktop.html", "mobiel": "keuzehulp-stap-1-mobiel.html"}, {"label": "Stap 2, advies", "desktop": "keuzehulp-stap-2-desktop.html", "mobiel": "keuzehulp-stap-2-mobiel.html"}, {"label": "Stap 3, bescherming", "desktop": "keuzehulp-stap-3-desktop.html", "mobiel": "keuzehulp-stap-3-mobiel.html"}, {"label": "Stap 4, je pakket", "desktop": "keuzehulp-stap-4-desktop.html", "mobiel": "keuzehulp-stap-4-mobiel.html"}]}, {"id": "pakket", "titel": "Pakketpagina", "varianten": [{"label": "", "desktop": "pakket-desktop.html", "mobiel": "pakket-mobiel.html"}]}, {"id": "collectie", "titel": "Collectie", "varianten": [{"label": "Verhuismaterialen", "desktop": "collectie-verhuismaterialen-desktop.html", "mobiel": "collectie-verhuismaterialen-mobiel.html"}]}, {"id": "winkelwagen", "titel": "Winkelwagen", "varianten": [{"label": "Staffelkorting", "desktop": "winkelwagen-staffelkorting-desktop.html", "mobiel": "winkelwagen-staffelkorting-mobiel.html"}, {"label": "Partnerkorting", "mobiel": "winkelwagen-partnerkorting-mobiel.html"}, {"label": "Leeg", "mobiel": "winkelwagen-leeg-mobiel.html"}]}]}, {"groep": "Partners", "paginas": [{"id": "partner", "titel": "Partnerpagina", "varianten": [{"label": "", "desktop": "partner-desktop.html", "mobiel": "partner-mobiel.html"}]}]}];
+  const NAV = [{"groep": "Winkel", "paginas": [{"id": "home", "titel": "Homepagina", "varianten": [{"label": "", "desktop": "home-desktop.html", "mobiel": "home-mobiel.html"}]}, {"id": "keuzehulp", "titel": "Keuzehulp", "varianten": [{"label": "Stap 1, je huis", "desktop": "keuzehulp-stap-1-desktop.html", "mobiel": "keuzehulp-stap-1-mobiel.html"}, {"label": "Stap 2, advies", "desktop": "keuzehulp-stap-2-desktop.html", "mobiel": "keuzehulp-stap-2-mobiel.html"}, {"label": "Stap 3, bescherming", "desktop": "keuzehulp-stap-3-desktop.html", "mobiel": "keuzehulp-stap-3-mobiel.html"}, {"label": "Stap 4, je pakket", "desktop": "keuzehulp-stap-4-desktop.html", "mobiel": "keuzehulp-stap-4-mobiel.html"}]}, {"id": "pakket", "titel": "Pakketpagina", "varianten": [{"label": "", "desktop": "pakket-desktop.html", "mobiel": "pakket-mobiel.html"}]}, {"id": "collectie", "titel": "Collectie", "varianten": [{"label": "Verhuismaterialen", "desktop": "collectie-verhuismaterialen-desktop.html", "mobiel": "collectie-verhuismaterialen-mobiel.html"}]}, {"id": "product", "titel": "Productpagina", "varianten": [{"label": "Verhuisdoos", "desktop": "product-verhuisdoos-desktop.html", "mobiel": "product-verhuisdoos-mobiel.html"}, {"label": "Matrashoes", "desktop": "product-matrashoes-desktop.html", "mobiel": "product-matrashoes-mobiel.html"}]}, {"id": "winkelwagen", "titel": "Winkelwagen", "varianten": [{"label": "Met partnerkorting", "desktop": "winkelwagen-partner-desktop.html", "mobiel": "winkelwagen-partner-mobiel.html"}, {"label": "Zonder partner", "desktop": "winkelwagen-desktop.html"}, {"label": "Leeg", "mobiel": "winkelwagen-leeg-mobiel.html"}]}, {"id": "winkelwagenpagina", "titel": "Winkelwagenpagina", "varianten": [{"label": "Gevuld", "desktop": "winkelwagenpagina-desktop.html", "mobiel": "winkelwagenpagina-mobiel.html"}, {"label": "Leeg", "desktop": "winkelwagenpagina-leeg-desktop.html", "mobiel": "winkelwagenpagina-leeg-mobiel.html"}]}]}, {"groep": "Partners", "paginas": [{"id": "partner", "titel": "Partnerpagina", "varianten": [{"label": "easyStorage", "desktop": "partner-desktop.html", "mobiel": "partner-mobiel.html"}]}]}];
 
   const pages = NAV.flatMap((g) => g.paginas);
   const slug = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -179,11 +179,11 @@
   const go = (page, variant = 0) => { state.page = (page + pages.length) % pages.length; state.variant = variant; openPanel(false); render(); };
 
   // Links inside the designs call this, so the bottom bar follows along
-  window.carryoGo = (id, frag) => {
+  window.carryoGo = (id, frag, v = 0) => {
     const i = pages.findIndex((p) => p.id === id);
     if (i < 0) return;
-    const same = i === state.page && state.variant === 0;
-    go(i, 0);
+    const same = i === state.page && state.variant === v;
+    go(i, v);
     const f = frames[state.device];
     const base = f.getAttribute('src').split('#')[0];
     if (frag) f.setAttribute('src', base + '#' + frag);

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function () {
+  var IDS = { 'Main': ['home', 0], 'KeuzehulpV2': ['keuzehulp', 0], 'Pakket': ['pakket', 0], 'Collectie': ['collectie', 0],
+    'Product': ['product', 0], 'Product-matrashoes': ['product', 1], 'Winkelwagenpagina': ['winkelwagenpagina', 0],
+    'Winkelwagenpagina-leeg': ['winkelwagenpagina', 1], 'Partner': ['partner', 0] };
+  var FILES = { 'home/0': 'home-', 'keuzehulp/0': 'keuzehulp-stap-1-', 'pakket/0': 'pakket-', 'collectie/0': 'collectie-verhuismaterialen-',
+    'product/0': 'product-verhuisdoos-', 'product/1': 'product-matrashoes-', 'winkelwagenpagina/0': 'winkelwagenpagina-',
+    'winkelwagenpagina/1': 'winkelwagenpagina-leeg-', 'partner/0': 'partner-' };
+  if (location.hash.length > 1) {
+    var tries = 0, want = location.hash.slice(1);
+    var t = setInterval(function () {
+      var el = document.getElementById(want);
+      if (el || ++tries > 40) { clearInterval(t); if (el) el.scrollIntoView(); }
+    }, 100);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+    if (h.length > 1 && h.charAt(0) === '#') return;
+    e.preventDefault();
+    var m = h.match(/^([A-Za-z0-9-]+?)(-mobiel)?\.dc\.html(?:#(.*))?$/);
+    var hit = m && IDS[m[1]];
+    if (!hit) return;
+    var frag = m[3] || '';
+    var mob = /-mobiel/.test(location.pathname);
+    try { if (window.parent !== window && window.parent.carryoGo) { window.parent.carryoGo(hit[0], frag, hit[1]); return; } } catch (err) {}
+    location.href = FILES[hit[0] + '/' + hit[1]] + (mob ? 'mobiel' : 'desktop') + '.html' + (frag ? '#' + frag : '');
+  });
+})();
+</script>
+
+<title>Carryo · Productpagina · Matrashoes · mobiel (ontwerp)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="assets/media/fonts.css">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 100%; font-family: 'Outfit', system-ui, sans-serif; color: #004260; background: #FFFFFF">
+<dc-import name="Product" product="matrashoes" force-mobile="{{true}}" hint-size="100%,6704px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5660}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

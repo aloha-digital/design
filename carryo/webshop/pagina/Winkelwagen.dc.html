@@ -47,14 +47,13 @@ img[src*="5a269e22093eb2269169baeb2a4ccf11"],img[src*="ee506e666b8a5a2bb300158dd
 </div>
 <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
 <div style="flex: 1; min-height: 0; overflow: auto; padding: 22px {{v.px}} 24px; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em">Je winkelwagen is nog leeg</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #336880">Begin met de keuzehulp, of kijk zelf rond.</p>
+<p role="status" style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 16px; line-height: 1.4; color: #336880"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>Je winkelwagen is nog leeg.</p>
+<a class="c-card" href="{{links.kh}}" onClick="{{toPartner}}" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px 24px; padding: 22px 24px; border-radius: 20px; border: 1px solid #E3EAEC; background: #FFFFFF; color: #004260; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em">Geen idee hoeveel dozen je nodig hebt?</span><span style="font-size: 15px; line-height: 1.5; color: #336880">De keuzehulp rekent het uit op basis van je huis.</span></span><span class="c-btn c-btn-o" style="flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #004260; background: #FFFFFF; color: #004260; font-size: 15px; font-weight: 600; white-space: nowrap">Bereken het precies<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<nav aria-labelledby="ww-cats" style="display: flex; flex-direction: column; gap: 12px">
+<p id="ww-cats" style="margin: 0; font-size: 18px; font-weight: 600">Of kijk zelf rond</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><a href="{{c.href}}" style="display: flex; flex-direction: column; gap: 10px; color: #004260; text-decoration: none"><span style="aspect-ratio: 4 / 3; border-radius: 14px; background: #F4F7F8; overflow: hidden; display: flex; align-items: center; justify-content: center"><img src="{{c.img}}" alt="" style="max-width: 78%; max-height: 78%; object-fit: contain"></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 600; line-height: 1.3">{{c.name}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></span><span style="font-size: 14px; line-height: 1.4; color: #336880">{{c.sub}}</span></span></a></sc-for>
 </div>
-<a class="c-card" href="{{links.kh}}" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px 24px; padding: 22px 24px; border-radius: 20px; border: 1px solid #E3EAEC; background: #FFFFFF; color: #004260; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em">Geen idee hoeveel dozen je nodig hebt?</span><span style="font-size: 15px; line-height: 1.5; color: #336880">De keuzehulp rekent het uit op basis van je huis.</span></span><span class="c-btn c-btn-o" style="flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #004260; background: #FFFFFF; color: #004260; font-size: 15px; font-weight: 600; white-space: nowrap">Bereken het precies<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
-<nav aria-label="Winkelen" style="display: flex; flex-direction: column">
-<p style="margin: 0 0 4px; font-size: 18px; font-weight: 600">Of kijk zelf rond</p>
-<sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><a href="{{c.href}}" style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: {{c.line}}; color: #004260; text-decoration: none"><span style="flex: none; width: 60px; height: 60px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E3EAEC; overflow: hidden; display: flex; align-items: center; justify-content: center"><img src="{{c.img}}" alt="" style="max-width: 86%; max-height: 86%; object-fit: contain"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 16px; font-weight: 600">{{c.name}}</span><span style="display: block; margin-top: 2px; font-size: 14px; color: #336880">{{c.sub}}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
 </nav>
 </div>
 </sc-if>
@@ -81,7 +80,7 @@ img[src*="5a269e22093eb2269169baeb2a4ccf11"],img[src*="ee506e666b8a5a2bb300158dd
 </div>
 </sc-if>
 <div style="flex: 1; min-height: 0; overflow: auto; padding: 8px {{v.px}} 24px; display: flex; flex-direction: column; gap: 20px">
-<sc-if value="{{isPartner}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{showStrip}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 14px; background: #F4F7F8">
 <p style="margin: 0; font-size: 16px; line-height: 1.4; color: #336880">Aanbevolen door <strong style="font-weight: 600; color: #004260">{{partnerName}}</strong></p>
 <span style="flex: none; padding: 5px 12px; border-radius: 999px; background: #004260; color: #FFFFFF; font-size: 14px; font-weight: 600; white-space: nowrap">{{partnerPct}}% korting</span>
@@ -108,16 +107,21 @@ img[src*="5a269e22093eb2269169baeb2a4ccf11"],img[src*="ee506e666b8a5a2bb300158dd
 </sc-for>
 </ul>
 <sc-if value="{{hasSugg}}" hint-placeholder-val="{{true}}">
-<div style="flex: 1 0 auto; display: flex; flex-direction: column; margin: 0 calc(-1 * {{v.px}}) -24px; padding: 24px {{v.px}} 18px; background: #F4F7F8; border-top: 1px solid #E3EAEC">
-<p style="margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #336880">Vaak erbij besteld</p>
+<section aria-labelledby="ww-reco" style="flex: 1 0 auto; display: flex; flex-direction: column; margin: 0 calc(-1 * {{v.px}}) -24px; padding: 24px {{v.px}} 24px; background: #F4F7F8; border-top: 1px solid #E3EAEC">
+<p id="ww-reco" style="margin: 0; font-size: 18px; font-weight: 600">Wij raden aan</p>
+<p style="margin: 2px 0 6px; font-size: 14px; line-height: 1.4; color: #336880">{{suggSub}}</p>
+<div role="group" aria-labelledby="ww-reco" style="display: flex; flex-direction: column">
 <sc-for list="{{sugg}}" as="s" hint-placeholder-count="3">
-<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: {{s.line}}">
-<span style="flex: none; width: 60px; height: 60px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E3EAEC; overflow: hidden; display: flex; align-items: center; justify-content: center"><img src="{{s.img}}" alt="" style="max-width: 88%; max-height: 88%; object-fit: contain"></span>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3">{{s.name}}</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #336880">{{s.why}}</p></div>
-<button type="button" class="ww-btn c-btn c-btn-o" onClick="{{s.add}}" aria-label="{{s.addLabel}}" style="flex: none; height: 44px; padding: 0 14px 0 12px; border-radius: 999px; border: 1px solid #004260; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{s.price}}</button>
-</div>
+<button type="button" role="checkbox" aria-checked="{{s.ariaOn}}" onClick="{{s.toggle}}" style="display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 0; margin: 0; border: none; border-top: {{s.line}}; background: none; font-family: inherit; color: #004260; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid {{s.ringBd}}; background: {{s.ringBg}}; display: flex; align-items: center; justify-content: center; transition: background-color .15s ease, border-color .15s ease"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{s.check}}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>
+<span style="flex: none; width: 60px; height: 60px; border-radius: 12px; background: #FFFFFF; overflow: hidden; display: flex; align-items: center; justify-content: center"><sc-if value="{{s.hasImg}}" hint-placeholder-val="{{true}}"><img src="{{s.img}}" alt="" style="max-width: 86%; max-height: 86%; object-fit: contain"></sc-if><sc-if value="{{s.noImg}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004260" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600; line-height: 1.3">{{s.name}}</span><span style="font-size: 14px; line-height: 1.4; color: #336880">{{s.why}}</span></span>
+<span style="flex: none; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{s.price}}</span>
+</button>
 </sc-for>
 </div>
+<button type="button" class="c-btn c-btn-o" onClick="{{addSel}}" aria-disabled="{{addDis}}" style="margin-top: 12px; width: 100%; height: 48px; border-radius: 999px; border: 1px solid #004260; background: #FFFFFF; color: #004260; font-family: inherit; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: {{addCur}}; opacity: {{addO}}; display: inline-flex; align-items: center; justify-content: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{addLbl}}</button>
+</section>
 </sc-if>
 </div>
 <div style="flex: none; padding: 20px {{v.px}} 20px; border-top: 1px solid #E3EAEC; box-shadow: 0 -8px 24px rgba(0, 38, 56, 0.05); display: flex; flex-direction: column; gap: 8px">
@@ -137,7 +141,7 @@ img[src*="5a269e22093eb2269169baeb2a4ccf11"],img[src*="ee506e666b8a5a2bb300158dd
 </aside>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"variant":{"editor":"enum","options":["staffel","partner","geen","leeg"],"default":"staffel"},"overlay":{"editor":null},"items":{"editor":null},"partnerName":{"editor":null},"partnerPct":{"editor":null},"onClose":{"editor":null},"freeShip":{"editor":"boolean","default":true},"shipFrom":{"editor":"enum","options":["40","50","60","75"],"default":"50"},"fresh":{"editor":null},"closing":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"variant":{"editor":"enum","options":["standaard","partner","leeg","partner-leeg"],"default":"standaard"},"staffel":{"editor":"boolean","default":false},"overlay":{"editor":null},"items":{"editor":null},"partnerName":{"editor":null},"partnerPct":{"editor":null},"onClose":{"editor":null},"freeShip":{"editor":"boolean","default":true},"shipFrom":{"editor":"enum","options":["40","50","60","75"],"default":"50"},"fresh":{"editor":null},"closing":{"editor":null},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   componentDidMount() {
     this._onResize = () => {
@@ -154,7 +158,11 @@ class Component extends DCLogic {
     var st = this.state || {};
     var overlay = !!this.props.overlay;
     var mobile = !!this.props.mobile || !!st.narrow;
-    var variant = this.props.variant || 'staffel';
+    // Eén winkelwagen voor de hele shop. Partnerkorting als de klant via een partner komt.
+    // De staffelkorting is ingebouwd maar staat uit bij livegang (prop staffel). Partner- en staffelkorting tellen nooit samen op.
+    var variant = this.props.variant || 'standaard';
+    if (variant === 'staffel' || variant === 'geen') variant = 'standaard';
+    var staffelOn = this.props.staffel === true || this.props.staffel === 'true';
     var eur = (n) => '€ ' + n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     var IC = {
       tape: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM20 12h2.5',
@@ -179,7 +187,7 @@ class Component extends DCLogic {
       pap: { name: 'Inpakpapier', unit: 'Pak van 1 kg', price: 7.95, icon: 'papier', img: 'assets/media/6ebb5a3d39aca10845ce5771cd100aa7.webp' },
       label: { name: 'Verhuisetiketten', unit: 'Verpakking van 60', price: 6.95, icon: 'etiket' },
       stift: { name: 'Zwarte stift', unit: 'Per stuk', price: 1.95, icon: 'stift' },
-      tape: { name: 'Verhuistape', unit: 'Per rol', price: 3.95, icon: 'tape' },
+      tape: { name: 'Verhuistape', unit: 'Per rol', price: 3.95, icon: 'tape', img: 'assets/media/e91aec2a1aa35ba7f075fa390293e535.webp' },
       disp: { name: 'Tapedispenser', unit: 'Per stuk', price: 9.95, icon: 'disp', img: 'assets/media/e91aec2a1aa35ba7f075fa390293e535.webp' },
       nop: { name: 'Noppenfolie', unit: 'Rol van 10 m', price: 8.95, icon: 'nop', img: 'assets/media/1e85d232cda71afe577b815f4708bd89.webp' },
       stretch: { name: 'Stretchfolie', unit: 'Per rol', price: 12.95, icon: 'stretch', img: 'assets/media/bcbaf588e8860ebe51910d7ccaec0c1a.webp' },
@@ -197,7 +205,7 @@ class Component extends DCLogic {
     var demo = variant === 'partner'
       ? [{ id: 'kitPlus', qty: 1 }, { id: 'bank', qty: 1 }, { id: 'tape', qty: 2 }]
       : [{ id: 'kitStart', qty: 1 }, { id: 'm2', qty: 1 }];
-    var base = variant === 'leeg' ? [] : (Array.isArray(this.props.items) ? this.props.items : demo);
+    var base = (variant === 'leeg' || variant === 'partner-leeg') ? [] : (Array.isArray(this.props.items) ? this.props.items : demo);
     var q = st.q || {}, rm = st.rm || {}, add = st.add || {};
     var rows = base.map((b) => ({ id: b.id, qty: b.qty }));
     Object.keys(add).forEach((id) => { if (!rows.some((r) => r.id === id)) rows.push({ id: id, qty: 1 }); });
@@ -224,9 +232,9 @@ class Component extends DCLogic {
     var sub = rows.reduce((a, r) => a + CAT[r.id].price * r.qty, 0);
     var count = rows.reduce((a, r) => a + r.qty, 0);
     var empty = rows.length === 0;
-    var isPartner = variant === 'partner';
-    var isStaffel = variant === 'staffel' && !empty;
-    var pPct = Number(this.props.partnerPct) || 10;
+    var isPartner = variant === 'partner' || variant === 'partner-leeg';
+    var isStaffel = staffelOn && !isPartner && !empty;
+    var pPct = this.props.partnerPct === undefined || this.props.partnerPct === '' ? 10 : Number(this.props.partnerPct);
     var pName = this.props.partnerName || 'easyStorage';
     // Beloningen op één balk: gratis verzending (tweak) en de staffeltreden. Alle mijlpalen zichtbaar,
     // op hun echte bedrag. Bij pakketkorting of een partner telt alleen de verzenddrempel.
@@ -292,37 +300,56 @@ class Component extends DCLogic {
     var save = disc + (shipFree ? SHIP_COST : 0);
     var have = {};
     rows.forEach((r) => { have[r.id] = true; });
-    var SUGG = ['bank', 'm2', 'dekenG', 'nop', 'disp', 'stretch', 'm1'];
     var WHY = {
+      pap: 'Om servies en glas in te wikkelen.',
+      tape: 'Voor hoezen en noppenfolie. Je dozen hebben geen tape nodig.',
       bank: 'Houdt je bank schoon en droog in de bus.',
       dekenG: 'Beschermt meubels en randen tegen krassen.',
       m2: 'Geen vlekken of stof op je matras.',
       m1: 'Voor het logeerbed of de kinderkamer.',
       nop: 'Voor glas, lijsten en breekbare spullen.',
-      disp: 'Dozen dichtplakken met één hand.',
+      disp: 'Tapen met één hand, voor hoezen en folie.',
       stretch: 'Houdt laden en deurtjes dicht onderweg.'
     };
-    var sugg = SUGG.filter((id) => !have[id]).slice(0, 3).map((id, i) => ({
-      line: i === 0 ? 'none' : '1px solid #E3EAEC',
-      name: CAT[id].name, price: eur(CAT[id].price), icon: IC[CAT[id].icon], img: CAT[id].img,
-      why: WHY[id] || '',
-      add: () => { var a = Object.assign({}, add); a[id] = true; var x = Object.assign({}, rm); delete x[id]; this.setState({ add: a, rm: x }); },
-      addLabel: CAT[id].name + ' toevoegen voor ' + eur(CAT[id].price)
-    }));
+    // Wij raden aan: de basis die bijna iedereen nodig heeft. De klant kiest zelf en voegt alles met één knop toe.
+    var RECO = ['pap', 'nop', 'tape', 'stretch', 'm2', 'bank'];
+    var uns = st.uns || {};
+    var recoIds = RECO.filter((id) => !have[id] && CAT[id]).slice(0, 3);
+    var selIds = recoIds.filter((id) => !uns[id]);
+    var selSum = selIds.reduce((a, id) => a + CAT[id].price, 0);
+    var sugg = recoIds.map((id, i) => {
+      var c = CAT[id], on = !uns[id];
+      return {
+        line: i === 0 ? 'none' : '1px solid #E3EAEC', name: c.name, why: WHY[id] || '', price: eur(c.price),
+        hasImg: !!c.img, noImg: !c.img, img: c.img || '', icon: IC[c.icon] || '',
+        ariaOn: on ? 'true' : 'false', ringBd: on ? '#004260' : '#9DB6BE', ringBg: on ? '#004260' : '#FFFFFF', check: on ? '#FFFFFF' : 'transparent',
+        toggle: () => { var u = Object.assign({}, uns); if (on) u[id] = true; else delete u[id]; this.setState({ uns: u }); }
+      };
+    });
+    var addSel = () => {
+      if (!selIds.length) return;
+      var a = Object.assign({}, add), x = Object.assign({}, rm);
+      selIds.forEach((id) => { a[id] = true; delete x[id]; });
+      this.setState({ add: a, rm: x });
+    };
+    var reco = { addSel: addSel, addDis: selIds.length ? 'false' : 'true', addO: selIds.length ? '1' : '0.5', addCur: selIds.length ? 'pointer' : 'default',
+      addLbl: selIds.length ? 'Voeg ' + (selIds.length === 1 ? '1 product' : selIds.length + ' producten') + ' toe - ' + eur(selSum) : 'Kies wat je erbij wilt' };
     var close = () => { if (typeof this.props.onClose === 'function') this.props.onClose(); };
     return {
       count: count, empty: empty, filled: !empty, lines: lines,
-      isPartner: isPartner, notPartner: !isPartner, isStaffel: isStaffel,
+      isPartner: isPartner, notPartner: !isPartner, isStaffel: isStaffel, showStrip: isPartner && pPct > 0,
       partnerName: pName, partnerPct: pPct,
       m: m,
       cats: [
-        { name: 'Verhuispakketten', sub: 'Alles in één bestelling, vanaf ' + eur(CAT.kitStart.price), img: 'assets/media/5a269e22093eb2269169baeb2a4ccf11.webp', href: mobile ? 'Pakket-mobiel.dc.html' : 'Pakket.dc.html' },
-        { name: 'Verhuisdozen', sub: 'Verhuis- en boekendozen per bundel van 10', img: 'assets/media/ee506e666b8a5a2bb300158ddd8b0fc2.webp', href: '#' },
-        { name: 'Inpakmateriaal', sub: 'Papier, tape, etiketten en noppenfolie', img: 'assets/media/6ebb5a3d39aca10845ce5771cd100aa7.webp', href: mobile ? 'Collectie-mobiel.dc.html' : 'Collectie.dc.html' },
-        { name: 'Hoezen en bescherming', sub: 'Voor je matras, bank en meubels', img: 'assets/media/c02041e13c487d6b6b903ce70482c262.webp', href: mobile ? 'Collectie-mobiel.dc.html' : 'Collectie.dc.html' }
-      ].map((c, i) => Object.assign(c, { line: i === 0 ? 'none' : '1px solid #E3EAEC' })),
-      sugg: sugg, hasSugg: sugg.length > 0,
-      suggSub: isStaffel ? 'Telt mee voor je korting.' : (freeShip && !shipFree ? 'Telt mee voor gratis verzending.' : 'Bescherm je spullen onderweg.'),
+        { name: 'Verhuispakketten', sub: 'Vanaf ' + eur(CAT.kitStart.price), img: 'assets/media/5a269e22093eb2269169baeb2a4ccf11.webp', href: mobile ? 'Pakket-mobiel.dc.html' : 'Pakket.dc.html' },
+        { name: 'Verhuisdozen', sub: 'Per bundel van 10', img: 'assets/media/ee506e666b8a5a2bb300158ddd8b0fc2.webp', href: '#' },
+        { name: 'Verhuismaterialen', sub: 'Papier, folie, tape en etiketten', img: 'assets/media/6ebb5a3d39aca10845ce5771cd100aa7.webp', href: mobile ? 'Collectie-mobiel.dc.html' : 'Collectie.dc.html' },
+        { name: 'Hoezen', sub: 'Voor matras, bank en fauteuil', img: 'assets/media/c02041e13c487d6b6b903ce70482c262.webp', href: mobile ? 'Collectie-mobiel.dc.html#hoezen' : 'Collectie.dc.html#hoezen' }
+      ],
+      // Op de partnerpagina: de lade sluiten zodat de sectie zichtbaar wordt
+      toPartner: () => { if (isPartner) close(); },
+      sugg: sugg, hasSugg: sugg.length > 0, addSel: reco.addSel, addDis: reco.addDis, addO: reco.addO, addCur: reco.addCur, addLbl: reco.addLbl,
+      suggSub: isPartner && pPct > 0 ? 'Kies wat je erbij wilt. Je korting telt ook hiervoor.' : (isStaffel ? 'Kies wat je erbij wilt. Telt mee voor je korting.' : (freeShip && !shipFree ? 'Kies wat je erbij wilt. Telt mee voor gratis verzending.' : 'Kies wat je erbij wilt.')),
       t: { sub: eur(sub), disc: eur(disc), hasDisc: disc > 0, discLabel: discLabel, total: eur(sub - disc + shipAmt),
         ship: freeShip ? (shipFree ? 'Gratis' : eur(SHIP_COST)) : 'Zie je bij afrekenen', shipW: shipFree ? '600' : '400', shipC: shipFree ? '#1F6F66' : '#336880',
         shipWas: shipFree, shipCost: eur(SHIP_COST),
